@@ -70,7 +70,7 @@ A disturbance is an ideal external cart impulse $I$. Positions and radial veloci
 | Pivot drag $d_\theta$ | 0.012 N·m·s/rad | Cart motor power | 31 W |
 | Radial drag $d_s$ | 0.30 N·s/m | Radial motor power | 4 W |
 
-Spring, linkage and motor inertia are represented only by the two slider masses. Commands are force requests held between updates, with instantaneous symmetric force and power saturation at the plant. The stroke and speed bounds are trajectory constraints. The reported closed-loop trajectories remain inside them without artificial clamping or impact resets.
+Spring, linkage and motor inertia are represented only by the two slider masses. Commands are force requests held between updates, with instantaneous symmetric force and power saturation at the plant. All modes share the same cart force and power limits; the active mode additionally has a radial actuator with its own force and power budget. The work comparison includes both actuators, but the modes are not constrained to the same aggregate instantaneous power. The stroke and speed bounds are trajectory constraints. The reported closed-loop trajectories remain inside them without artificial clamping or impact resets.
 
 ## Controller and experiment design
 
