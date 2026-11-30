@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const metadata = execFileSync(process.env.PYTHON || "python3", ["-c", "import json; from dataclasses import asdict; from triple_pendulum.geometry import SCENES; print(json.dumps([dict(key=k, **asdict(SCENES[k])) for k in ('slalom','gates','keyhole')]))"], { cwd: root, encoding: "utf8" });
 const data = JSON.parse(metadata).map(scene => ({...scene, seed: JSON.parse(fs.readFileSync(path.join(root, "seeds", scene.key + ".json"), "utf8"))}));
 function render(data){
- const scale=144,cy=221,centers=[165,480,795],lengths=[.36,.30,.24],radius=.012,colors=["#7ee5c3","#afa6ff","#f9c782"],n=220,cycle=4.4,hold=.24;
+ const scale=136,cy=230,centers=[165,480,795],lengths=[.36,.30,.24],radius=.012,colors=["#7ee5c3","#afa6ff","#f9c782"],n=220,cycle=4.4,hold=.24;
  const fmt=x=>Number(x.toFixed(5)).toString();
  function sample(seed,t){
   const time=seed.time,z=seed.state;
