@@ -16,4 +16,4 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - **Result:** Direct collocation, multiple shooting and nonlinear sampled feedback achieve swing-up in 2.4–2.8 s across three obstacle layouts, with continuous numerical environment-clearance bounds of at least 1.5 mm. Both nonlinear feedback and TVLQR recover from a swing-phase impulse in the staggered-posts scene, where the open-loop baseline fails.
   - [Interactive lab](studies/obstacle-constrained-triple-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/obstacle-constrained-triple-pendulum/README.md) · [Tests](studies/obstacle-constrained-triple-pendulum/tests/)
 
-  ![Computed triple-pendulum swing-up sequence](studies/obstacle-constrained-triple-pendulum/preview.svg)
+  ![Animated optimized swing-up in three obstacle layouts](studies/obstacle-constrained-triple-pendulum/animation.svg)

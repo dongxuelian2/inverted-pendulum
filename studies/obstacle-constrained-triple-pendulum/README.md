@@ -2,6 +2,10 @@
 
 Three planar rigid links swing from hanging rest to upright inside three bounded obstacle layouts. Only the base joint receives a commanded torque. The study includes a nonlinear trajectory optimizer, sampled feedback, continuous checks on the simulated motion and a live SVG laboratory.
 
+![Animated optimized reference trajectories](animation.svg)
+
+The looping SVG shows the three stored optimized references with cubic Hermite interpolation of the position and velocity knots. The live laboratory below computes and verifies closed-loop rollouts independently.
+
 ## Run the lab
 
 Run these commands from the repository root on Linux or macOS.
@@ -84,6 +88,7 @@ python -m triple_pendulum solve --scene slalom --method shooting --duration 2.45
 python -m triple_pendulum solve --scene slalom --kick-phase swing --controller tvlqr
 python -m triple_pendulum solve --scene slalom --kick-phase swing --controller feedforward
 python tools/make_preview.py /tmp/slalom.json preview.svg
+PYTHON=python node tools/make_animation.js
 ```
 
 The default trials use the 3 mN·m·s balance impulse. Both feedback modes recover from a 3 mN·m·s swing-phase impulse in Staggered posts. The open-loop swing-up baseline fails the same test with the torque still clipped. Both pure collocation and cold continuation also solve Staggered posts. Multiple shooting reduces the local replay speed defect substantially. The independent tests also cover Cartesian inverse dynamics, power balance with damping, RK4 step convergence, continuous collisions between sample times, tracking at tighter DOP853 tolerances, and replanning with changed geometry and duration.
