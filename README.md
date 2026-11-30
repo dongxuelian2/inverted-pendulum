@@ -1,24 +1,22 @@
-# 倒立摆
+# Inverted Pendulum
 
-倒立摆系统的动力学、可达性与控制研究。
+A collection of independent inverted-pendulum models, mathematical analyses, control algorithms, and reproducible simulations. Each system has one canonical study directory containing its model, results, verification code, and demonstration where available.
 
-项目以数学推导为起点，通过可复核的数值实验检验理论，再将经过验证的结果实现为可独立使用的工程工具。不同倒立摆模型作为独立课题组织在同一个仓库中。
+## Studies
 
-## 当前课题
+- **[Single cart-pole](studies/single-cart-pole/)** — implemented and numerically verified.
+  - **Problem:** Swing a passive rigid rod from downward rest to upright using only a bounded horizontal cart force, then stabilize it and recover from a disturbance.
+  - **Result:** Nonlinear dynamics, energy-shaping swing-up, acceleration-based pole placement, and a hybrid controller. The nominal run captures balance in 1.48 s with 1.012 m peak cart travel and 13.03 N peak force. Five deterministic scenarios pass the numerical checks.
+  - **Artifacts:** [Model and derivation](studies/single-cart-pole/README.md) · [Interactive HTML](studies/single-cart-pole/demo.html) · [Tests](studies/single-cart-pole/test.js).
+  
+  ![Single cart-pole simulated swing-up](studies/single-cart-pole/demo.svg)
 
-**[受限空间三重倒立摆](studies/obstacle-constrained-triple-pendulum/README.md)**
+- **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)** — problem definition.
+  - **Problem:** Move three serial passive/actuated links from downward rest to the upright configuration under base-torque, obstacle, and joint constraints.
+  - **Scope:** Nonlinear dynamics, collision-free configuration space, constrained reachability, and trajectory optimization. See the study for the model conventions and research questions.
 
-研究三根串联摆杆在单输入驱动、障碍物和执行器约束下的构型转换。初始目标是建立完整的非线性动力学模型，分析无碰撞构型空间、动力学可达性与转换代价，寻找具有严格依据的可行性条件与算法结构。
+## Reproduction
 
-## 研究方法
+Clone the repository and follow the instructions in the relevant study directory. The single cart-pole demo runs directly in a browser; its numerical tests run with Node.js 18+ on Linux, macOS, or Windows.
 
-1. **建立模型**：明确几何、质量、惯量、关节、输入与障碍约束，推导动力学方程。
-2. **研究结构**：从能量、对称性、拓扑、可达性及控制约束寻找可证明的结论。
-3. **数值验证**：在明确的参数和误差控制下复核推导，记录可复现的轨迹与反例。
-4. **工程实现**：围绕已形成的数学结果设计求解、分析、可视化与导出功能。
-
-## 课题组织
-
-每个课题独立记录问题定义、模型约定、已证结论、待检验命题和实验结果。新模型可逐步加入 `studies/`。
-
-**当前状态：** 三重倒立摆的数学建模与文献调查。
+Each study is self-contained. The root index records actual results rather than planned features. See [AGENTS.md](AGENTS.md) for contribution conventions.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart-pole laboratory</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#101923;color:#e6edf3;margin:0}main{max-width:1000px;margin:auto;padding:28px}h1{margin:0 0 6px;font-size:28px}p{color:#a6b7c7;line-height:1.5}section{background:#182532;border:1px solid #334353;border-radius:12px;padding:16px;margin:16px 0}label{display:inline-flex;flex-direction:column;gap:5px;margin:0 12px 10px 0;color:#b9cad8;font-size:13px}input,select,button{font:inherit;background:#223545;color:#edf5fa;border:1px solid #496276;border-radius:5px;padding:7px}button{cursor:pointer;margin:3px}button.primary{background:#226b96}svg{width:100%;height:auto;display:block}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.metric{color:#a6b7c7;font-size:12px}.metric strong{display:block;font-size:19px;color:#e6edf3;margin-top:3px}#status{min-height:24px}input[type=range]{width:100%}a{color:#80c5f0}
+</style></head><body><main><h1>Single cart-pole</h1><p>Nonlinear dynamics, energy shaping, local pole placement. All trajectories are computed locally; no network or installation required.</p>
+<section><label>Scenario<select id="scenario"><option value="swing">Swing-up from rest</option><option value="balance">Upright perturbation</option><option value="impulse">Impulse at 6 s</option></select></label><label>Force limit (N)<input id="force" type="number" min="1" max="50" step="1" value="20"></label><label>Playback speed<select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button class="primary" id="solve">Recompute</button><button id="play">Pause</button><button id="reset">Reset</button><div id="status" role="status"></div>
+<svg viewBox="0 0 720 310" aria-label="Computed cart and pendulum position"><path d="M77 176H643M77 164V190M643 164V190" stroke="#71869a" stroke-width="3"/><path d="M360 30V280" stroke="#334353" stroke-dasharray="5 5"/><g id="cart"><rect x="-26" y="-9" width="52" height="17" rx="4" fill="#4e91c4"/><circle cx="-17" cy="11" r="5" fill="#c4d5e1"/><circle cx="17" cy="11" r="5" fill="#c4d5e1"/><g id="rod"><path d="M0 0V-82.6" stroke="#f4bb73" stroke-width="7" stroke-linecap="round"/><circle cy="-82.6" r="6" fill="#f4bb73"/></g><circle r="5" fill="#e6edf3"/><line id="arrow" x1="0" y1="32" x2="0" y2="32" stroke="#80c5f0" stroke-width="3"/></g></svg>
+<label style="display:flex;margin:0">Simulation time<input id="seek" type="range" min="0" max="12" step=".005" value="0"></label>
+<div class="metrics" id="metrics"></div></section>
+<section><h2>Trajectory</h2><p>Wrapped angle (gold, degrees), cart position (blue, m), force (green, N); each uses an independent fixed scale.</p><svg viewBox="0 0 720 220" id="chart" aria-label="Angle, cart position and force over time"><path d="M45 110H700M45 15V205" stroke="#71869a"/><text x="7" y="20" fill="#a6b7c7" font-size="10">+180°</text><text x="7" y="112" fill="#a6b7c7" font-size="10">0</text><text x="7" y="205" fill="#a6b7c7" font-size="10">−180°</text><path id="anglePlot" fill="none" stroke="#f4bb73"/><path id="posPlot" fill="none" stroke="#80c5f0"/><path id="forcePlot" fill="none" stroke="#75c9a6"/><line id="cursor" y1="15" y2="205" stroke="#e6edf3" stroke-dasharray="3 3"/></svg></section>
+<p>Rail bounds are monitored at simulation samples. A failed run stops at the first detected violation. This is a simulated baseline, not a hardware-certified controller. <a href="README.md">Model and derivation</a>.</p></main>
+<script src="model.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id);let run,time=0,playing=true,last=null;
+function show(){const trace=run.trace,i=Math.min(trace.length-1,Math.round(time/.005)),a=trace[i],z=a.z,p=run.p;
+ $("cart").setAttribute("transform","translate("+(360+z[0]*118)+" 163)");
+ $("rod").setAttribute("transform","rotate("+(z[2]*180/Math.PI)+")");
+ $("arrow").setAttribute("x2",a.F*2);
+ $("seek").value=a.t;$("cursor").setAttribute("x1",45+655*a.t/12);$("cursor").setAttribute("x2",45+655*a.t/12);
+ const vals=[["Time",a.t.toFixed(2)+" s"],["Mode",a.mode],["Angle",(CartPole.wrap(z[2])*180/Math.PI).toFixed(1)+"°"],["Cart",z[0].toFixed(3)+" m"],["Force",a.F.toFixed(2)+" N"],["Energy",a.E.toFixed(3)+" J"]];
+ $("metrics").innerHTML=vals.map(v=>'<div class="metric">'+v[0]+'<strong>'+v[1]+'</strong></div>').join("");
+}
+function plot(key,fn,scale,wrapAngle=false){let old=null;const d=run.trace.filter((_,i)=>i%4===0||i===run.trace.length-1).map(a=>{let y=fn(a),move=old===null||(wrapAngle&&Math.abs(y-old)>Math.PI);old=y;return (move?"M":"L")+(45+655*a.t/12).toFixed(2)+" "+(110-95*y/scale).toFixed(2);}).join(" ");$(key).setAttribute("d",d);}
+function solve(){const scenario=$("scenario").value,force=Number($("force").value);if(!Number.isFinite(force)||force<1||force>50){$("status").textContent="Choose a force limit between 1 and 50 N.";return;}
+ run=CartPole.simulate({initial:scenario==="balance"?[0,0,.16,0]:[0,0,Math.PI,0],overrides:{forceLimit:force},disturbance:scenario==="impulse"?{time:6,impulse:.35}:null});
+ time=0;playing=true;last=null;$("play").textContent="Pause";$("seek").max=run.trace.at(-1).t;
+ $("status").textContent=(run.failure|| (run.success?"Settled successfully":"Not settled by the end of the run"))+" · peak travel "+run.peakX.toFixed(3)+" m · peak force "+run.peakForce.toFixed(2)+" N";
+ plot("anglePlot",a=>CartPole.wrap(a.z[2]),Math.PI,true);plot("posPlot",a=>a.z[0],run.p.rail);plot("forcePlot",a=>a.F,run.p.forceLimit);show();
+}
+$("solve").onclick=solve;$("play").onclick=()=>{playing=!playing;last=null;$("play").textContent=playing?"Pause":"Play";};$("reset").onclick=()=>{time=0;last=null;show();};$("seek").oninput=()=>{playing=false;time=Number($("seek").value);$("play").textContent="Play";show();};
+function tick(now){if(playing&&run){if(last!==null){time+=Math.min(.1,(now-last)/1000)*Number($("speed").value);const end=run.trace.at(-1).t;if(time>=end){time=end;playing=false;$("play").textContent="Play";}}show();}last=now;requestAnimationFrame(tick);}solve();requestAnimationFrame(tick);
+</script></body></html>
