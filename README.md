@@ -5,12 +5,15 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 ## Studies
 
 - **[Single cart-pole](studies/single-cart-pole/)**
-  - **Problem:** Swing a passive rigid rod from downward rest to upright using only a bounded horizontal cart force, then stabilize it and recover from a disturbance.
-  - **Result:** Nonlinear dynamics, energy-shaping swing-up, acceleration-based pole placement, and a hybrid controller. The nominal run captures balance in 1.48 s with 1.012 m peak cart travel and 13.03 N peak force. Five deterministic scenarios pass the numerical checks.
-  - **Artifacts:** [Model and derivation](studies/single-cart-pole/README.md) · [Interactive HTML](studies/single-cart-pole/demo.html) · [Tests](studies/single-cart-pole/test.js).
-  
-  ![Single cart-pole simulated swing-up](studies/single-cart-pole/demo.svg)
+  - **Problem:** Swing a passive rigid rod from hanging rest to upright using a bounded horizontal force; stabilize it and recover from disturbances.
+  - **Result:** Energy shaping and acceleration-based pole placement achieve balance capture in 1.48 s, with 1.012 m peak travel and 13.03 N peak force.
+  - [Interactive demo](studies/single-cart-pole/demo.html) · [Mathematics and results](studies/single-cart-pole/README.md) · [Tests](studies/single-cart-pole/tests/)
+
+  ![Computed cart-pole swing-up](studies/single-cart-pole/demo.svg)
 
 - **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)**
-  - **Problem:** Move three serial passive/actuated links from downward rest to the upright configuration under base-torque, obstacle, and joint constraints.
-  - **Scope:** Nonlinear dynamics, collision-free configuration space, constrained reachability, and trajectory optimization. See the study for the model conventions and research questions.
+  - **Problem:** Swing three serial links from hanging rest to upright through a confined obstacle layout using only one bounded base torque.
+  - **Result:** Direct collocation, multiple shooting and nonlinear sampled feedback achieve swing-up in 2.4–2.8 s across three obstacle layouts, with continuous numerical environment-clearance bounds of at least 1.5 mm. Both nonlinear feedback and TVLQR recover from a swing-phase impulse in the staggered-posts scene, where the open-loop baseline fails.
+  - [Interactive lab](studies/obstacle-constrained-triple-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/obstacle-constrained-triple-pendulum/README.md) · [Tests](studies/obstacle-constrained-triple-pendulum/tests/)
+
+  ![Computed triple-pendulum swing-up sequence](studies/obstacle-constrained-triple-pendulum/preview.svg)
