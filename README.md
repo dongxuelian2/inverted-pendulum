@@ -45,3 +45,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [3D interactive lab](studies/reaction-wheel-cube/README.md#run-the-lab) · [Mathematics and results](studies/reaction-wheel-cube/README.md) · [Tests](studies/reaction-wheel-cube/tests/)
 
   ![Computed three-dimensional face, edge and vertex transfer](studies/reaction-wheel-cube/animation.svg)
+
+- **[Spherical inverted pendulum](studies/spherical-inverted-pendulum/)**
+  - **Problem:** Swing a spherical pendulum upright and track a two-axis cart path under vector actuation and workspace constraints.
+  - **Result:** In the restricted workspace, spatial optimization cuts absolute swing work from 14.29 J to 5.20 J at a common 1.70 s deadline. A spatial trajectory also reaches upright in 1.55 s and follows a two-axis curve within 1.5 cm after a transverse swing-phase kick.
+  - [3D interactive lab](studies/spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/spherical-inverted-pendulum/README.md) · [Tests](studies/spherical-inverted-pendulum/tests/)
+
+  ![Computed spatial swing-up and two-axis tracking](studies/spherical-inverted-pendulum/animation.svg)
