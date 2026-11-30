@@ -24,3 +24,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive replay](studies/variable-length-spring-pendulum/web/index.html) · [Mathematics and results](studies/variable-length-spring-pendulum/README.md) · [Tests](studies/variable-length-spring-pendulum/tests/)
 
   ![Synchronized computed swing-up for fixed, passive and active modes](studies/variable-length-spring-pendulum/animation.svg)
+
+- **[Kapitza pendulum and multi-link vibrational stabilization](studies/kapitza-pendulum/)**
+  - **Problem:** Stabilize one-, two-, and three-link upright chains with a common bounded vertical excitation and recover after a finite disturbance.
+  - **Result:** All six modes decay under the same 8 Hz waveform. An optimized third harmonic cuts three-link support work from 1,224.88 J to 1,070.34 J over the 10 s test. Bounded joint actuation launches all three systems from hanging rest.
+  - [Interactive lab](studies/kapitza-pendulum/README.md#run-the-lab) · [Floquet map](studies/kapitza-pendulum/phase-map.svg) · [Mathematics and results](studies/kapitza-pendulum/README.md) · [Tests](studies/kapitza-pendulum/tests/)
+
+  ![Synchronized nonlinear Kapitza stabilization](studies/kapitza-pendulum/animation.svg)

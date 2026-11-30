@@ -1,0 +1,601 @@
+{
+  "waveforms": {
+    "sinusoidal": {
+      "frequency": 8.000000000678535,
+      "amplitude": 0.06299081987040868,
+      "harmonic": 0.0
+    },
+    "optimized": {
+      "frequency": 8.000000000000002,
+      "amplitude": 0.06283237462825142,
+      "harmonic": 0.0013741045951439581
+    },
+    "unstable": {
+      "frequency": 8.000000000000002,
+      "amplitude": 0.03141618731412571,
+      "harmonic": 0.0
+    }
+  },
+  "results": {
+    "sinusoidal-1": {
+      "modal_rates": [
+        4.0
+      ],
+      "exact_growth_per_s": [
+        -0.3249999999923447
+      ],
+      "averaged_growth_per_s": [
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 0.5099235953154877,
+        "late_stroboscopic_envelope": 0.014902564212557343,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 192.71545747741192,
+        "absolute_support_work_j": 1142.8841703017852,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 9.696776270828877e-09
+      },
+      "assisted": {
+        "final_angle_deg": 5.2622655349931585e-08,
+        "late_stroboscopic_envelope": 1.0463645628113275e-07,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 192.71634326171278,
+        "absolute_support_work_j": 1143.1393763976823,
+        "absolute_joint_work_j": 0.008349437180901045,
+        "peak_joint_torque_nm": 0.07954574182201514,
+        "energy_residual_j": 8.587668354209654e-09
+      },
+      "launch": {
+        "final_angle_deg": 0.3533120390932796,
+        "late_stroboscopic_envelope": 0.011342711380790356,
+        "peak_displacement_m": 0.06299081987040867,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.15378512042818,
+        "peak_support_power_w": 193.20844224828818,
+        "absolute_support_work_j": 873.250101614487,
+        "absolute_joint_work_j": 1.8748945410598004,
+        "peak_joint_torque_nm": 0.9304557187695821,
+        "energy_residual_j": 8.32680235873795e-09
+      }
+    },
+    "sinusoidal-2": {
+      "modal_rates": [
+        2.999999999999999,
+        6.0
+      ],
+      "exact_growth_per_s": [
+        -0.32499999999571544,
+        -0.32499999998260537
+      ],
+      "averaged_growth_per_s": [
+        -0.325,
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 0.2235003515869629,
+        "late_stroboscopic_envelope": 0.01716436248597879,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 204.93051010033446,
+        "absolute_support_work_j": 1215.3799375416183,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 1.363022894551591e-08
+      },
+      "assisted": {
+        "final_angle_deg": 1.1480348475472827e-07,
+        "late_stroboscopic_envelope": 2.3131536681301037e-07,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 204.93075938393397,
+        "absolute_support_work_j": 1215.584681677295,
+        "absolute_joint_work_j": 0.011741893121786548,
+        "peak_joint_torque_nm": 0.06706214061034221,
+        "energy_residual_j": 1.1777355535258494e-08
+      },
+      "launch": {
+        "final_angle_deg": 0.25907210663008895,
+        "late_stroboscopic_envelope": 0.028287405714029275,
+        "peak_displacement_m": 0.06299081987040867,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.15378512042818,
+        "peak_support_power_w": 205.45404774289796,
+        "absolute_support_work_j": 928.6165250731278,
+        "absolute_joint_work_j": 2.373334473615947,
+        "peak_joint_torque_nm": 1.176275006115091,
+        "energy_residual_j": 1.797949744641869e-08
+      }
+    },
+    "sinusoidal-3": {
+      "modal_rates": [
+        2.5710914457960987,
+        4.549464482083338,
+        7.079444072120562
+      ],
+      "exact_growth_per_s": [
+        -0.32499999999687074,
+        -0.3249999999900664,
+        -0.3249999999756669
+      ],
+      "averaged_growth_per_s": [
+        -0.325,
+        -0.325,
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 1.253906990579885,
+        "late_stroboscopic_envelope": 0.08195160898515193,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 206.55686798291015,
+        "absolute_support_work_j": 1224.8772173922227,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 1.608013588949575e-08
+      },
+      "assisted": {
+        "final_angle_deg": 2.3588723906779805e-07,
+        "late_stroboscopic_envelope": 2.9233871395101225e-07,
+        "peak_displacement_m": 0.06299081987040868,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.1537851204282,
+        "peak_support_power_w": 206.55934820023015,
+        "absolute_support_work_j": 1225.219865013974,
+        "absolute_joint_work_j": 0.013078052590519518,
+        "peak_joint_torque_nm": 0.06856548328933212,
+        "energy_residual_j": 1.7590009893098113e-08
+      },
+      "launch": {
+        "final_angle_deg": 1.9200046350642601,
+        "late_stroboscopic_envelope": 0.06443638986709345,
+        "peak_displacement_m": 0.06299081987040867,
+        "peak_speed_m_s": 3.1600160611956603,
+        "peak_acceleration_m_s2": 159.15378512042818,
+        "peak_support_power_w": 207.08679514217928,
+        "absolute_support_work_j": 935.9942498836907,
+        "absolute_joint_work_j": 2.4791721201427936,
+        "peak_joint_torque_nm": 1.228157694343944,
+        "energy_residual_j": 2.1350943679721013e-08
+      }
+    },
+    "optimized-1": {
+      "modal_rates": [
+        4.0
+      ],
+      "exact_growth_per_s": [
+        -0.3249999999927968
+      ],
+      "averaged_growth_per_s": [
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 0.5194088147528785,
+        "late_stroboscopic_envelope": 0.014949759322407802,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 187.4766091232882,
+        "absolute_support_work_j": 998.74444121358,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 1.2626539813709314e-08
+      },
+      "assisted": {
+        "final_angle_deg": 5.2565580328013695e-08,
+        "late_stroboscopic_envelope": 1.0575277820791911e-07,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 187.47744837715126,
+        "absolute_support_work_j": 998.9809388520223,
+        "absolute_joint_work_j": 0.008322207530976348,
+        "peak_joint_torque_nm": 0.07471303424021801,
+        "energy_residual_j": 9.495730424191606e-09
+      },
+      "launch": {
+        "final_angle_deg": 0.36692507424577697,
+        "late_stroboscopic_envelope": 0.011515767434906704,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 187.7892734978235,
+        "absolute_support_work_j": 763.4695351136429,
+        "absolute_joint_work_j": 1.8748945410597984,
+        "peak_joint_torque_nm": 0.930455718769584,
+        "energy_residual_j": 1.9424049035876578e-08
+      }
+    },
+    "optimized-2": {
+      "modal_rates": [
+        2.999999999999999,
+        6.0
+      ],
+      "exact_growth_per_s": [
+        -0.3249999999959695,
+        -0.32499999998364104
+      ],
+      "averaged_growth_per_s": [
+        -0.325,
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 0.23081732700463162,
+        "late_stroboscopic_envelope": 0.01772110141328676,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 199.3595842827922,
+        "absolute_support_work_j": 1062.07643124466,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 1.3876084725694682e-08
+      },
+      "assisted": {
+        "final_angle_deg": 1.1238345620119187e-07,
+        "late_stroboscopic_envelope": 2.2516646169454248e-07,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 199.35982186584408,
+        "absolute_support_work_j": 1062.2862256020173,
+        "absolute_joint_work_j": 0.011708282691476338,
+        "peak_joint_torque_nm": 0.06304102902202358,
+        "energy_residual_j": 1.0949646078728392e-08
+      },
+      "launch": {
+        "final_angle_deg": 0.14412282220558298,
+        "late_stroboscopic_envelope": 0.028777733657003614,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 199.69141055050247,
+        "absolute_support_work_j": 811.8584993613678,
+        "absolute_joint_work_j": 2.3733344736198214,
+        "peak_joint_torque_nm": 1.1762750061150937,
+        "energy_residual_j": 2.3952293037865502e-08
+      }
+    },
+    "optimized-3": {
+      "modal_rates": [
+        2.5710914457960987,
+        4.549464482083338,
+        7.079444072120562
+      ],
+      "exact_growth_per_s": [
+        -0.32499999999704804,
+        -0.3249999999906637,
+        -0.32499999997709206
+      ],
+      "averaged_growth_per_s": [
+        -0.325,
+        -0.325,
+        -0.325
+      ],
+      "stable": {
+        "final_angle_deg": 1.1615253764195832,
+        "late_stroboscopic_envelope": 0.07693355442061614,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 200.94227316310605,
+        "absolute_support_work_j": 1070.3403194812577,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 2.2257145460002903e-08
+      },
+      "assisted": {
+        "final_angle_deg": 3.039948612545296e-07,
+        "late_stroboscopic_envelope": 3.206301320786196e-07,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 200.94413833100316,
+        "absolute_support_work_j": 1070.7208108285338,
+        "absolute_joint_work_j": 0.013071408708325514,
+        "peak_joint_torque_nm": 0.06456017803666468,
+        "energy_residual_j": 1.3173754087603129e-08
+      },
+      "launch": {
+        "final_angle_deg": 2.3616003126177203,
+        "late_stroboscopic_envelope": 0.05904657067619465,
+        "peak_displacement_m": 0.06420647922339538,
+        "peak_speed_m_s": 2.9485276108985805,
+        "peak_acceleration_m_s2": 189.99999999999878,
+        "peak_support_power_w": 201.27836215752632,
+        "absolute_support_work_j": 818.2946041932995,
+        "absolute_joint_work_j": 2.4791721201421395,
+        "peak_joint_torque_nm": 1.2281576943439478,
+        "energy_residual_j": 2.6628915072990367e-08
+      }
+    },
+    "unstable-1": {
+      "modal_rates": [
+        4.0
+      ],
+      "exact_growth_per_s": [
+        4.161889177469688
+      ],
+      "averaged_growth_per_s": [
+        4.079079014056741
+      ],
+      "unstable": {
+        "final_angle_deg": 178.3943112916622,
+        "late_stroboscopic_envelope": 3.1409661982863657,
+        "peak_displacement_m": 0.03141618731412571,
+        "peak_speed_m_s": 1.576033720885597,
+        "peak_acceleration_m_s2": 79.37672718872139,
+        "peak_support_power_w": 63.86172262510294,
+        "absolute_support_work_j": 260.9419131321477,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 5.735663943795544e-09
+      }
+    },
+    "unstable-2": {
+      "modal_rates": [
+        2.999999999999999,
+        6.0
+      ],
+      "exact_growth_per_s": [
+        3.9964229212293443,
+        3.6483392553812974
+      ],
+      "averaged_growth_per_s": [
+        3.9544756006029447,
+        3.427168794793716
+      ],
+      "unstable": {
+        "final_angle_deg": 178.87724477184986,
+        "late_stroboscopic_envelope": 3.2724427164281287,
+        "peak_displacement_m": 0.03141618731412571,
+        "peak_speed_m_s": 1.576033720885597,
+        "peak_acceleration_m_s2": 79.37672718872139,
+        "peak_support_power_w": 66.15079085377214,
+        "absolute_support_work_j": 267.63327188454105,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 6.5501470913886806e-09
+      }
+    },
+    "unstable-3": {
+      "modal_rates": [
+        2.5710914457960987,
+        4.549464482083338,
+        7.079444072120562
+      ],
+      "exact_growth_per_s": [
+        3.837539495340169,
+        4.137982852821379,
+        2.705576294864932
+      ],
+      "averaged_growth_per_s": [
+        3.8084815183923304,
+        4.0257343088576,
+        2.3328807663342497
+      ],
+      "unstable": {
+        "final_angle_deg": 176.5536484186064,
+        "late_stroboscopic_envelope": 3.774441538729795,
+        "peak_displacement_m": 0.03141618731412571,
+        "peak_speed_m_s": 1.576033720885597,
+        "peak_acceleration_m_s2": 79.37672718872139,
+        "peak_support_power_w": 66.74845952685602,
+        "absolute_support_work_j": 282.1069200721836,
+        "absolute_joint_work_j": 0.0,
+        "peak_joint_torque_nm": 0.0,
+        "energy_residual_j": 8.343072899208437e-09
+      }
+    },
+    "optimized-asymptotics": [
+      {
+        "hz": 8.000000000000002,
+        "exact_growth": [
+          -0.3249999999927968,
+          -0.3249999999959695,
+          -0.32499999998364104,
+          -0.32499999999704804,
+          -0.3249999999906637,
+          -0.32499999997709206
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 12,
+        "exact_growth": [
+          -0.32499999999753354,
+          -0.32499999999863,
+          -0.324999999994403,
+          -0.3249999999989954,
+          -0.32499999999680257,
+          -0.32499999999216084
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 20,
+        "exact_growth": [
+          -0.3249999999996361,
+          -0.324999999999758,
+          -0.3249999999991599,
+          -0.32499999999984147,
+          -0.32499999999946455,
+          -0.324999999998783
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 40,
+        "exact_growth": [
+          -0.32500000000016677,
+          -0.32500000000009066,
+          -0.3250000000004846,
+          -0.32500000000005935,
+          -0.3250000000003011,
+          -0.3250000000006637
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 80,
+        "exact_growth": [
+          -0.3250000000001895,
+          -0.32500000000015383,
+          -0.3250000000004036,
+          -0.3250000000001182,
+          -0.32500000000020735,
+          -0.3250000000007424
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      }
+    ],
+    "sinusoidal-asymptotics": [
+      {
+        "hz": 8.000000000678535,
+        "exact_growth": [
+          -0.3249999999923447,
+          -0.32499999999571544,
+          -0.32499999998260537,
+          -0.32499999999687074,
+          -0.3249999999900664,
+          -0.3249999999756669
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 12,
+        "exact_growth": [
+          -0.3249999999971489,
+          -0.32499999999840273,
+          -0.32499999999352824,
+          -0.3249999999988339,
+          -0.3249999999963166,
+          -0.3249999999909672
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 20,
+        "exact_growth": [
+          -0.3249999999993472,
+          -0.3249999999996541,
+          -0.32499999999852347,
+          -0.32499999999974216,
+          -0.32499999999917345,
+          -0.32499999999795925
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 40,
+        "exact_growth": [
+          -0.3250000000000772,
+          -0.32500000000007273,
+          -0.3250000000001802,
+          -0.325000000000028,
+          -0.32500000000008167,
+          -0.3250000000002429
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      },
+      {
+        "hz": 80,
+        "exact_growth": [
+          -0.3250000000001271,
+          -0.32500000000005574,
+          -0.32500000000026086,
+          -0.32500000000005574,
+          -0.32500000000019846,
+          -0.32500000000049273
+        ],
+        "averaged_growth": [
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325,
+          -0.325
+        ]
+      }
+    ]
+  },
+  "monodromy_error": 2.2883712702537196e-09,
+  "mass_sensitivity": {
+    "0.9": -0.32499999997160767,
+    "0.95": -0.3249999999745668,
+    "1.0": -0.32499999997709206,
+    "1.05": -0.32499999997925655,
+    "1.1": -0.32499999998113244
+  }
+}
