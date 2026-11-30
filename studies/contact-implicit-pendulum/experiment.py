@@ -80,6 +80,10 @@ def solve(plant, seed, policy, intervals=68):
         if pool:
             return min(pool,key=lambda pair:pair[0])[1]
         raise RuntimeError("No physically verified clearance candidate")
+    # Preserve a verified incumbent while solving the updated mode union.
+    # Using its matching event grid also helps when the coarse relaxation
+    # converges to a different corridor branch.
+    consider(seed)
     warm=seed
     try:
         warm=plan(plant,seed,"exploit" if policy=="exploit" else "allow",
@@ -95,7 +99,8 @@ def solve(plant, seed, policy, intervals=68):
         for support in supports:
             for slip in (-1,1):
                 try:
-                    candidate=polish(plant,warm,face,support,slip,intervals=(38,12,42))
+                    basis=seed if seed.get("face")==face else warm
+                    candidate=polish(plant,basis,face,support,slip,intervals=(44,12,52))
                     consider(candidate)
                 except RuntimeError as error:
                     failures.append(str(error).splitlines()[-1])
