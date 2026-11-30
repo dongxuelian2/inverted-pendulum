@@ -4,7 +4,7 @@ Three planar rigid links swing from hanging rest to upright inside three bounded
 
 ## Run the lab
 
-From the repository root on Linux, macOS or Windows:
+Run these commands from the repository root on Linux or macOS.
 
 ```bash
 cd studies/obstacle-constrained-triple-pendulum
@@ -79,13 +79,14 @@ python -m triple_pendulum solve --scene slalom --output /tmp/slalom.json
 python -m triple_pendulum solve --scene gates
 python -m triple_pendulum solve --scene keyhole
 python -m triple_pendulum solve --scene slalom --method collocation
+python -m triple_pendulum solve --scene slalom --cold --direction positive
 python -m triple_pendulum solve --scene slalom --method shooting --duration 2.45 --obstacles 1.04 --kick-phase swing
 python -m triple_pendulum solve --scene slalom --kick-phase swing --controller tvlqr
 python -m triple_pendulum solve --scene slalom --kick-phase swing --controller feedforward
 python tools/make_preview.py /tmp/slalom.json preview.svg
 ```
 
-The default trials use the 3 mN·m·s balance impulse. Both feedback modes recover from a 3 mN·m·s swing-phase impulse in Staggered posts. The open-loop swing-up baseline fails the same test with the torque still clipped. Collocation provides a second usable solution for Staggered posts. Multiple shooting reduces the local replay speed defect substantially. The independent tests also cover Cartesian inverse dynamics, power balance with damping, RK4 step convergence, continuous collisions between sample times, tracking at tighter DOP853 tolerances, and live replanning with changed geometry and duration.
+The default trials use the 3 mN·m·s balance impulse. Both feedback modes recover from a 3 mN·m·s swing-phase impulse in Staggered posts. The open-loop swing-up baseline fails the same test with the torque still clipped. Both pure collocation and cold continuation also solve Staggered posts. Multiple shooting reduces the local replay speed defect substantially. The independent tests also cover Cartesian inverse dynamics, power balance with damping, RK4 step convergence, continuous collisions between sample times, tracking at tighter DOP853 tolerances, and replanning with changed geometry and duration.
 
 | Preset | Swing time | Upright branch | Continuous environment clearance ≥ | Peak motor torque ≤ |
 | --- | ---: | ---: | ---: | ---: |

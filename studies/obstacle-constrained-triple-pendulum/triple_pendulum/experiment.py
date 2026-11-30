@@ -84,36 +84,41 @@ def feasible(plan):
 
 def design(plant, scene, direction, method, warm):
     iterations = 0
+    continued = warm is None
 
     def solve(seed, algorithm="collocation", mesh=32, iterations_max=110, restore=True, route=0,
-              environment=scene):
+              environment=scene, coarse_path=False):
         nonlocal iterations
         plan = optimize(plant, environment, intervals=mesh, direction=direction, method=algorithm,
                         warm=seed, seed=route, restore=restore, max_iterations=iterations_max,
-                        substeps=10)
+                        substeps=10, coarse_path=coarse_path)
         iterations += plan.iterations
         return plan
 
-    if warm is None:
-        open_scene = replace(scene, walls=((-1.1, 1.1), (-1.1, 1.1)), disks=())
-        warm = solve(None, restore=False, iterations_max=110, environment=open_scene)
+    if continued:
+        reach = max(1., sum(plant.lengths) + plant.radius + .02)
+        open_scene = replace(scene, walls=((-reach, reach), (-reach, reach)), disks=())
+        warm = solve(None, restore=False, environment=open_scene, coarse_path=True)
         configurations = [
-            open_scene, replace(scene, disks=()),
+            replace(scene, disks=()),
             *(replace(scene, disks=tuple((x, y, f * r) for x, y, r in scene.disks))
-              for f in (.65, .85)), scene,
+              for f in (.65, .85, 1.) if scene.disks),
         ]
         for environment in configurations:
-            warm = solve(warm, environment=environment, iterations_max=155)
+            # Keep this continuation on a small stencil. The final solve always
+            # uses the full path stencil and an independent continuous audit.
+            warm = solve(warm, environment=environment, iterations_max=170, coarse_path=True)
             if not feasible(warm):
-                warm = solve(warm, environment=environment, iterations_max=95)
+                warm = solve(warm, environment=environment, iterations_max=170, coarse_path=True)
             if warm.defect > .06 or warm.slack < -.03:
                 break
 
     if method == "hybrid":
-        coarse = solve(warm, mesh=36, iterations_max=65)
         algorithm, mesh = "shooting", max(46, len(warm.time) - 1)
-        if feasible(coarse) or coarse.defect < .005 and coarse.slack > -.004:
-            warm = coarse
+        if not continued:
+            coarse = solve(warm, mesh=36, iterations_max=65)
+            if feasible(coarse) or (coarse.defect < .005 and coarse.slack > -.004):
+                warm = coarse
     elif method == "collocation":
         algorithm, mesh = "collocation", 68
     else:

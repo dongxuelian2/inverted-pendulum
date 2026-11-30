@@ -31,15 +31,17 @@ class Plan:
 class Transcription:
     """Two-endpoint interval functions and their assembled nonlinear program."""
 
-    def __init__(self, plant, scene, intervals, direction, method, substeps=4):
+    def __init__(self, plant, scene, intervals, direction, method, substeps=4, *, coarse_path=False):
         self.plant, self.scene = plant, scene
         self.n, self.h = intervals, scene.duration / intervals
         self.method, self.substeps = method, substeps
+        self.probes = SUBNODES[1:2] if coarse_path else SUBNODES
+        self.speed_reserve = .20 if coarse_path else SPEED_RESERVE
         self.target = direction * UP
         self.scale = np.r_[STATE_SCALE, scene.torque_max]
         self.time = np.linspace(0., scene.duration, intervals + 1)
         max_values = np.r_[np.asarray(scene.angle_max) - ANGLE_RESERVE,
-                           np.asarray(scene.speed_max) - SPEED_RESERVE,
+                           np.asarray(scene.speed_max) - self.speed_reserve,
                            .97 * scene.torque_max] / self.scale
         if np.min(max_values) <= 0:
             raise ValueError("Limits are smaller than the planning reserves")
@@ -71,7 +73,7 @@ class Transcription:
         a, b = left[..., None, :6], right[..., None, :6]
         fa = self.plant.rhs(left[..., :6], left[..., 6])[..., None, :]
         fb = self.plant.rhs(right[..., :6], right[..., 6])[..., None, :]
-        s = SUBNODES
+        s = self.probes
         return (1 + 2 * s) * (1 - s)**2 * a + s**2 * (3 - 2 * s) * b + (
             self.h * s * (1 - s) * ((1 - s) * fa - s * fb))
 
@@ -81,7 +83,7 @@ class Transcription:
         if not midpoint:
             return geometry
         angle = self.scene.angle_max - np.abs(state[..., :3]) - ANGLE_RESERVE
-        speed = (self.scene.speed_max - np.abs(state[..., 3:]) - SPEED_RESERVE) / 8
+        speed = (self.scene.speed_max - np.abs(state[..., 3:]) - self.speed_reserve) / 8
         return np.concatenate((geometry, angle, speed), axis=-1)
 
     def evaluate(self, z):
@@ -183,7 +185,7 @@ class Transcription:
 
 
 def optimize(plant, scene, *, intervals=32, direction=1, method="collocation",
-             seed=0, max_iterations=110, warm=None, substeps=4, restore=False):
+             seed=0, max_iterations=110, warm=None, substeps=4, restore=False, coarse_path=False):
     if method not in {"collocation", "shooting"} or direction not in {-1, 1}:
         raise ValueError("Unknown transcription or direction")
     if not 8 <= intervals <= 100 or max_iterations < 1 or substeps < 1:
@@ -192,5 +194,6 @@ def optimize(plant, scene, *, intervals=32, direction=1, method="collocation",
         raise ValueError("An endpoint violates a geometric or joint constraint")
     if scene.angle_max[0] < np.pi + ANGLE_RESERVE:
         raise ValueError("Base angle limit is smaller than the goal plus the planning reserve")
-    problem = Transcription(plant, scene, intervals, direction, method, substeps)
+    problem = Transcription(plant, scene, intervals, direction, method, substeps,
+                            coarse_path=coarse_path)
     return problem.solve(direction, seed, max_iterations, warm, restore)

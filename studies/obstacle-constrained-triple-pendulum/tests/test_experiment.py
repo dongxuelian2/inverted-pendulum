@@ -64,6 +64,11 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(plan.method, "collocation")
         self.assertTrue(run.certified and run.settled)
 
+    def test_analytic_start_and_obstacle_continuation(self):
+        request = Request(scene="slalom", cold=True, direction="positive")
+        _, _, _, run, *_ = solve_experiment(request)
+        self.assertTrue(run.certified and run.settled)
+
 
 class SolverInputTests(unittest.TestCase):
     def test_reject_malformed_settings(self):
