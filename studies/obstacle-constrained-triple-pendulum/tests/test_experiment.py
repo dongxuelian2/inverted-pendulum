@@ -1,4 +1,6 @@
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
@@ -76,6 +78,35 @@ class SolverInputTests(unittest.TestCase):
                     dict(cold="yes"), dict(obstacles=.3), dict(kick=-.1)):
             with self.subTest(fields=bad), self.assertRaises(ValueError):
                 Request(**bad)
+
+    def test_auto_direction_retries_after_failed_feedback(self):
+        plan = SimpleNamespace(defect=0., slack=0.)
+        failed = SimpleNamespace(certified=False, settled=False)
+        passed = SimpleNamespace(certified=True, settled=True)
+        with (patch("triple_pendulum.experiment.load_seed", return_value=None),
+              patch("triple_pendulum.experiment.design",
+                    return_value=(plan, None, 1)) as design_mock,
+              patch("triple_pendulum.experiment.Nominal",
+                    return_value=SimpleNamespace(error=np.zeros(6))),
+              patch("triple_pendulum.experiment.rollout",
+                    side_effect=[failed, passed])):
+            result = solve_experiment(Request(scene="slalom"))
+        self.assertIs(result[3], passed)
+        self.assertEqual([call.args[2] for call in design_mock.call_args_list], [1, -1])
+        self.assertEqual(len(result[5]), 2)
+
+    def test_auto_direction_preserves_failed_rollout_for_diagnosis(self):
+        plan = SimpleNamespace(defect=0., slack=0.)
+        failed = SimpleNamespace(certified=False, settled=False)
+        with (patch("triple_pendulum.experiment.load_seed", return_value=None),
+              patch("triple_pendulum.experiment.design",
+                    return_value=(plan, None, 1)) as design_mock,
+              patch("triple_pendulum.experiment.Nominal",
+                    return_value=SimpleNamespace(error=np.zeros(6))),
+              patch("triple_pendulum.experiment.rollout", return_value=failed)):
+            result = solve_experiment(Request(scene="slalom"))
+        self.assertIs(result[3], failed)
+        self.assertEqual(design_mock.call_count, 2)
 
     def test_assembled_derivatives(self):
         rng = np.random.default_rng(43)

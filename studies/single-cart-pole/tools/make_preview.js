@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs");
 const path=require("node:path");
-const model=require("./model.js");
+const model=require("../model.js");
 const r=model.simulate();
 if(!r.success) throw Error("Nominal run failed");
 const data=r.trace.filter((_,i)=>i%8===0||i===r.trace.length-1);
@@ -10,4 +10,4 @@ const times=data.map(a=>fixed(a.t/12)).join(";");
 const cart=data.map(a=>fixed(360+a.z[0]*118));
 const angles=data.map(a=>fixed(a.z[2]*180/Math.PI));
 const template="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"720\" height=\"310\" viewBox=\"0 0 720 310\" role=\"img\" aria-label=\"Computed cart-pole swing-up and balance animation\">\n<rect width=\"720\" height=\"310\" rx=\"14\" fill=\"#101923\"/>\n<text x=\"28\" y=\"35\" fill=\"#e6edf3\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"bold\">Single cart-pole · nonlinear swing-up</text>\n<text x=\"28\" y=\"57\" fill=\"#9aafc2\" font-family=\"sans-serif\" font-size=\"12\">RK4 · energy shaping → local pole placement · 12 s loop</text>\n<path d=\"M77 184H643\" stroke=\"#71869a\" stroke-width=\"3\"/><path d=\"M77 171V198M643 171V198\" stroke=\"#71869a\" stroke-width=\"3\"/>\n<path d=\"M360 83V231\" stroke=\"#334353\" stroke-dasharray=\"5 5\"/>\n<g transform=\"translate(360 171)\">\n<animateTransform attributeName=\"transform\" type=\"translate\" values=\"__CART__\" keyTimes=\"__TIMES__\" dur=\"12s\" repeatCount=\"indefinite\"/>\n<rect x=\"-26\" y=\"-9\" width=\"52\" height=\"17\" rx=\"4\" fill=\"#4e91c4\"/><circle cx=\"-17\" cy=\"11\" r=\"5\" fill=\"#c4d5e1\"/><circle cx=\"17\" cy=\"11\" r=\"5\" fill=\"#c4d5e1\"/>\n<g transform=\"rotate(180)\"><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"__ANGLES__\" keyTimes=\"__TIMES__\" dur=\"12s\" repeatCount=\"indefinite\"/><path d=\"M0 0V-82.6\" stroke=\"#f4bb73\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cy=\"-82.6\" r=\"6\" fill=\"#f4bb73\"/></g><circle r=\"5\" fill=\"#e6edf3\"/>\n</g>\n<text x=\"28\" y=\"283\" fill=\"#9aafc2\" font-family=\"sans-serif\" font-size=\"13\">Peak cart travel __X__ m · peak force __F__ N · capture __T__ s</text>\n</svg>\n";
-fs.writeFileSync(path.join(__dirname,"demo.svg"),template.replaceAll("__CART__",cart.map(x=>x+" 171").join(";")).replaceAll("__TIMES__",times).replaceAll("__ANGLES__",angles.join(";")).replace("__X__",r.peakX.toFixed(3)).replace("__F__",r.peakForce.toFixed(2)).replace("__T__",r.firstBalance.toFixed(2)));
+fs.writeFileSync(path.join(__dirname,"..","demo.svg"),template.replaceAll("__CART__",cart.map(x=>x+" 171").join(";")).replaceAll("__TIMES__",times).replaceAll("__ANGLES__",angles.join(";")).replace("__X__",r.peakX.toFixed(3)).replace("__F__",r.peakForce.toFixed(2)).replace("__T__",r.firstBalance.toFixed(2)));

@@ -67,7 +67,7 @@ Acceleration and force are saturated at 12 m/s² and the chosen force limit. The
 
 - Default parameters: $M=1$ kg, $m=0.2$ kg, $L=0.7$ m, $g=9.81$ m/s², $b=0.04$ N·s/m, $d=0.001$ N·m·s/rad, force limit 20 N, rail bounds ±2.4 m.
 - Node.js 18+ is required only for the numerical test and SVG generation.
-- From this directory run: `node test.js` and `node generate-svg.js`.
+- From this directory run: `node tests/test_model.js` and `node tools/make_preview.js`.
 - A settled sample requires $|x|<0.02$ m, $|v|<0.05$ m/s, $|\mathrm{wrap}(\theta)|<0.02$ rad and $|\omega|<0.05$ rad/s. Success means the final trajectory remains within those tolerances for at least one second.
 
 ## Numerical results

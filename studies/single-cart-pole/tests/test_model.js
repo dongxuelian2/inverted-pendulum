@@ -1,5 +1,5 @@
 "use strict";
-const model = require("./model.js");
+const model = require("../model.js");
 function verify(model){
  const checks=[];function check(name,ok){if(!ok)throw Error(name);checks.push(name);}
  const p=model.parameters({b:0,d:0});

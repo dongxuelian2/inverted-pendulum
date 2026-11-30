@@ -175,10 +175,9 @@ def solve_experiment(request, *, tolerance=2e-9, plant=None):
                 return outcome
             if fallback is None:
                 fallback = outcome
-        # A verified nominal plan with a failing disturbed rollout remains useful
-        # for diagnosis. Try the other direction only after exhausting nominal plans.
-        if fallback is not None:
-            return fallback
+    # Exhaust both requested directions before returning a failing disturbed rollout.
+    if fallback is not None:
+        return fallback
     if not attempts:
         raise ValueError("A prescribed endpoint violates geometry or a joint limit")
     best = min(attempts, key=lambda a: a["defect"] + max(0., -a["slack"]))

@@ -7,9 +7,9 @@ All repository content must be written in English: source-code comments, identif
 ## Organization
 
 - Keep one canonical directory in `studies/<descriptive-kebab-case-name>/` per distinct pendulum system or research problem.
-- Maintain the root README as a compact OEIS-style index: study link, status, problem, actual result, and artifact links. Add a computed preview where it adds value.
+- Maintain the root README as a compact OEIS-style index: study link, problem, actual result, and artifact links. Keep the root free of setup instructions and redundant status labels; add a computed preview where it adds value.
 - Keep each study independently runnable and testable. Its README defines assumptions, coordinates, units, equations, algorithms, reproduction commands, and verified results.
-- Keep model code, controller/solver code, tests, and visualization logically separated. Small studies may use a single compact model module if the boundaries remain clear.
+- Keep model code, controller/solver code, tests, and visualization logically separated. Place automated tests in `tests/` and preview-generation utilities in `tools/`. Keep browser entry points and preview SVGs easy to locate. Small studies may use a single compact model module if the boundaries remain clear.
 - Extract shared code only when at least two studies demonstrably benefit; avoid speculative frameworks, placeholder studies, and duplicate canonical artifacts.
 - Preserve existing paths unless a migration is necessary and all references are updated.
 
