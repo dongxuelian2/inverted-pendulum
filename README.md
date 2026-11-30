@@ -52,3 +52,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [3D interactive lab](studies/spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/spherical-inverted-pendulum/README.md) · [Tests](studies/spherical-inverted-pendulum/tests/)
 
   ![Computed spatial swing-up and two-axis tracking](studies/spherical-inverted-pendulum/animation.svg)
+
+- **[Contact-implicit inverted pendulum](studies/contact-implicit-pendulum/)**
+  - **Problem:** Select wall impacts and supported motion during bounded cart-driven swing-up through a rigid corridor.
+  - **Result:** Under a matched 1.95 s deadline, the independently verified impact-assisted candidate uses 5.18 J versus 5.78 J under strict clearance. A separate candidate uses 24 ms of sliding wall support and reduces peak negative cart excursion.
+  - [Interactive lab](studies/contact-implicit-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/contact-implicit-pendulum/README.md) · [Tests](studies/contact-implicit-pendulum/tests/)
+
+  ![Computed impact and sliding-contact swing-up](studies/contact-implicit-pendulum/animation.svg)
