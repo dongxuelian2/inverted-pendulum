@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Live trajectory optimization and feedback for an obstacle-constrained triple pendulum">
+  <title>Triple Pendulum · Control Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <svg viewBox="0 0 42 42" aria-hidden="true">
+        <path d="M10 32 18 22 15 12 30 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="10" cy="32" r="3.5" fill="currentColor"/>
+        <circle cx="18" cy="22" r="3" fill="currentColor"/>
+        <circle cx="15" cy="12" r="3" fill="currentColor"/>
+        <circle cx="30" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <div><p>TRIPLE PENDULUM LAB</p><h1>Obstacle-constrained triple pendulum</h1></div>
+    </div>
+    <span class="model-label">Planar rigid bodies <span>·</span> Single torque input</span>
+  </header>
+  <main>
+    <div class="workbench">
+      <section class="panel stage" aria-labelledby="stage-title">
+        <header class="panel-header">
+          <div><h2 id="stage-title">Motion</h2><p id="scene-caption"></p></div>
+          <div id="status" class="status" role="status" aria-live="polite">Loading scenes</div>
+        </header>
+        <div class="viewport">
+          <svg id="arena" viewBox="-1.08 -1.04 2.16 2.08" role="img"
+               aria-label="Three links, obstacles, chamber walls and tip trace">
+            <defs>
+              <pattern id="grid" width=".1" height=".1" patternUnits="userSpaceOnUse">
+                <path d="M .1 0 H 0 V .1" fill="none" stroke="#28343a" stroke-width=".0025"/>
+              </pattern>
+              <pattern id="hatch" width=".025" height=".025" patternUnits="userSpaceOnUse"
+                       patternTransform="rotate(40)">
+                <path d="M 0 0 V .025" stroke="#d7915f" stroke-opacity=".6" stroke-width=".004"/>
+              </pattern>
+            </defs>
+            <g id="chamber"></g>
+            <g id="obstacles"></g>
+            <path id="history" fill="none" stroke="#78dbbb" stroke-width=".0045" opacity=".65"/>
+            <g id="mechanism"></g>
+          </svg>
+          <div class="stage-clock"><small>Simulation time</small><output id="clock">0.00 s</output><span id="phase">Hanging</span></div>
+          <div class="stage-legend" aria-label="Legend">
+            <span><i class="mint"></i>Base link</span><span><i class="violet"></i>Middle link</span>
+            <span><i class="yellow"></i>Tip link</span><span><i class="dashed"></i>Upright goal</span>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play" type="button" disabled aria-label="Play trajectory">▶ <span>Play</span></button>
+          <button id="restart" class="icon" type="button" aria-label="Return to start" disabled>↺</button>
+          <input id="timeline" aria-label="Simulation time position" type="range" min="0" max="1" step=".001" value="0" disabled>
+          <select id="rate" aria-label="Playback speed">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+        </div>
+      </section>
+      <section class="panel config" aria-labelledby="config-title">
+        <header class="panel-header"><div><h2 id="config-title">Experiment</h2><p>Change parameters to compute a new trajectory</p></div></header>
+        <form id="settings">
+          <label class="field">Scene<select id="scene" name="scene" required></select></label>
+          <p id="scene-description" class="scene-description"></p>
+          <div class="fields">
+            <label class="field">Swing-up time <span>s</span><input name="duration" type="number" required min="1.2" max="4.5" step=".01"></label>
+            <label class="field">Torque limit <span>N·m</span><input name="torque" type="number" required min="3" max="24" step=".1"></label>
+            <label class="field">Obstacle radius <span>×</span><input name="obstacles" type="number" required min=".55" max="1.35" step=".01" value="1"></label>
+            <label class="field">Chamber width <span>×</span><input name="width" type="number" required min=".85" max="1.2" step=".01" value="1"></label>
+            <label class="field">Impulse <span>mN·m·s</span><input name="kick" type="number" required min="0" max="12" step=".1" value="3"></label>
+            <label class="field">Impulse phase<select name="kick_phase"><option value="balance">Balance</option><option value="swing">Swing-up</option></select></label>
+          </div>
+          <details>
+            <summary>Solver and controller</summary>
+            <div class="advanced">
+              <label class="field">Transcription<select name="method"><option value="hybrid">Collocation → multiple shooting</option><option value="shooting">Multiple shooting</option><option value="collocation">Hermite–Simpson collocation</option></select></label>
+              <label class="field">Controller<select name="controller"><option value="nonlinear">Partial feedback linearization</option><option value="tvlqr">Time-varying LQR</option><option value="feedforward">Open-loop swing-up baseline</option></select></label>
+              <label class="field">Upright branch<select name="direction"><option value="auto">Automatic</option><option value="positive">Right (+π)</option><option value="negative">Left (−π)</option></select></label>
+            </div>
+          </details>
+          <button id="solve" class="primary" type="submit" disabled>Solve and verify <span aria-hidden="true">↗</span></button>
+          <p id="result-message" class="result-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <section aria-labelledby="trace-title">
+      <header class="trace-header"><h2 id="trace-title">Telemetry</h2>
+        <button id="export" class="quiet" type="button" disabled>Export run JSON ↓</button></header>
+      <div class="charts">
+        <section class="panel chart"><header><h3>Base torque <small>N·m</small></h3><output id="torque-now">—</output></header><svg id="torque-chart" aria-label="Base torque over time" role="img" viewBox="0 0 340 132"></svg><p><i class="mint"></i>Applied torque <i class="dashed"></i>Torque limit</p></section>
+        <section class="panel chart"><header><h3>Mechanical energy <small>J</small></h3><output id="energy-now">—</output></header><svg id="energy-chart" aria-label="Kinetic, potential and total energy over time" role="img" viewBox="0 0 340 132"></svg><p><i class="violet"></i>Kinetic <i class="yellow"></i>Potential <i class="mint"></i>Total</p></section>
+        <section class="panel chart"><header><h3>Clearance <small>mm</small></h3><output id="clearance-now">—</output></header><svg id="clearance-chart" aria-label="Environment and self clearance over time" role="img" viewBox="0 0 340 132"></svg><p><i class="mint"></i>Environment <i class="violet"></i>Self clearance</p></section>
+      </div>
+      <section class="panel audits" aria-labelledby="audit-title">
+        <header><h3 id="audit-title">Full-trajectory lower bounds</h3><p>Bounded over the continuous numerical interpolant</p></header>
+        <dl id="audit-values">
+          <div><dt>Environment</dt><dd>—</dd></div><div><dt>Self clearance</dt><dd>—</dd></div>
+          <div><dt>Joint angles</dt><dd>—</dd></div><div><dt>Joint speed</dt><dd>—</dd></div>
+          <div><dt>Drive torque</dt><dd>—</dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

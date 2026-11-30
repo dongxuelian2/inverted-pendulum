@@ -12,5 +12,8 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   ![Single cart-pole simulated swing-up](studies/single-cart-pole/demo.svg)
 
 - **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)**
-  - **Problem:** Move three serial passive/actuated links from downward rest to the upright configuration under base-torque, obstacle, and joint constraints.
-  - **Scope:** Nonlinear dynamics, collision-free configuration space, constrained reachability, and trajectory optimization. See the study for the model conventions and research questions.
+  - **Problem.** Swing three serial links from hanging rest to upright using one bounded base torque, with walls, obstacles and joint limits.
+  - **Result.** Three obstacle layouts pass full-trajectory checks with positive clearance and recover from an impulse injected while balancing. The controller uses constrained trajectory optimization followed by sampled feedback.
+  - **Artifacts.** [Derivation and reproduction](studies/obstacle-constrained-triple-pendulum/README.md) · [Live SVG lab](studies/obstacle-constrained-triple-pendulum/README.md#run-the-lab) · [Tests](studies/obstacle-constrained-triple-pendulum/tests/).
+
+  ![Computed triple-pendulum swing-up](studies/obstacle-constrained-triple-pendulum/preview.svg)
