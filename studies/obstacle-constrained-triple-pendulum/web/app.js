@@ -59,8 +59,8 @@ function setupArena(scene, plant) {
     "stroke-width": .008, opacity: ".8", "stroke-dasharray": ".024 .018" });
   element(chamber, "circle", { cx: 0, cy: -length, r: .017, fill: "none",
     stroke: "#a6babd", "stroke-width": .005 });
-  element(chamber, "text", { x: left + .045, y: -top + .072, fill: "#a3b7bb",
-    "font-size": ".035" }, `${round(w)} × ${round(h)} m`);
+  element(chamber, "text", { x: right - .036, y: -top + .072, fill: "#a3b7bb",
+    "font-size": ".035", "text-anchor": "end" }, `${round(w)} × ${round(h)} m`);
   scene.disks.forEach(([x, y, radius], i) => {
     const group = element(obstacles, "g");
     element(group, "title", {}, `Obstacle ${i + 1} · radius ${round(radius * 1000, 0)} mm`);
@@ -171,8 +171,10 @@ function display(t) {
   const [k, v] = data.energy[i];
   $("clock").textContent = round(currentTime) + " s";
   $("timeline").value = currentTime;
-  $("phase").textContent = data.kick_time !== null && Math.abs(currentTime - data.kick_time) < .09
-    ? "Impulse" : (currentTime < data.switch_time ? "Swing-up" : "Upright feedback");
+  let phase = currentTime < data.switch_time ? "Swing-up" : "Upright feedback";
+  if (currentTime === 0) phase = "Hanging";
+  if (data.kick_time !== null && Math.abs(currentTime - data.kick_time) < .09) phase = "Impulse";
+  $("phase").textContent = phase;
   drawLinks(data.joints[i]);
   const first = sampleIndex(Math.max(0, currentTime - 1.15));
   const trace = data.joints.slice(first, i + 1).map(points => points[3]);
