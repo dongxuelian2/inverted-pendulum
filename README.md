@@ -17,3 +17,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive lab](studies/obstacle-constrained-triple-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/obstacle-constrained-triple-pendulum/README.md) · [Tests](studies/obstacle-constrained-triple-pendulum/tests/)
 
   ![Animated optimized swing-up in three obstacle layouts](studies/obstacle-constrained-triple-pendulum/animation.svg)
+
+- **[Variable-length spring pendulum](studies/variable-length-spring-pendulum/)**
+  - **Problem:** Compare fixed, passive spring and motorized telescoping rods under the same swing-up endpoints and actuator limits.
+  - **Result:** Active telescoping reaches upright in 1.05 s versus 1.28 s fixed and 2.00 s passive. At a common 2.50 s deadline it uses 3.03 J across both drives, 33% less than the fixed rod.
+  - [Interactive replay](studies/variable-length-spring-pendulum/web/index.html) · [Mathematics and results](studies/variable-length-spring-pendulum/README.md) · [Tests](studies/variable-length-spring-pendulum/tests/)
+
+  ![Synchronized computed swing-up for fixed, passive and active modes](studies/variable-length-spring-pendulum/animation.svg)
