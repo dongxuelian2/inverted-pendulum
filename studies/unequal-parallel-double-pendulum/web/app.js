@@ -30,7 +30,7 @@ function accept(next) {
 function preset() {
   revision++;
   const name=form.elements.case.value;
-  form.elements.length.value=(presets[name].lengths[1]/presets[name].lengths[0]).toPrecision(7);
+  form.elements.namedItem("length").value=(presets[name].lengths[1]/presets[name].lengths[0]).toPrecision(7);
   form.elements.mass.value=(.17/.19).toPrecision(7);
   form.elements.inertia.value="1";
   form.elements.kick.value=name==="kick"?".39":"0";
