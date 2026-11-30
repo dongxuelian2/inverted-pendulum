@@ -38,3 +38,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive lab](studies/large-deformation-flexible-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/large-deformation-flexible-pendulum/README.md) · [Tests](studies/large-deformation-flexible-pendulum/tests/)
 
   ![Computed swing-up of a continuously bending beam](studies/large-deformation-flexible-pendulum/animation.svg)
+
+- **[Reaction-wheel cube](studies/reaction-wheel-cube/)**
+  - **Problem:** Use three internal rotors to move a rigid cube from its face to an edge and a vertex while respecting unilateral contact and momentum limits.
+  - **Result:** Preload and brake launch reaches vertex balance in 2.89 s and cuts peak motor power from 47.04 W to 32.47 W at matched deadlines. A controlled lean unloads horizontal momentum through gravity, and independent impact tests verify impulse, restitution and energy loss.
+  - [3D interactive lab](studies/reaction-wheel-cube/README.md#run-the-lab) · [Mathematics and results](studies/reaction-wheel-cube/README.md) · [Tests](studies/reaction-wheel-cube/tests/)
+
+  ![Computed three-dimensional face, edge and vertex transfer](studies/reaction-wheel-cube/animation.svg)
