@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>Variable-Length Spring Pendulum</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="trajectory-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <h1>Variable-Length Spring Pendulum</h1>
+        <p class="intro">Three radial mechanisms, one cart and the same downward-to-upright task.</p>
+      </div>
+      <a class="study-link" href="../README.md">Model and results</a>
+    </header>
+
+    <nav class="scenarios" aria-label="Experiment">
+      <button data-scene="fast" aria-pressed="true">Fast swing-up</button>
+      <button data-scene="work" aria-pressed="false">Low work</button>
+      <button data-scene="disturbed" aria-pressed="false">Swing disturbance</button>
+      <button data-scene="height" aria-pressed="false">Height and recovery</button>
+    </nav>
+
+    <section aria-label="Synchronized pendulum comparison">
+      <div class="panels" id="panels"></div>
+      <div class="transport">
+        <button id="play" type="button" aria-label="Pause playback">Pause</button>
+        <button id="reset" type="button" aria-label="Restart playback">Restart</button>
+        <label class="scrub"><span class="sr-only">Playback time</span><input id="scrub" type="range" min="0" max="1000" value="0"></label>
+        <output id="clock" for="scrub">0.00 s</output>
+        <label class="speed"><span class="sr-only">Playback speed</span>
+          <select id="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <p class="description" id="description"></p>
+    </section>
+
+    <section class="analysis" aria-labelledby="energy-title">
+      <div class="energy-heading">
+        <div><h2 id="energy-title">Energy over time</h2><p>Mechanical energy components and cumulative actuator work</p></div>
+        <div class="energy-modes" role="group" aria-label="Mode shown in energy plot">
+          <button data-plot="fixed" aria-pressed="false">Fixed</button>
+          <button data-plot="passive" aria-pressed="false">Passive</button>
+          <button data-plot="active" aria-pressed="true">Active</button>
+        </div>
+      </div>
+      <div class="plot-options">
+        <div id="legend" class="legend"></div>
+        <label><input id="show-work" type="checkbox"> Include actuator work</label>
+      </div>
+      <svg id="chart" viewBox="0 0 760 208" role="img" aria-label="Energy and actuator work with a playback cursor">
+        <g id="grid"></g><g id="lines"></g><g id="cursor"></g>
+      </svg>
+    </section>
+
+    <noscript><p>JavaScript is required for playback. See the <a href="../animation.svg">computed SVG animation</a>.</p></noscript>
+  </main>
+  <template id="panel">
+    <article class="panel">
+      <header><div><h2></h2><p class="mode-description"></p></div><span class="stage"></span></header>
+      <svg class="rig" viewBox="0 0 350 258" role="img">
+        <path class="grid-line" d="M35 22V224M105 22V224M175 22V224M245 22V224M315 22V224M25 31H325M25 74H325M25 117H325M25 160H325M25 203H325"/>
+        <path class="axis" d="M64 130H286M64 125v10m111-10v10m111-10v10M64 140H286"/>
+        <text x="23" y="244">−0.88 m</text><text x="175" y="244" text-anchor="middle">CART RAIL</text><text x="327" y="244" text-anchor="end">+0.88 m</text>
+        <g class="cart">
+          <rect class="cart-body" x="-21" y="-4" width="42" height="15" rx="4"/>
+          <circle class="wheel" cx="-12" cy="12" r="3"/>
+          <circle class="wheel" cx="12" cy="12" r="3"/>
+          <g class="rod">
+            <line class="guide" y1="22" y2="-46"/>
+            <line class="slider" y2="-63"/>
+            <path class="coil"/>
+            <circle class="datum" cy="-63" r="7"/>
+            <circle class="counterweight" r="4"/>
+            <circle class="bob" r="6"/>
+          </g>
+          <circle class="pivot" r="3"/>
+        </g>
+        <g class="flash" opacity="0"><path d="M13 15h14l-7 8h7l-13 12 4-10h-6z"/><text x="33" y="27">Cart impulse</text></g>
+      </svg>
+      <div class="radial">
+        <div><span class="spring-state"></span><strong class="length"></strong></div>
+        <div class="radial-track"><i></i><span class="radial-marker"></span></div>
+        <p class="radial-speed"></p>
+      </div>
+      <dl class="readouts">
+        <div><dt>Cart force</dt><dd class="cart-force"></dd></div>
+        <div><dt>Radial force</dt><dd class="radial-force"></dd></div>
+        <div><dt>Spring energy</dt><dd class="spring-energy"></dd></div>
+      </dl>
+    </article>
+  </template>
+</body>
+</html>
