@@ -1,0 +1,37 @@
+name: Classical serial pendulum tests
+on:
+  push:
+    paths:
+      - 'shared/serial_pendulum/**'
+      - 'studies/single-cart-pole/**'
+      - 'studies/double-serial-pendulum/**'
+      - 'studies/triple-serial-pendulum/**'
+      - '.github/workflows/serial-pendulum.yml'
+  pull_request:
+    paths:
+      - 'shared/serial_pendulum/**'
+      - 'studies/single-cart-pole/**'
+      - 'studies/double-serial-pendulum/**'
+      - 'studies/triple-serial-pendulum/**'
+      - '.github/workflows/serial-pendulum.yml'
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: shared
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [single-cart-pole, double-serial-pendulum, triple-serial-pendulum]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r shared/serial_pendulum/requirements.txt
+      - run: python -m unittest discover -s studies/${{ matrix.study }}/tests -p 'test_serial.py' -v
