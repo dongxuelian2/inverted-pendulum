@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Flexible pendulum laboratory</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body><main>
+  <header>
+    <h1>Large-deformation flexible pendulum</h1>
+    <p>A horizontal cart swings a continuous elastic beam through 180°. Color shows signed curvature.</p>
+  </header>
+  <form id="controls">
+    <label>Controller <select name="case">
+      <option value="flexible">Elastic-aware work minimization</option>
+      <option value="suppressed">Bending-penalized control</option>
+      <option value="stiffer">Stiffer beam</option>
+      <option value="rigid">Rigid rod</option>
+    </select></label>
+    <label>Bending stiffness (N·m²) <input name="stiffness" type="number" min=".08" max=".5" step=".01" value=".18"></label>
+    <label>Replay modes <input name="modes" type="number" min="3" max="6" value="3"></label>
+    <label>Velocity kick (rad/s) <input name="kick" type="number" min="-2" max="2" step=".05" value="0"></label>
+    <label class="check"><input name="feedback" type="checkbox" checked> Feedback</label>
+    <label class="check"><input name="replan" type="checkbox"> Reoptimize trajectory</label>
+    <button type="submit">Recompute</button>
+    <p id="status" role="status"></p>
+  </form>
+  <section class="scene">
+    <canvas id="world" width="1000" height="340" aria-label="Beam, cart, and tip trajectory"></canvas>
+    <div class="summary" id="metrics"></div>
+    <div class="transport">
+      <button id="toggle" type="button">Pause</button>
+      <label for="time" class="clock" id="clock">0.00 s</label>
+      <input id="time" type="range" min="0" max="100" value="0" aria-label="Time">
+    </div>
+  </section>
+  <section class="plots">
+    <div><h2>Mechanical energy <small>J · kinetic, gravity, bending</small></h2><canvas id="energy" width="460" height="146"></canvas></div>
+    <div><h2>Bending coordinates <small>rad</small></h2><canvas id="modes" width="460" height="146"></canvas></div>
+    <div><h2>Outer-fibre strain <small>% · base to tip</small></h2><canvas id="strain" width="460" height="146"></canvas></div>
+    <div><h2>Bending energy density <small>J/m · base to tip</small></h2><canvas id="density" width="460" height="146"></canvas></div>
+  </section>
+</main></body>
+</html>
