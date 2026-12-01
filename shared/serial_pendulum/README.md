@@ -29,3 +29,16 @@ A time-varying discrete Riccati recursion uses frozen linearizations with zero-o
 DOP853 independently integrates the actual nonlinear closed-loop plant and the actuator work, signed work and dissipation. Five audit samples per controller interval check state bounds; the clipped piecewise-linear command also gives an exact input bound on each interval. The final half-second must remain within 0.02 rad or m and 0.05 rad/s or m/s of the desired state. The energy balance includes the impulse's work. Integration tolerance refinement is in the tests. The rail and state checks are sampled numerical checks, not continuous certificates; changing parameters or shortening the horizon may lead to infeasibility or failure. The cart torque and force values have different units and cannot be directly compared; absolute mechanical work is in joules, and is not electrical energy. Controllability ranks of the upright linearizations are full for all six nominal plants.
 
 The browser export is a standalone synchronized replay of the integrated states, including input history and metrics. It is not a browser-side solver.
+
+## README animation
+
+The paired SVGs use nested rigid-body rotation and cart translation transforms, with shape-preserving cubic interpolation between the archived trajectory samples. The display holds the last pose after the four-second swing and fades across the loop reset. The interpolation is for visualization, not an additional dynamic verification. The source samples are retained in `tools/preview-samples.json` for exact reproduction.
+
+To regenerate a preview from a fresh four-second paired solver export, run from the repository root (Node.js 18+):
+
+```bash
+export PYTHONPATH=shared OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m serial_pendulum --order 3 --json /tmp/serial-3.json
+node shared/serial_pendulum/tools/make_preview.js /tmp/serial-3.json /tmp/serial-3.svg
+node --test shared/serial_pendulum/tools/test_preview.js
+```
