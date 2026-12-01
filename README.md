@@ -34,10 +34,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
 - **[Large-deformation flexible inverted pendulum](studies/large-deformation-flexible-pendulum/)**
   - **Problem:** Swing a continuous flexible rod upright with one cart motor while bounding material strain and structural loads.
-  - **Result:** Exact-angle beam collocation and time-varying feedback reach upright from hanging rest at the 1.70 s design deadline. On the same beam, elastic-aware control reduces absolute cart work from 4.698 J to 4.590 J relative to bending-penalized control. A swing-phase velocity disturbance is recovered within the actuator and strain budgets.
+  - **Result:** Exact-angle beam collocation and time-varying feedback reach upright from hanging rest at the 1.70 s design deadline. On the same beam, elastic-aware control reduces absolute cart work from 4.698 J to 4.590 J relative to bending-penalized control. The same feedback also recovers from a 63° initial end-to-end tangent-angle difference within actuator and strain budgets.
   - [Interactive lab](studies/large-deformation-flexible-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/large-deformation-flexible-pendulum/README.md) · [Tests](studies/large-deformation-flexible-pendulum/tests/)
 
-  ![Computed swing-up of a continuously bending beam](studies/large-deformation-flexible-pendulum/animation.svg)
+  ![Computed recovery from a substantially pre-bent beam](studies/large-deformation-flexible-pendulum/bent-animation.svg)
 
 - **[Reaction-wheel cube](studies/reaction-wheel-cube/)**
   - **Problem:** Use three internal rotors to move a rigid cube from its face to an edge and a vertex while respecting unilateral contact and momentum limits.
@@ -45,3 +45,24 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [3D interactive lab](studies/reaction-wheel-cube/README.md#run-the-lab) · [Mathematics and results](studies/reaction-wheel-cube/README.md) · [Tests](studies/reaction-wheel-cube/tests/)
 
   ![Computed three-dimensional face, edge and vertex transfer](studies/reaction-wheel-cube/animation.svg)
+
+- **[Spherical inverted pendulum](studies/spherical-inverted-pendulum/)**
+  - **Problem:** Swing a spherical pendulum upright and track a two-axis cart path under vector actuation and workspace constraints.
+  - **Result:** In the restricted workspace, spatial optimization cuts absolute swing work from 14.29 J to 5.20 J at a common 1.70 s deadline. A spatial trajectory also reaches upright in 1.55 s and follows a two-axis curve within 1.5 cm after a transverse swing-phase kick.
+  - [3D interactive lab](studies/spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/spherical-inverted-pendulum/README.md) · [Tests](studies/spherical-inverted-pendulum/tests/)
+
+  ![Computed spatial swing-up and two-axis tracking](studies/spherical-inverted-pendulum/animation.svg)
+
+- **[Contact-implicit inverted pendulum](studies/contact-implicit-pendulum/)**
+  - **Problem:** Select wall impacts and supported motion during bounded cart-driven swing-up through a rigid corridor.
+  - **Result:** Under a matched 1.95 s deadline, the independently verified impact-assisted candidate uses 5.18 J versus 5.78 J under strict clearance. A separate candidate uses 24 ms of sliding wall support and reduces peak negative cart excursion.
+  - [Interactive lab](studies/contact-implicit-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/contact-implicit-pendulum/README.md) · [Tests](studies/contact-implicit-pendulum/tests/)
+
+  ![Computed impact and sliding-contact swing-up](studies/contact-implicit-pendulum/animation.svg)
+
+- **[Unequal parallel double inverted pendulum](studies/unequal-parallel-double-pendulum/)**
+  - **Problem:** Swing two independent passive rods upright with the same cart drive and characterize the equal-effective-length degeneracy.
+  - **Result:** Joint optimization uses 5.12 J at the common 2.80 s deadline, versus 9.65 J for synchronization and 13.09 J for sequential capture. The equal-effective-length curve leaves an unstable difference mode at double upright.
+  - [Interactive lab](studies/unequal-parallel-double-pendulum/README.md#run-the-lab) · [Controllability map](studies/unequal-parallel-double-pendulum/conditioning.svg) · [Mathematics and results](studies/unequal-parallel-double-pendulum/README.md) · [Tests](studies/unequal-parallel-double-pendulum/tests/)
+
+  ![Computed shared-cart swing-up of unequal parallel pendulums](studies/unequal-parallel-double-pendulum/animation.svg)

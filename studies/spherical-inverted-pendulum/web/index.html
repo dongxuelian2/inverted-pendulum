@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spherical pendulum laboratory</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body><main>
+  <header><h1>Spherical inverted pendulum</h1>
+    <p>Use both cart axes for spatial swing-up, crossing-plane recovery and path tracking.</p></header>
+  <form id="controls">
+    <label>Scenario <select name="case">
+      <option value="track">Restricted region and path tracking</option>
+      <option value="track-wide">Wide region and path tracking</option>
+      <option value="spatial">Spatial swing-up</option>
+      <option value="planar">Strictly planar swing-up</option>
+      <option value="recover">Spatial disturbance recovery</option>
+      <option value="planar-kick">Planar feedback with a transverse kick</option>
+      <option value="tight-spatial">Restricted region · spatial</option>
+      <option value="tight-planar">Restricted region · planar</option>
+      <option value="fast">Fast restricted swing-up</option>
+    </select></label>
+    <label>Azimuth (°) <input name="heading" type="number" min="-180" max="180" step="1" value="0"></label>
+    <label>Length (m) <input name="length" type="number" min=".4" max=".7" step=".01" value=".52"></label>
+    <label>Initial transverse tilt (rad) <input name="offset" type="number" min="-.25" max=".25" step=".01" value="0"></label>
+    <label>Velocity kick (rad/s) <input name="kick" type="number" min="-2" max="2" step=".01" value=".45"></label>
+    <label class="check"><input name="replan" type="checkbox"> Reoptimize</label>
+    <button type="submit">Recompute</button><p id="status" role="status"></p>
+  </form>
+  <section class="scene">
+    <canvas width="1080" height="510" id="world" aria-label="Rotatable 3D cart, path, and pendulum" tabindex="0"></canvas>
+    <div class="legend"><b id="mode"></b><span id="load"></span><span>Drag or use arrow keys to orbit</span>
+      <span>Teal cart path · amber tip path · pink force</span></div>
+    <div class="transport"><button type="button" id="toggle">Pause</button><label for="time" id="clock" class="clock">0.00 s</label>
+      <input id="time" type="range" min="0" max="100" value="0" aria-label="Time"></div>
+  </section>
+  <section class="plots">
+    <div><h2>Orientation <small>° · total tilt and latitude</small></h2><canvas id="a" width="420" height="142"></canvas></div>
+    <div><h2>Mechanical energy <small>J · cart, bob, gravity</small></h2><canvas id="e" width="420" height="142"></canvas></div>
+    <div><h2>Cart drive <small>N · x and y</small></h2><canvas id="f" width="420" height="142"></canvas></div>
+  </section>
+</main></body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Wall-contact pendulum laboratory</title>
+  <link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body><main>
+  <header><h1>Contact-implicit swing-up</h1><p>Compare clearance, impact redirection and sliding wall support.</p></header>
+  <form id="controls">
+    <label>Scenario <select name="case">
+      <option value="exploit">Seek wall support</option><option value="allow">Allow impacts</option>
+      <option value="avoid">Maintain clearance</option><option value="recover">Disturbance recovery</option>
+      <option value="wedge">Sloping obstacle</option></select></label>
+    <label>Left wall (m) <input name="left" type="number" min="-.72" max="-.33" step=".01" value="-.4"></label>
+    <label>Right wall (m) <input name="right" type="number" min=".20" max=".60" step=".01" value=".27"></label>
+    <label>Friction <input name="friction" type="number" min=".02" max=".3" step=".01" value=".10"></label>
+    <label>Restitution <input name="restitution" type="number" min="0" max=".4" step=".01" value="0"></label>
+    <label>Velocity kick (rad/s) <input name="kick" type="number" min="-1.5" max="1.5" step=".01" value="0"></label>
+    <label>Kick time (s) <input name="kickTime" type="number" min=".01" max="2.69" step=".01" value=".64"></label>
+    <label class="check"><input name="feedback" type="checkbox" checked> Feedback</label>
+    <label class="check"><input name="replan" type="checkbox"> Reoptimize</label>
+    <button type="submit">Recompute</button><p id="status" role="status"></p>
+  </form>
+  <section class="scene">
+    <canvas id="world" width="1040" height="370" aria-label="Cart, wall geometry and impulse vectors"></canvas>
+    <div class="summary" id="metrics"></div>
+    <div class="transport">
+      <button id="toggle" type="button">Pause</button><label for="time" id="clock" class="clock">0.00 s</label>
+      <input id="time" type="range" min="0" max="100" value="0" aria-label="Time">
+    </div>
+  </section>
+  <section class="plots">
+    <div><h2>Cart force <small>N</small></h2><canvas id="f" width="460" height="146"></canvas></div>
+    <div><h2>Wall force <small>N · normal and tangent</small></h2><canvas id="r" width="460" height="146"></canvas></div>
+    <div><h2>Energy <small>J · mechanical and impact loss</small></h2><canvas id="e" width="460" height="146"></canvas></div>
+  </section>
+</main></body>
+</html>

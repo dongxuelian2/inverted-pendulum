@@ -57,7 +57,7 @@ def within_budgets(record):
 
 
 def run_case(name, *, seeds, kick=0., offset=0., feedback=True, method="DOP853",
-             replay_modes=None, replay_quadrature=14, stiffness=None, step=.015):
+             replay_modes=None, replay_quadrature=14, stiffness=None, step=.015, initial_bend=0.):
     modes, rigidity, objective = CASES[name]
     if stiffness is not None:
         rigidity = stiffness
@@ -66,7 +66,7 @@ def run_case(name, *, seeds, kick=0., offset=0., feedback=True, method="DOP853",
     plant = replace(beam, modes=modes if replay_modes is None else replay_modes,
                     quadrature=replay_quadrature)
     return plant, replay(plant, tracker, kick=kick, offset=offset, feedback=feedback,
-                         duration=DURATION, step=step, method=method, kick_time=.82)
+                         duration=DURATION, step=step, method=method, kick_time=.82, initial_bend=initial_bend)
 
 
 def display(beam, run):
@@ -82,3 +82,9 @@ def display(beam, run):
     record["radius"] = beam.radius
     record["stiffness"] = beam.stiffness
     return record
+
+def bent_recovery(seeds, rigidity=.18, bend=.55, **kwargs):
+    """Swing a pre-bent hanging beam upright under the original hardware limits."""
+    name = "flexible" if rigidity == .18 else "softer"
+    return run_case("flexible", seeds={**seeds, "flexible": seeds[name]},
+                    stiffness=rigidity, initial_bend=bend, step=.0125, **kwargs)
