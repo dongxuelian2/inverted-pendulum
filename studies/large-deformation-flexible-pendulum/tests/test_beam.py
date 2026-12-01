@@ -54,6 +54,21 @@ class BeamTest(unittest.TestCase):
         self.assertLess(record["energy_residual_j"],2e-6)
         self.assertGreater(record["peak_bending_j"],.005)
 
+    def test_large_initial_bend_recovery(self):
+        # A 0.45 rad first cosine mode gives 0.90 rad end-to-end
+        # tangent difference without changing the mean hanging angle.
+        seeds = load_seeds()
+        candidates = []
+        for case, rigidity in (("flexible", .18), ("softer", .11)):
+            for bend in (.45, -.45, .55, -.55):
+                beam, run = run_case("flexible", seeds={**seeds, "flexible": seeds[case]},
+                                     stiffness=rigidity, initial_bend=bend, step=.0125)
+                row = summarize(beam, run)
+                print("BENT", case, bend, row, flush=True)
+                if within_budgets(row) and row["final_state_inf_norm"] < .05:
+                    candidates.append((case, bend))
+        self.assertTrue(candidates, "No bounded recovery from a substantially bent state")
+
     def test_time_and_space_replay_convergence(self):
         seeds = load_seeds()
         _, first = run_case("flexible",seeds=seeds,step=.02)

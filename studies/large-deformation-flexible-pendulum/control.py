@@ -72,10 +72,14 @@ def project(state, n):
 
 
 def replay(plant, tracker, kick=0., offset=0., kick_time=1.25, feedback=True,
-           duration=5.3, step=.0125, method="DOP853"):
+           duration=5.3, step=.0125, method="DOP853", initial_bend=0.):
     n = plant.dofs
     initial = plant.endpoint(False)
     initial[1] += offset
+    if initial_bend:
+        if plant.modes < 1:
+            raise ValueError("A bent initial state requires a flexible beam")
+        initial[2] = initial_bend
     state = np.r_[initial, np.zeros(3)]
     initial_energy = sum(plant.energy(*np.split(initial,2)))
     impact_work = 0.
