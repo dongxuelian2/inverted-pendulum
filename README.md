@@ -37,7 +37,7 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - **Result:** Exact-angle beam collocation and time-varying feedback reach upright from hanging rest at the 1.70 s design deadline. On the same beam, elastic-aware control reduces absolute cart work from 4.698 J to 4.590 J relative to bending-penalized control. The same feedback also recovers from a 63° initial end-to-end tangent-angle difference within actuator and strain budgets.
   - [Interactive lab](studies/large-deformation-flexible-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/large-deformation-flexible-pendulum/README.md) · [Tests](studies/large-deformation-flexible-pendulum/tests/)
 
-  ![Computed swing-up of a continuously bending beam](studies/large-deformation-flexible-pendulum/animation.svg)
+  ![Computed recovery from a substantially pre-bent beam](studies/large-deformation-flexible-pendulum/bent-animation.svg)
 
 - **[Reaction-wheel cube](studies/reaction-wheel-cube/)**
   - **Problem:** Use three internal rotors to move a rigid cube from its face to an edge and a vertex while respecting unilateral contact and momentum limits.

@@ -67,8 +67,7 @@ class BeamTest(unittest.TestCase):
                     self.assertLess(row["final_state_inf_norm"], .005)
                     self.assertLess(row["energy_residual_j"], 2e-6)
                     if rigidity == .18 and bend == .55:
-                        # Emit a reproducible export for the gallery update.
-                        import base64
+                        import xml.etree.ElementTree as ET
                         import tempfile
                         from pathlib import Path
                         from experiment import display
@@ -77,9 +76,13 @@ class BeamTest(unittest.TestCase):
                             output = Path(directory) / "bent-animation.svg"
                             make_svg({"flexible": display(beam, run)}, output=output,
                                      title="Recovery from a pre-bent beam")
-                            encoded = base64.b64encode(output.read_bytes()).decode()
-                            for i in range(0, len(encoded), 4000):
-                                print("BENTSVG", encoded[i:i+4000], flush=True)
+                            root = ET.parse(output).getroot()
+                            animations = [node for node in root.iter()
+                                          if node.tag.split("}")[-1].startswith("animate")]
+                            self.assertEqual(len(animations), 21)
+                            self.assertTrue(all(node.get("repeatCount") == "indefinite"
+                                                for node in animations))
+
 
     def test_time_and_space_replay_convergence(self):
         seeds = load_seeds()

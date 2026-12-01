@@ -161,6 +161,8 @@ bending energy, and ends with a 0.0324° rigid-angle error. The corresponding
 cart work is 7.170 J. These are disturbed-initial-state replays, not a
 matched-energy comparison or evidence that bending improves swing-up efficiency.
 
+![Computed recovery from a substantially pre-bent beam](bent-animation.svg)
+
 The full eight-case table is in [results.json](results.json) under
 `prebent_recovery`; `tools/make_artifacts.py` reproduces it.
 
