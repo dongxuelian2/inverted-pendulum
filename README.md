@@ -4,12 +4,29 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
 ## Studies
 
-- **[Single cart-pole](studies/single-cart-pole/)**
+- **[Single inverted pendulum — fixed and cart bases](studies/single-cart-pole/)**
   - **Problem:** Swing a passive rigid rod from hanging rest to upright using a bounded horizontal force; stabilize it and recover from disturbances.
   - **Result:** Energy shaping and acceleration-based pole placement achieve balance capture in 1.48 s, with 1.012 m peak travel and 13.03 N peak force.
   - [Interactive demo](studies/single-cart-pole/demo.html) · [Mathematics and results](studies/single-cart-pole/README.md) · [Tests](studies/single-cart-pole/tests/)
 
-  ![Computed cart-pole swing-up](studies/single-cart-pole/demo.svg)
+  - **Matched experiment:** Fixed and cart bases both complete the four-second swing-up and midpoint-impulse recovery; absolute work is 1.40 and 4.24 J respectively.
+  - [Synchronized replay and comparison](studies/single-cart-pole/README.md#matched-fixed-base-and-cart-base-experiment)
+
+  ![Computed paired swing-up](studies/single-cart-pole/serial-animation.svg)
+
+- **[Double serial inverted pendulum — fixed and cart bases](studies/double-serial-pendulum/)**
+  - **Problem:** Swing two serial rods upright with only one base actuator, fixed torque or cart force.
+  - **Result:** Both complete the four-second nominal swing-up and midpoint impulse recovery; absolute work is 4.74 J fixed and 9.02 J cart.
+  - [Mathematics, reproduction and results](studies/double-serial-pendulum/README.md) · [Tests](studies/double-serial-pendulum/tests/)
+
+  ![Computed paired double-pendulum swing-up](studies/double-serial-pendulum/serial-animation.svg)
+
+- **[Triple serial inverted pendulum — fixed and cart bases](studies/triple-serial-pendulum/)**
+  - **Problem:** Swing three serial rods upright with a single bounded input, including the fully passive cart-mounted chain.
+  - **Result:** Both complete the four-second nominal swing-up and midpoint impulse recovery; absolute work is 7.11 J fixed and 20.49 J cart. The disturbed cart reaches its 30 N force limit.
+  - [Mathematics, reproduction and results](studies/triple-serial-pendulum/README.md) · [Tests](studies/triple-serial-pendulum/tests/)
+
+  ![Computed paired triple-pendulum swing-up](studies/triple-serial-pendulum/serial-animation.svg)
 
 - **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)**
   - **Problem:** Swing three serial links from hanging rest to upright through a confined obstacle layout using only one bounded base torque.

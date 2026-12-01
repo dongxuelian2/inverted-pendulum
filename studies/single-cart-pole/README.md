@@ -81,3 +81,31 @@ Acceleration and force are saturated at 12 m/s² and the chosen force limit. The
 | Step refinement | 1.480 | 4.737 | 1.010 | 13.05 |
 
 All five scenarios passed the stated settling, sampled rail and force checks. Conservative RK4 energy drift over 10 seconds was 7.433e-10 J. These are deterministic numerical results for the listed model and settings, not a global guarantee.
+
+## Matched fixed-base and cart-base experiment
+
+The original acceleration/energy-shaping cart-pole above is preserved. This additional experiment uses the same single-input formulation as the two- and three-link studies. Both start from natural hanging rest and are planned to reach upright rest in 4 s, followed by 3 s of balance. See the [unified dynamics, assumptions and algorithms](../../shared/serial_pendulum/README.md).
+
+![Computed synchronized nominal swing-up](serial-animation.svg)
+
+| Nominal metric | Fixed base | Cart base |
+| --- | ---: | ---: |
+| Absolute actuator work (J) | 1.404 | 4.238 |
+| Peak actuator input (approx.) | 0.278 N·m | 8.024 N |
+| Peak cart travel (m) | — | 0.720 |
+
+Both nominal rollouts and both rollouts with a 1 mN·m·s midpoint impulse passed the stated sampled acceptance criteria. The cart disturbance trial's maximum position and speed errors over its last half-second were approximately 0.00000165 and 0.00000358 in their respective coordinate units.
+
+## Reproduction
+
+From the repository root (Linux, Python 3.13):
+
+```bash
+python -m pip install -r shared/serial_pendulum/requirements.txt
+export PYTHONPATH=shared OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m serial_pendulum --order 1 --output /tmp/serial-1.html --json /tmp/serial-1.json
+python -m serial_pendulum --order 1 --kick .001
+python -m unittest discover -s studies/single-cart-pole/tests -p 'test_serial.py' -v
+```
+
+Open the exported HTML in a browser. Use `--base fixed` or `--base cart` for a single system, `--duration` and `--intervals` to replan, and `--open-loop` for the feedforward baseline. A nonzero exit code indicates a failed solve or audit.
