@@ -82,3 +82,9 @@ def display(beam, run):
     record["radius"] = beam.radius
     record["stiffness"] = beam.stiffness
     return record
+
+def bent_recovery(seeds, rigidity=.18, bend=.55, **kwargs):
+    """Swing a pre-bent hanging beam upright under the original hardware limits."""
+    name = "flexible" if rigidity == .18 else "softer"
+    return run_case("flexible", seeds={**seeds, "flexible": seeds[name]},
+                    stiffness=rigidity, initial_bend=bend, step=.0125, **kwargs)

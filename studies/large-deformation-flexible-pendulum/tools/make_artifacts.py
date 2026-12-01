@@ -9,11 +9,11 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from experiment import CASES, ROOT, display, load_seeds, run_case, summarize
+from experiment import CASES, ROOT, bent_recovery, display, load_seeds, run_case, summarize
 from model import Beam
 
 
-def make_svg(reference):
+def make_svg(reference, output=ROOT / "animation.svg", title="Elastic-aware swing-up"):
     data = reference["flexible"]
     t = np.asarray(data["t"])
     points = np.asarray(data["p"])
@@ -26,11 +26,11 @@ def make_svg(reference):
     colors = ["#72d7e3", "#d7e8ed", "#f6b775"]
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">',
-        '<title id="title">Elastic-aware swing-up</title>',
+        f'<title id="title">{title}</title>',
         '<desc id="desc">The continuous beam bends during a cart-driven swing-up. Color indicates curvature.</desc>',
         '<rect width="900" height="440" fill="#101c2b" rx="18"/>',
         '<g font-family="system-ui,sans-serif">',
-        '<text x="36" y="51" font-size="28" font-weight="650" fill="#f2f6fc">Elastic-aware swing-up</text>',
+        f'<text x="36" y="51" font-size="28" font-weight="650" fill="#f2f6fc">{title}</text>',
         '<text x="36" y="77" font-size="14" fill="#a9bfd7">Exact-angle continuum model · signed curvature on the beam</text>',
         '<rect x="36" y="100" width="828" height="305" rx="12" fill="#17283c"/>',
         '<path d="M144 245h552" stroke="#536d8a" stroke-width="2"/>',
@@ -52,7 +52,7 @@ def make_svg(reference):
                    f'repeatCount="indefinite" values="{tint}" keyTimes="{times}"/></polyline>')
     svg.append('<text x="630" y="367" font-size="13" fill="#72d7e3">Negative curvature</text>'
                '<text x="630" y="389" font-size="13" fill="#f6b775">Positive curvature</text></g></svg>')
-    (ROOT / "animation.svg").write_text("\n".join(svg)+"\n")
+    output.write_text("\n".join(svg)+"\n")
 
 
 def main():
@@ -70,6 +70,14 @@ def main():
         for feedback in (True, False):
             plant, run = run_case("flexible",seeds=seeds,kick=kick,feedback=feedback)
             records["disturbance"][f"{kick:g}-{feedback}"] = summarize(plant,run)
+    records["prebent_recovery"] = {}
+    for rigidity in (.18, .11):
+        for bend in (.45, -.45, .55, -.55):
+            beam, run = bent_recovery(seeds, rigidity, bend)
+            records["prebent_recovery"][f"{rigidity:g}/{bend:g}"] = summarize(beam, run)
+            if rigidity == .18 and bend == .55:
+                make_svg({"flexible": display(beam, run)}, output=ROOT / "bent-animation.svg",
+                         title="Recovery from a pre-bent beam")
     records["replay_order"] = {}
     for n in (3,4,5,6):
         plant, run = run_case("flexible",seeds=seeds,replay_modes=n)

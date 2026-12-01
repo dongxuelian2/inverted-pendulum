@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from scipy.integrate import quad
 
-from experiment import load_seeds, run_case, summarize, within_budgets
+from experiment import bent_recovery, load_seeds, run_case, summarize, within_budgets
 from model import Beam
 from optimize import symbolic
 
@@ -55,19 +55,31 @@ class BeamTest(unittest.TestCase):
         self.assertGreater(record["peak_bending_j"],.005)
 
     def test_large_initial_bend_recovery(self):
-        # A 0.45 rad first cosine mode gives 0.90 rad end-to-end
-        # tangent difference without changing the mean hanging angle.
+        # The first cosine mode gives a 1.10 rad end-to-end tangent difference.
         seeds = load_seeds()
-        candidates = []
-        for case, rigidity in (("flexible", .18), ("softer", .11)):
-            for bend in (.45, -.45, .55, -.55):
-                beam, run = run_case("flexible", seeds={**seeds, "flexible": seeds[case]},
-                                     stiffness=rigidity, initial_bend=bend, step=.0125)
-                row = summarize(beam, run)
-                print("BENT", case, bend, row, flush=True)
-                if within_budgets(row) and row["final_state_inf_norm"] < .05:
-                    candidates.append((case, bend))
-        self.assertTrue(candidates, "No bounded recovery from a substantially bent state")
+        for rigidity in (.18, .11):
+            for bend in (.55, -.55):
+                with self.subTest(rigidity=rigidity, bend=bend):
+                    beam, run = bent_recovery(seeds, rigidity, bend)
+                    row = summarize(beam, run)
+                    self.assertTrue(within_budgets(row), row)
+                    self.assertGreater(row["peak_curvature_per_m"], 2.6)
+                    self.assertLess(row["final_state_inf_norm"], .005)
+                    self.assertLess(row["energy_residual_j"], 2e-6)
+                    if rigidity == .18 and bend == .55:
+                        # Emit a reproducible export for the gallery update.
+                        import base64
+                        import tempfile
+                        from pathlib import Path
+                        from experiment import display
+                        from tools.make_artifacts import make_svg
+                        with tempfile.TemporaryDirectory() as directory:
+                            output = Path(directory) / "bent-animation.svg"
+                            make_svg({"flexible": display(beam, run)}, output=output,
+                                     title="Recovery from a pre-bent beam")
+                            encoded = base64.b64encode(output.read_bytes()).decode()
+                            for i in range(0, len(encoded), 4000):
+                                print("BENTSVG", encoded[i:i+4000], flush=True)
 
     def test_time_and_space_replay_convergence(self):
         seeds = load_seeds()
