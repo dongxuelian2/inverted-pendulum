@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kapitza pendulum laboratory</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Vibrational stabilization</h1>
+      <p>Compare one, two, and three links driven by the same vertical support.</p>
+    </header>
+    <form id="controls">
+      <label>Scenario <select name="scenario" id="scenario">
+        <option value="stable">Open-loop capture</option>
+        <option value="unstable">Unstable waveform</option>
+        <option value="assisted">Joint feedback</option>
+        <option value="launch">Hanging to upright</option>
+      </select></label>
+      <label>Waveform <select id="waveform">
+        <option value="optimized">Optimized periodic</option>
+        <option value="sinusoidal">Sinusoidal</option>
+      </select></label>
+      <label>Frequency (Hz) <input name="frequency" type="number" min="4" max="25" step="any" required></label>
+      <label>Fundamental (mm) <input name="amplitude" type="number" min="0" max="120" step="any" required></label>
+      <label>Third harmonic (mm) <input name="harmonic" type="number" min="-12" max="12" step="any" required></label>
+      <label>Initial offset (rad) <input name="angle" type="number" min="0" max=".5" step="any" required></label>
+      <label>Velocity kick (rad/s) <input name="kick" type="number" min="0" max="2" step="any" required></label>
+      <button type="submit">Recompute</button>
+      <p id="status" role="status"></p>
+    </form>
+    <section class="scene">
+      <canvas id="world" width="1000" height="360" aria-label="Synchronized chain motion"></canvas>
+      <div class="transport">
+        <button id="toggle" type="button">Pause</button>
+        <label for="time" class="clock" id="clock">0.00 s</label>
+        <input type="range" id="time" min="0" max="400" value="0" aria-label="Time">
+      </div>
+    </section>
+    <section class="plots">
+      <div><h2>Largest joint angle <small>deg</small></h2><canvas id="angle" width="460" height="159"></canvas></div>
+      <div><h2>Mechanical energy <small>J</small></h2><canvas id="energy" width="460" height="159"></canvas></div>
+      <div><h2>Support mechanical power <small>W</small></h2><canvas id="power" width="460" height="159"></canvas></div>
+    </section>
+    <figure><img src="../phase-map.svg" alt="Floquet map showing the common stability band and averaged threshold"></figure>
+  </main>
+</body>
+</html>
