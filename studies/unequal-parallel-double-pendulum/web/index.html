@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Unequal parallel pendulum laboratory</title>
+  <link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body><main>
+  <header><h1>Unequal parallel pendulums</h1><p>One cart force steers two passive rods through different phases of swing-up.</p></header>
+  <form id="controls">
+    <label>Scenario <select name="case">
+      <option value="joint">Joint optimization</option><option value="sync">Synchronized policy</option>
+      <option value="sequence">Sequential capture</option><option value="kick">Asymmetric velocity kick</option>
+      <option value="mixed">Mixed equilibrium to upright</option><option value="lower">Upright to mixed equilibrium</option>
+      <option value="near-1.02">Near-equal lengths</option><option value="resonance-short">Short-rod resonance</option>
+      <option value="resonance-long">Long-rod resonance</option>
+    </select></label>
+    <label>Length ratio <input name="length" type="number" min=".8" max="2.2" step="any" value="1.7907"></label>
+    <label>Mass ratio <input name="mass" type="number" min=".4" max="2.3" step="any" value=".8947"></label>
+    <label>Inertia factor ratio <input name="inertia" type="number" min=".75" max="1.40" step=".01" value="1"></label>
+    <label>Velocity kick (rad/s) <input name="kick" type="number" min="-1.2" max="1.2" step=".01" value="0"></label>
+    <label class="check"><input name="feedback" type="checkbox" checked> Feedback</label>
+    <label class="check"><input name="replan" type="checkbox"> Reoptimize</label>
+    <button type="submit">Recompute</button><p id="status" role="status"></p>
+  </form>
+  <section class="scene">
+    <canvas id="world" width="1060" height="460" aria-label="Both pendulums and their shared cart"></canvas>
+    <div class="summary" id="metrics"></div>
+    <div class="transport">
+      <button id="toggle" type="button">Pause</button><label for="time" class="clock" id="clock">0.00 s</label>
+      <input id="time" type="range" min="0" max="100" value="0" aria-label="Time">
+    </div>
+  </section>
+  <section class="plots">
+    <div><h2>Relative pendulum energy <small>J · short and long</small></h2><canvas id="e" width="440" height="142"></canvas></div>
+    <div><h2>Cart-to-rod energy flux <small>W</small></h2><canvas id="flux" width="440" height="142"></canvas></div>
+    <div><h2>Angle separation <small>deg</small></h2><canvas id="p" width="440" height="142"></canvas></div>
+    <div><h2>Cart force <small>N</small></h2><canvas id="f" width="440" height="142"></canvas></div>
+  </section>
+  <figure><img src="../conditioning.svg" alt="Condition number map with an equal-effective-length degeneracy curve">
+    <figcaption>The equal effective length curve is length ratio × normalized inertia factor ratio = 1.</figcaption>
+  </figure>
+</main></body>
+</html>

@@ -1,0 +1,317 @@
+{
+  "joint": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 5.121713854235488,
+    "peak_cart_force_n": 13.28432232896691,
+    "peak_cart_travel_m": 0.6509656529637396,
+    "peak_cart_speed_m_s": 1.4428654846104827,
+    "peak_cart_power_w": 9.541752421605993,
+    "path_length_m": 1.995630469217783,
+    "rms_phase_gap_deg": 37.50864380336525,
+    "relative_energy_flux_integral_j": [
+      0.9514315859909025,
+      1.5410906068211172
+    ],
+    "final_angle_deg": 2.623101831587747e-05,
+    "final_state_error": 2.5770478831303726e-06,
+    "energy_residual_j": 4.86649609499068e-11,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "sync": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 9.64866549378245,
+    "peak_cart_force_n": 21.3895441343641,
+    "peak_cart_travel_m": 0.8198661059047884,
+    "peak_cart_speed_m_s": 2.355338950616408,
+    "peak_cart_power_w": 38.807178625754915,
+    "path_length_m": 1.7830906444684267,
+    "rms_phase_gap_deg": 14.578051302283944,
+    "relative_energy_flux_integral_j": [
+      0.8485160769399258,
+      1.4084310414998509
+    ],
+    "final_angle_deg": 1.559647810515717e-05,
+    "final_state_error": 1.2193455195677452e-06,
+    "energy_residual_j": 3.358602840286551e-10,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "sequence": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 13.08710005558157,
+    "peak_cart_force_n": 19.962396783052956,
+    "peak_cart_travel_m": 0.4197819032400271,
+    "peak_cart_speed_m_s": 2.3745856106901093,
+    "peak_cart_power_w": 31.862334492607072,
+    "path_length_m": 2.541004763905642,
+    "rms_phase_gap_deg": 89.999342320403,
+    "relative_energy_flux_integral_j": [
+      0.8779176748413782,
+      1.5403300732305443
+    ],
+    "final_angle_deg": 5.752111278247329e-05,
+    "final_state_error": 1.973617634700198e-06,
+    "energy_residual_j": 1.043195529959462e-10,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "mixed": {
+    "swing_deadline_s": 2.2,
+    "swing_work_j": 8.040296850336475,
+    "peak_cart_force_n": 18.982111035014587,
+    "peak_cart_travel_m": 0.6021991668963687,
+    "peak_cart_speed_m_s": 2.3075825467136966,
+    "peak_cart_power_w": 28.13637487684028,
+    "path_length_m": 1.9922871160205322,
+    "rms_phase_gap_deg": 108.89659282168718,
+    "relative_energy_flux_integral_j": [
+      0.014928653697910462,
+      1.4357398445633027
+    ],
+    "final_angle_deg": 2.9970447339890126e-05,
+    "final_state_error": 2.9722614687192613e-06,
+    "energy_residual_j": 4.541626796861209e-11,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "lower": {
+    "swing_deadline_s": 2.0,
+    "swing_work_j": 2.3986851054035765,
+    "peak_cart_force_n": 12.621572211652882,
+    "peak_cart_travel_m": 0.37821027448428934,
+    "peak_cart_speed_m_s": 1.0826590519672845,
+    "peak_cart_power_w": 8.922903454943294,
+    "path_length_m": 0.9480441692575597,
+    "rms_phase_gap_deg": 114.62899965124147,
+    "relative_energy_flux_integral_j": [
+      -0.7251219196773345,
+      0.007530684608523023
+    ],
+    "final_angle_deg": 3.34329653498263e-05,
+    "final_state_error": 4.853509635003694e-06,
+    "energy_residual_j": 3.6212699505711043e-13,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "near-1.2": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.367243477137398,
+    "peak_cart_force_n": 13.289766043957455,
+    "peak_cart_travel_m": 0.5119925718490766,
+    "peak_cart_speed_m_s": 1.1572121170854976,
+    "peak_cart_power_w": 7.698608558378763,
+    "path_length_m": 1.351164444436712,
+    "rms_phase_gap_deg": 13.854804433142757,
+    "relative_energy_flux_integral_j": [
+      0.9143735462661009,
+      0.9940786724507786
+    ],
+    "final_angle_deg": 3.95582544943234e-05,
+    "final_state_error": 3.887033872815298e-06,
+    "energy_residual_j": 3.2033981023360525e-10,
+    "minimum_rod_clearance_m": 0.074,
+    "conditioning_singular_values": [
+      11.20405680971442,
+      8.646645840444382,
+      1.0133240203918232,
+      0.9854640929297909,
+      0.20455280357200742,
+      0.18015957095568225
+    ]
+  },
+  "near-1.2-kick": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.3153816083209278,
+    "peak_cart_force_n": 13.138616747991545,
+    "peak_cart_travel_m": 0.5119925718490766,
+    "peak_cart_speed_m_s": 1.1572121170854976,
+    "peak_cart_power_w": 7.698608558378763,
+    "path_length_m": 1.3362120355163767,
+    "rms_phase_gap_deg": 12.738654545347561,
+    "relative_energy_flux_integral_j": [
+      0.9198708873864081,
+      0.9829759145824165
+    ],
+    "final_angle_deg": 0.004674020993475148,
+    "final_state_error": 0.00046462276313645695,
+    "energy_residual_j": 3.1846303372162765e-10,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "near-1.08": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.160947736141059,
+    "peak_cart_force_n": 13.63746604705015,
+    "peak_cart_travel_m": 0.4898242286489882,
+    "peak_cart_speed_m_s": 1.1393754048837395,
+    "peak_cart_power_w": 7.403231846953627,
+    "path_length_m": 1.2709402489807924,
+    "rms_phase_gap_deg": 5.800489445025328,
+    "relative_energy_flux_integral_j": [
+      0.9114152830545872,
+      0.8856382720605529
+    ],
+    "final_angle_deg": 5.542151570309458e-05,
+    "final_state_error": 5.45330048192067e-06,
+    "energy_residual_j": 2.555300970819019e-10,
+    "minimum_rod_clearance_m": 0.074,
+    "conditioning_singular_values": [
+      12.41489915803686,
+      9.570602802670868,
+      0.9812346949370089,
+      0.9577697661762345,
+      0.10440213455860482,
+      0.09206910685907582
+    ]
+  },
+  "near-1.08-kick": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.069056542754291,
+    "peak_cart_force_n": 13.177659787596685,
+    "peak_cart_travel_m": 0.4898242286489882,
+    "peak_cart_speed_m_s": 1.1393754048837395,
+    "peak_cart_power_w": 7.403231846953627,
+    "path_length_m": 1.2464075416641092,
+    "rms_phase_gap_deg": 4.523242787225562,
+    "relative_energy_flux_integral_j": [
+      0.9020614744164462,
+      0.8655043382102953
+    ],
+    "final_angle_deg": 0.04194197712063984,
+    "final_state_error": 0.004148960783710479,
+    "energy_residual_j": 8.604333912032303e-11,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "near-1.02": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.0570207950187616,
+    "peak_cart_force_n": 13.514332457423906,
+    "peak_cart_travel_m": 0.47222771741429365,
+    "peak_cart_speed_m_s": 1.1319480063670033,
+    "peak_cart_power_w": 7.142168672729413,
+    "path_length_m": 1.22269851738987,
+    "rms_phase_gap_deg": 1.4749862712082293,
+    "relative_energy_flux_integral_j": [
+      0.9092233699341878,
+      0.8310258754688661
+    ],
+    "final_angle_deg": 5.8968117773737474e-05,
+    "final_state_error": 5.680395696442924e-06,
+    "energy_residual_j": 2.46848957941026e-10,
+    "minimum_rod_clearance_m": 0.074,
+    "conditioning_singular_values": [
+      13.28509113320081,
+      10.238205137373937,
+      0.9754244964118077,
+      0.9534553055195153,
+      0.029097746085782243,
+      0.025681454903354058
+    ]
+  },
+  "near-1.02-kick": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 86.41234598835173,
+    "peak_cart_force_n": 23.0,
+    "peak_cart_travel_m": 24.10317814115021,
+    "peak_cart_speed_m_s": 10.966415275975695,
+    "peak_cart_power_w": 68.00000000000001,
+    "path_length_m": 9.97332274988311,
+    "rms_phase_gap_deg": 3.7805511538957486,
+    "relative_energy_flux_integral_j": [
+      2.2204036177124,
+      2.2572018031021974
+    ],
+    "final_angle_deg": 52.81034468084091,
+    "final_state_error": 24.10317814115021,
+    "energy_residual_j": 1.2882669375713363e-08,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "near-1.005": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 3.033223195234876,
+    "peak_cart_force_n": 13.50341121281335,
+    "peak_cart_travel_m": 0.468760293742065,
+    "peak_cart_speed_m_s": 1.1267362737909037,
+    "peak_cart_power_w": 7.100105229840958,
+    "path_length_m": 1.212574458927681,
+    "rms_phase_gap_deg": 0.3710854164024242,
+    "relative_energy_flux_integral_j": [
+      0.9096997441043336,
+      0.8183144281259638
+    ],
+    "final_angle_deg": 5.947991614089676e-05,
+    "final_state_error": 5.722617394960277e-06,
+    "energy_residual_j": 2.4875226878329215e-10,
+    "minimum_rod_clearance_m": 0.074,
+    "conditioning_singular_values": [
+      13.540416574941576,
+      10.43456565744807,
+      0.9756620947366644,
+      0.9539543314443916,
+      0.0074580213723750895,
+      0.006583987100298765
+    ]
+  },
+  "near-1.005-kick": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 87.55922886285101,
+    "peak_cart_force_n": 23.0,
+    "peak_cart_travel_m": 10.93993919719976,
+    "peak_cart_speed_m_s": 9.952750004445486,
+    "peak_cart_power_w": 68.0,
+    "path_length_m": 8.294962666546038,
+    "rms_phase_gap_deg": 49.2393473518957,
+    "relative_energy_flux_integral_j": [
+      2.0712703631533285,
+      2.4166600888778738
+    ],
+    "final_angle_deg": 158.82737164823126,
+    "final_state_error": 9.952750004445486,
+    "energy_residual_j": 6.982799560795172e-09,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "kick": {
+    "swing_deadline_s": 2.8,
+    "swing_work_j": 5.26709459368432,
+    "peak_cart_force_n": 13.293498480979332,
+    "peak_cart_travel_m": 0.6509656529637396,
+    "peak_cart_speed_m_s": 1.4428654846104827,
+    "peak_cart_power_w": 9.541752421605993,
+    "path_length_m": 1.973163131800335,
+    "rms_phase_gap_deg": 34.999965486718516,
+    "relative_energy_flux_integral_j": [
+      0.9664924828736214,
+      1.5375584464822023
+    ],
+    "final_angle_deg": 0.01271734123083895,
+    "final_state_error": 0.0017094221875949983,
+    "energy_residual_j": 7.212858088578855e-11,
+    "minimum_rod_clearance_m": 0.074
+  },
+  "resonance-short": {
+    "frequencies_hz": [
+      0.9310350633172539,
+      0.6957527030473741
+    ],
+    "target": 0,
+    "final_cycle_mean_excitation_j": [
+      0.07178443770969023,
+      0.0007759707570014862
+    ],
+    "peak_force_n": 0.8192622608063483
+  },
+  "resonance-long": {
+    "frequencies_hz": [
+      0.9310350633172539,
+      0.6957527030473741
+    ],
+    "target": 1,
+    "final_cycle_mean_excitation_j": [
+      0.0008759710171629173,
+      0.08816790896208566
+    ],
+    "peak_force_n": 0.7909701668789734
+  },
+  "mass_ratio_conditioning": {
+    "0.45": 36.943752079152134,
+    "0.75": 38.673176498572225,
+    "1.0": 40.12978792539463,
+    "1.6": 43.67518768047725,
+    "2.2": 47.2778597249438
+  }
+}

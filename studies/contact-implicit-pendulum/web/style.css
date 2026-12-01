@@ -1,0 +1,43 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #ebf3fc;
+  background: #101c2b;
+  --line: #324861;
+  --pane: #17283c;
+  --muted: #a9bfd7;
+  --accent: #7ce1e1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1200px; margin: auto; padding: 2.6rem clamp(1rem, 4vw, 3rem); }
+h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 4rem); letter-spacing: -.055em; }
+header p { color: var(--muted); margin: .6rem 0 1.8rem; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(123px, 1fr)); gap: .75rem; align-items: end; }
+label { display: grid; gap: .3rem; font-size: .82rem; color: var(--muted); }
+input, select, button {
+  min-height: 2.3rem; padding: .42rem .55rem; border-radius: .4rem; border: 1px solid var(--line);
+  color: #ebf3fc; background: var(--pane); font: inherit; width: 100%;
+}
+button { cursor: pointer; font-weight: 650; }
+button[type="submit"] { color: #102331; background: var(--accent); }
+button:disabled { opacity: .5; cursor: wait; }
+#status { grid-column: 1 / -1; min-height: 1.2em; color: var(--muted); margin: .1rem 0 .65rem; }
+canvas { display: block; width: 100%; height: auto; }
+.scene, .plots > div { background: var(--pane); border: 1px solid var(--line); border-radius: .85rem; }
+.scene { overflow: hidden; }
+.transport { display: grid; grid-template-columns: 5.4rem 4.5rem 1fr; gap: .7rem; align-items: center; padding: 0 .9rem .8rem; }
+.clock { font: .86rem ui-monospace, monospace; white-space: nowrap; }
+input[type="range"] { accent-color: var(--accent); }
+.plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem; margin-top: .8rem; }
+.plots > div { padding: .7rem; }
+h2 { margin: 0; font-size: .95rem; }
+small { color: var(--muted); font-weight: 400; }
+figure { margin: 1.3rem auto 0; max-width: 830px; }
+figure img { width: 100%; }
+@media (max-width: 540px) { main { padding-top: 1.4rem; } }
+:root { --accent: #fec77f; --pane: #19283a; }
+.summary { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; padding: .2rem .9rem .9rem; color: var(--muted); font-size: .85rem; }
+.summary strong { color: #ebf3fc; }
+.check { display: flex; align-items: center; align-self: center; }
+.check input { width: 1rem; height: 1rem; min-height: auto; accent-color: var(--accent); }
+:root { --accent: #f6bb83; }

@@ -148,6 +148,24 @@ over these replays, while peak curvature changes by several percent.
 The controller tracks the dominant modes more accurately than it predicts
 the largest local bending strain.
 
+### Recovery from substantial bending
+
+The same swing-up feedback was replayed from hanging rest with the first
+cosine bending mode initialized at ±0.45 or ±0.55 rad, with all velocities
+zero. The latter corresponds to an end-to-end tangent-angle difference of
+1.10 rad (63.0°). All eight combinations of initial bend and stiffness
+(0.18 or 0.11 N·m²) satisfy the original actuator and structural budgets and
+recover to upright by 3.60 s. The nominal 0.18 N·m², +0.55 rad case reaches
+2.805 m⁻¹ curvature and 1.122% outer-fibre strain, stores up to 0.207 J of
+bending energy, and ends with a 0.0324° rigid-angle error. The corresponding
+cart work is 7.170 J. These are disturbed-initial-state replays, not a
+matched-energy comparison or evidence that bending improves swing-up efficiency.
+
+![Computed recovery from a substantially pre-bent beam](bent-animation.svg)
+
+The full eight-case table is in [results.json](results.json) under
+`prebent_recovery`; `tools/make_artifacts.py` reproduces it.
+
 ## Run the lab
 
 [Open the HTML replay](web/index.html) to compare the stored trajectories
