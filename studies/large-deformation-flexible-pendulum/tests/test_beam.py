@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from scipy.integrate import quad
 
-from experiment import load_seeds, run_case, summarize, within_budgets
+from experiment import bent_recovery, load_seeds, run_case, summarize, within_budgets
 from model import Beam
 from optimize import symbolic
 
@@ -53,6 +53,36 @@ class BeamTest(unittest.TestCase):
         self.assertLess(record["final_rigid_angle_deg"],.30)
         self.assertLess(record["energy_residual_j"],2e-6)
         self.assertGreater(record["peak_bending_j"],.005)
+
+    def test_large_initial_bend_recovery(self):
+        # The first cosine mode gives a 1.10 rad end-to-end tangent difference.
+        seeds = load_seeds()
+        for rigidity in (.18, .11):
+            for bend in (.55, -.55):
+                with self.subTest(rigidity=rigidity, bend=bend):
+                    beam, run = bent_recovery(seeds, rigidity, bend)
+                    row = summarize(beam, run)
+                    self.assertTrue(within_budgets(row), row)
+                    self.assertGreater(row["peak_curvature_per_m"], 2.6)
+                    self.assertLess(row["final_state_inf_norm"], .005)
+                    self.assertLess(row["energy_residual_j"], 2e-6)
+                    if rigidity == .18 and bend == .55:
+                        import xml.etree.ElementTree as ET
+                        import tempfile
+                        from pathlib import Path
+                        from experiment import display
+                        from tools.make_artifacts import make_svg
+                        with tempfile.TemporaryDirectory() as directory:
+                            output = Path(directory) / "bent-animation.svg"
+                            make_svg({"flexible": display(beam, run)}, output=output,
+                                     title="Recovery from a pre-bent beam")
+                            root = ET.parse(output).getroot()
+                            animations = [node for node in root.iter()
+                                          if node.tag.split("}")[-1].startswith("animate")]
+                            self.assertEqual(len(animations), 21)
+                            self.assertTrue(all(node.get("repeatCount") == "indefinite"
+                                                for node in animations))
+
 
     def test_time_and_space_replay_convergence(self):
         seeds = load_seeds()

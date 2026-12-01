@@ -161,8 +161,13 @@ def simulate(model, wave, scenario, duration=10.0, sample_step=.01, method="DOP8
             before = metrics(start, state)[3]
             state[n:2*n] += scenario.kick * (-1.)**np.arange(n)
             incident_energy = metrics(start, state)[3] - before
-        res = solve_ivp(rhs, (start, stop), state, method=method, dense_output=True,
-                        rtol=2e-9, atol=1e-10, max_step=1/(12*wave.frequency))
+        # Integrate the left-hand drive at phase boundaries. Absolute power has
+        # cusps at zero crossings; resolve those independently of angle accuracy.
+        def segment_rhs(t, z):
+            return rhs(min(t, np.nextafter(stop, start)), z)
+
+        res = solve_ivp(segment_rhs, (start, stop), state, method=method, dense_output=True,
+                        rtol=2e-11, atol=1e-12, max_step=1/(32*wave.frequency))
         if not res.success:
             raise RuntimeError(res.message)
         selected = (times >= start) & ((times < stop) if stop < duration else (times <= stop))

@@ -1,23 +1,23 @@
 {
   "rigid": {
-    "final_rigid_angle_deg": 2.498549345787456e-05,
-    "final_state_inf_norm": 1.8961835398412414e-06,
+    "final_rigid_angle_deg": 0.00002498549345787456,
+    "final_state_inf_norm": 0.0000018961835398412414,
     "peak_force_n": 12.916269084186608,
     "peak_power_w": 16.293309481554044,
     "peak_cart_travel_m": 0.6414342894869267,
     "peak_cart_speed_m_s": 1.7729165149260402,
-    "peak_curvature_per_m": 0.0,
-    "peak_outer_fibre_strain": 0.0,
-    "peak_section_moment_nm": 0.0,
+    "peak_curvature_per_m": 0,
+    "peak_outer_fibre_strain": 0,
+    "peak_section_moment_nm": 0,
     "peak_hinge_force_n": 8.562268345500923,
-    "peak_bending_j": 0.0,
-    "bending_energy_released_j": 0.0,
+    "peak_bending_j": 0,
+    "bending_energy_released_j": 0,
     "absolute_cart_work_j": 4.611204159273839,
-    "energy_residual_j": 5.843479475992064e-07
+    "energy_residual_j": 5.843479475992064e-7
   },
   "flexible": {
-    "final_rigid_angle_deg": 3.129208939798165e-05,
-    "final_state_inf_norm": 2.3444803198833377e-06,
+    "final_rigid_angle_deg": 0.00003129208939798165,
+    "final_state_inf_norm": 0.0000023444803198833377,
     "peak_force_n": 13.863216580445918,
     "peak_power_w": 17.677791043913007,
     "peak_cart_travel_m": 0.6152395502662195,
@@ -29,11 +29,11 @@
     "peak_bending_j": 0.009918666437836166,
     "bending_energy_released_j": 0.04421484896848001,
     "absolute_cart_work_j": 4.58991759559433,
-    "energy_residual_j": 3.85224810384166e-09
+    "energy_residual_j": 3.85224810384166e-9
   },
   "suppressed": {
-    "final_rigid_angle_deg": 1.3023704451726677e-05,
-    "final_state_inf_norm": 1.1759843833642577e-06,
+    "final_rigid_angle_deg": 0.000013023704451726677,
+    "final_state_inf_norm": 0.0000011759843833642577,
     "peak_force_n": 13.152619666452155,
     "peak_power_w": 17.66836587283261,
     "peak_cart_travel_m": 0.6049074980786636,
@@ -45,11 +45,11 @@
     "peak_bending_j": 0.007699814646840934,
     "bending_energy_released_j": 0.027884687397635655,
     "absolute_cart_work_j": 4.697920585246005,
-    "energy_residual_j": 4.794670410701585e-09
+    "energy_residual_j": 4.794670410701585e-9
   },
   "stiffer": {
-    "final_rigid_angle_deg": 3.2808337104923867e-06,
-    "final_state_inf_norm": 2.7865270580154917e-07,
+    "final_rigid_angle_deg": 0.0000032808337104923867,
+    "final_state_inf_norm": 2.7865270580154917e-7,
     "peak_force_n": 13.73277640339977,
     "peak_power_w": 17.875007632832126,
     "peak_cart_travel_m": 0.6104560419693096,
@@ -64,8 +64,8 @@
     "energy_residual_j": 1.392844173331298e-11
   },
   "softer": {
-    "final_rigid_angle_deg": 8.064535777442866e-06,
-    "final_state_inf_norm": 3.36257695683896e-07,
+    "final_rigid_angle_deg": 0.000008064535777442866,
+    "final_state_inf_norm": 3.36257695683896e-7,
     "peak_force_n": 13.925254700840906,
     "peak_power_w": 17.763928851329183,
     "peak_cart_travel_m": 0.6276640786638354,
@@ -147,7 +147,7 @@
     "1.2-True": {
       "final_rigid_angle_deg": 0.7892779653664329,
       "final_state_inf_norm": 0.0569839899368695,
-      "peak_force_n": 24.0,
+      "peak_force_n": 24,
       "peak_power_w": 48.10424069591504,
       "peak_cart_travel_m": 0.6152395502662195,
       "peak_cart_speed_m_s": 2.652766564417865,
@@ -158,7 +158,7 @@
       "peak_bending_j": 0.011687170728140375,
       "bending_energy_released_j": 0.06544958425001014,
       "absolute_cart_work_j": 10.60204348379505,
-      "energy_residual_j": 1.4988102148283389e-09
+      "energy_residual_j": 1.4988102148283389e-9
     },
     "1.2-False": {
       "final_rigid_angle_deg": 75.83496480004641,
@@ -179,8 +179,8 @@
   },
   "replay_order": {
     "3": {
-      "final_rigid_angle_deg": 3.129208939798165e-05,
-      "final_state_inf_norm": 2.3444803198833377e-06,
+      "final_rigid_angle_deg": 0.00003129208939798165,
+      "final_state_inf_norm": 0.0000023444803198833377,
       "peak_force_n": 13.863216580445918,
       "peak_power_w": 17.677791043913007,
       "peak_cart_travel_m": 0.6152395502662195,
@@ -192,11 +192,11 @@
       "peak_bending_j": 0.009918666437836166,
       "bending_energy_released_j": 0.04421484896848001,
       "absolute_cart_work_j": 4.58991759559433,
-      "energy_residual_j": 3.85224810384166e-09
+      "energy_residual_j": 3.85224810384166e-9
     },
     "4": {
-      "final_rigid_angle_deg": 3.937202524233547e-05,
-      "final_state_inf_norm": 3.2275429585922037e-06,
+      "final_rigid_angle_deg": 0.00003937202524233547,
+      "final_state_inf_norm": 0.0000032275429585922037,
       "peak_force_n": 13.86329143171068,
       "peak_power_w": 17.676986920410492,
       "peak_cart_travel_m": 0.6152470232593585,
@@ -211,8 +211,8 @@
       "energy_residual_j": 4.940306497225322e-11
     },
     "5": {
-      "final_rigid_angle_deg": 5.427212817876442e-05,
-      "final_state_inf_norm": 4.537231080682078e-06,
+      "final_rigid_angle_deg": 0.00005427212817876442,
+      "final_state_inf_norm": 0.000004537231080682078,
       "peak_force_n": 13.863133333879244,
       "peak_power_w": 17.674933440514273,
       "peak_cart_travel_m": 0.6152486579901661,
@@ -227,8 +227,8 @@
       "energy_residual_j": 1.154621970950176e-12
     },
     "6": {
-      "final_rigid_angle_deg": 5.5399375774548606e-05,
-      "final_state_inf_norm": 4.641412534995929e-06,
+      "final_rigid_angle_deg": 0.000055399375774548606,
+      "final_state_inf_norm": 0.000004641412534995929,
       "peak_force_n": 13.86314276710156,
       "peak_power_w": 17.67485320618189,
       "peak_cart_travel_m": 0.6152493332025594,
@@ -289,5 +289,135 @@
       137.92241694286724,
       182.6466657645168
     ]
+  },
+  "prebent_recovery": {
+    "0.18/0.45": {
+      "final_rigid_angle_deg": 0.028410370891661055,
+      "final_state_inf_norm": 0.0012579337618262706,
+      "peak_force_n": 21.124114769962272,
+      "peak_power_w": 21.21697344063872,
+      "peak_cart_travel_m": 0.6412231640319642,
+      "peak_cart_speed_m_s": 1.7730511480267628,
+      "peak_curvature_per_m": 2.2781638683042655,
+      "peak_outer_fibre_strain": 0.009112655473217062,
+      "peak_section_moment_nm": 0.40732510702900976,
+      "peak_hinge_force_n": 8.2540172403214,
+      "peak_bending_j": 0.13836426169988733,
+      "bending_energy_released_j": 0.2264080062076881,
+      "absolute_cart_work_j": 6.514646836576019,
+      "energy_residual_j": 1.9371022147440797e-11
+    },
+    "0.18/-0.45": {
+      "final_rigid_angle_deg": 0.025260449592622948,
+      "final_state_inf_norm": 0.0014681618587162445,
+      "peak_force_n": 24,
+      "peak_power_w": 21.281784828927652,
+      "peak_cart_travel_m": 0.5774458094567428,
+      "peak_cart_speed_m_s": 2.158397889766123,
+      "peak_curvature_per_m": 2.293357950371895,
+      "peak_outer_fibre_strain": 0.009173431801487579,
+      "peak_section_moment_nm": 0.4108132716028863,
+      "peak_hinge_force_n": 9.36196539308589,
+      "peak_bending_j": 0.13836426169988733,
+      "bending_energy_released_j": 0.3966577754088671,
+      "absolute_cart_work_j": 7.258405765110621,
+      "energy_residual_j": 1.249184653287494e-11
+    },
+    "0.18/0.55": {
+      "final_rigid_angle_deg": 0.03241708316554859,
+      "final_state_inf_norm": 0.001392945472902332,
+      "peak_force_n": 24,
+      "peak_power_w": 25.316569108161733,
+      "peak_cart_travel_m": 0.6385925936781173,
+      "peak_cart_speed_m_s": 1.8889586592539402,
+      "peak_curvature_per_m": 2.804645038990886,
+      "peak_outer_fibre_strain": 0.011218580155963545,
+      "peak_section_moment_nm": 0.5032694811019927,
+      "peak_hinge_force_n": 8.392601041547767,
+      "peak_bending_j": 0.2066922921689675,
+      "bending_energy_released_j": 0.3392528689607961,
+      "absolute_cart_work_j": 7.169821155767157,
+      "energy_residual_j": 2.1874961564360973e-10
+    },
+    "0.18/-0.55": {
+      "final_rigid_angle_deg": 0.029588054708720418,
+      "final_state_inf_norm": 0.0018128158434799898,
+      "peak_force_n": 24,
+      "peak_power_w": 21.70189054627735,
+      "peak_cart_travel_m": 0.5689603266055453,
+      "peak_cart_speed_m_s": 2.232757119396201,
+      "peak_curvature_per_m": 2.814156469347712,
+      "peak_outer_fibre_strain": 0.011256625877390848,
+      "peak_section_moment_nm": 0.505766945517857,
+      "peak_hinge_force_n": 11.747012554932345,
+      "peak_bending_j": 0.2066922921689675,
+      "bending_energy_released_j": 0.5448302164063821,
+      "absolute_cart_work_j": 8.150460509927425,
+      "energy_residual_j": 1.3818020339062542e-10
+    },
+    "0.11/0.45": {
+      "final_rigid_angle_deg": 0.022229863209140974,
+      "final_state_inf_norm": 0.0009495654480294415,
+      "peak_force_n": 18.91248882034293,
+      "peak_power_w": 21.60439898327251,
+      "peak_cart_travel_m": 0.6339718280990754,
+      "peak_cart_speed_m_s": 1.9020815096965007,
+      "peak_curvature_per_m": 2.2877209638079883,
+      "peak_outer_fibre_strain": 0.009150883855231953,
+      "peak_section_moment_nm": 0.25380952653030125,
+      "peak_hinge_force_n": 8.564621163450141,
+      "peak_bending_j": 0.08455593770548671,
+      "bending_energy_released_j": 0.14012794603809225,
+      "absolute_cart_work_j": 6.775648486616283,
+      "energy_residual_j": 5.491757049114199e-11
+    },
+    "0.11/-0.45": {
+      "final_rigid_angle_deg": 0.019606556171287967,
+      "final_state_inf_norm": 0.0011824918544173918,
+      "peak_force_n": 24,
+      "peak_power_w": 22.88596834268412,
+      "peak_cart_travel_m": 0.592178680444375,
+      "peak_cart_speed_m_s": 2.126036304784134,
+      "peak_curvature_per_m": 2.4916137047798377,
+      "peak_outer_fibre_strain": 0.00996645481911935,
+      "peak_section_moment_nm": 0.27489982074184616,
+      "peak_hinge_force_n": 8.633132140984745,
+      "peak_bending_j": 0.09164397462494896,
+      "bending_energy_released_j": 0.29489938663539994,
+      "absolute_cart_work_j": 6.506163125657449,
+      "energy_residual_j": 9.072517737074293e-11
+    },
+    "0.11/0.55": {
+      "final_rigid_angle_deg": 0.023552147998292024,
+      "final_state_inf_norm": 0.0009607088056923385,
+      "peak_force_n": 21.263920574687802,
+      "peak_power_w": 24.95697891064128,
+      "peak_cart_travel_m": 0.6262992469876607,
+      "peak_cart_speed_m_s": 2.0148403809591833,
+      "peak_curvature_per_m": 2.8110150384831107,
+      "peak_outer_fibre_strain": 0.011244060153932443,
+      "peak_section_moment_nm": 0.3126820191173583,
+      "peak_hinge_force_n": 8.574223259655474,
+      "peak_bending_j": 0.12631195632548015,
+      "bending_energy_released_j": 0.2024981041618808,
+      "absolute_cart_work_j": 7.4172320301575265,
+      "energy_residual_j": 2.1793647442258646e-10
+    },
+    "0.11/-0.55": {
+      "final_rigid_angle_deg": 0.022465885813928464,
+      "final_state_inf_norm": 0.001572622077315251,
+      "peak_force_n": 24,
+      "peak_power_w": 25.578406050837994,
+      "peak_cart_travel_m": 0.5793305566380945,
+      "peak_cart_speed_m_s": 2.230717174125909,
+      "peak_curvature_per_m": 2.8896667757950496,
+      "peak_outer_fibre_strain": 0.011558667103180199,
+      "peak_section_moment_nm": 0.3205806493818436,
+      "peak_hinge_force_n": 10.702827338156142,
+      "peak_bending_j": 0.12631195632548015,
+      "bending_energy_released_j": 0.38879100103695863,
+      "absolute_cart_work_j": 7.407062245170446,
+      "energy_residual_j": 1.5662915409109246e-10
+    }
   }
 }
