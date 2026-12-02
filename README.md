@@ -77,6 +77,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed impact and sliding-contact swing-up](studies/contact-implicit-pendulum/animation.svg)
 
+- **[Unhinged free-rod manipulation](studies/unhinged-free-rod/)**
+  - **Problem:** Deploy a free rod from flat rest and toss, catch, and balance it through unilateral platform contact.
+  - **Result:** Flat deployment captures upright at 0.900 s. A separate end-over-end toss catches the opposite tip in 0.348 s and returns to rolling after a lateral impulse.
+  - [Interactive lab](studies/unhinged-free-rod/README.md#run-the-lab) · [Contact mechanics and results](studies/unhinged-free-rod/README.md) · [Tests](studies/unhinged-free-rod/tests/)
+
+  ![Computed deployment, release, free flip and catch](studies/unhinged-free-rod/animation.svg)
+
 - **[Unequal parallel double inverted pendulum](studies/unequal-parallel-double-pendulum/)**
   - **Problem:** Swing two independent passive rods upright with the same cart drive and characterize the equal-effective-length degeneracy.
   - **Result:** Joint optimization uses 5.12 J at the common 2.80 s deadline, versus 9.65 J for synchronization and 13.09 J for sequential capture. The equal-effective-length curve leaves an unstable difference mode at double upright.
