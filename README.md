@@ -70,6 +70,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed spatial swing-up and two-axis tracking](studies/spherical-inverted-pendulum/animation.svg)
 
+- **[Spatial double spherical inverted pendulum](studies/double-spherical-inverted-pendulum/)**
+  - **Problem:** Swing two passive spherical joints upright and track a two-axis cart path at bounded vector force.
+  - **Result:** At the matched 2.65 s deadline, spatial swing work is 4.03 J versus 6.83 J for the planar solution. Spatial feedback recovers from an oblique tip impulse and tracks within 7.62 mm.
+  - [3D interactive lab](studies/double-spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/double-spherical-inverted-pendulum/README.md) · [Tests](studies/double-spherical-inverted-pendulum/tests/)
+
+  ![Computed noncoplanar two-link swing and oblique disturbance recovery](studies/double-spherical-inverted-pendulum/animation.svg)
+
 - **[Contact-implicit inverted pendulum](studies/contact-implicit-pendulum/)**
   - **Problem:** Select wall impacts and supported motion during bounded cart-driven swing-up through a rigid corridor.
   - **Result:** Under a matched 1.95 s deadline, the independently verified impact-assisted candidate uses 5.18 J versus 5.78 J under strict clearance. A separate candidate uses 24 ms of sliding wall support and reduces peak negative cart excursion.

@@ -1,0 +1,480 @@
+{
+  "cases": {
+    "planar": {
+      "swing_work_J": 6.8290227557648,
+      "total_work_J": 6.958373427120734,
+      "peak_force_N": 30.0,
+      "peak_elliptical_workspace": 0.9121737880346767,
+      "tracking_error_m": 0.007615719423895499,
+      "terminal_state_error": 9.428037794911859e-09,
+      "maximum_norm_error": 1.8856075478801415e-08,
+      "maximum_tangent_error": 9.85078330018041e-09,
+      "energy_defect_J": -3.123107494840127e-09,
+      "momentum_defect_Ns": 1.120312634453319e-15,
+      "transverse_peak_m": 5.300156539160677e-12,
+      "noncoplanarity_peak": 1.9821518288498227e-13,
+      "peak_vertical_angular_momentum_each_link_kg_m2_s": [
+        3.361266965740162e-14,
+        1.0821558463095349e-13
+      ],
+      "terminal_sampled_radius": 0.9675394009623707
+    },
+    "spatial": {
+      "swing_work_J": 4.033609282506619,
+      "total_work_J": 4.1589142312249425,
+      "peak_force_N": 15.809567529441715,
+      "peak_elliptical_workspace": 0.5259972757708243,
+      "tracking_error_m": 0.007615718575608406,
+      "terminal_state_error": 4.066365355548385e-09,
+      "maximum_norm_error": 8.13273071109677e-09,
+      "maximum_tangent_error": 4.034199641012037e-09,
+      "energy_defect_J": -1.394302173718387e-09,
+      "momentum_defect_Ns": 6.520328271145403e-16,
+      "transverse_peak_m": 0.3910348559571464,
+      "noncoplanarity_peak": 0.3734800135699709,
+      "peak_vertical_angular_momentum_each_link_kg_m2_s": [
+        0.03139804005475823,
+        0.12212872390963304
+      ],
+      "terminal_sampled_radius": 0.9675394009623707
+    },
+    "disturbance": {
+      "swing_work_J": 4.062061263985212,
+      "total_work_J": 4.188478877291937,
+      "peak_force_N": 15.41713601157444,
+      "peak_elliptical_workspace": 0.5259972757708243,
+      "tracking_error_m": 0.007615270565438205,
+      "terminal_state_error": 6.99646557099818e-08,
+      "maximum_norm_error": 8.064679368757766e-09,
+      "maximum_tangent_error": 4.2490562179864355e-09,
+      "energy_defect_J": -1.3589674940917007e-09,
+      "momentum_defect_Ns": 1.4821483875836085e-16,
+      "transverse_peak_m": 0.3910348559571464,
+      "noncoplanarity_peak": 0.3734800135699709,
+      "peak_vertical_angular_momentum_each_link_kg_m2_s": [
+        0.03139804005475823,
+        0.12212872390963304
+      ],
+      "terminal_sampled_radius": 0.9675394009623707
+    },
+    "planar-disturbance": {
+      "swing_work_J": 7.945026225903188,
+      "total_work_J": 8.071138494760053,
+      "peak_force_N": 30.0,
+      "peak_elliptical_workspace": 0.9121737880346767,
+      "tracking_error_m": 0.046890992912517145,
+      "terminal_state_error": 7.170977445129033e-07,
+      "maximum_norm_error": 1.885099465415152e-08,
+      "maximum_tangent_error": 9.85078330018041e-09,
+      "energy_defect_J": -3.1235693476183712e-09,
+      "momentum_defect_Ns": 1.1220925752676765e-15,
+      "transverse_peak_m": 0.203689314912535,
+      "noncoplanarity_peak": 0.052826405109239784,
+      "peak_vertical_angular_momentum_each_link_kg_m2_s": [
+        0.014851105969219031,
+        0.0486425271079411
+      ],
+      "terminal_sampled_radius": 0.9675394009623707
+    },
+    "open-loop": {
+      "swing_work_J": 4.15754466204006,
+      "total_work_J": 282.833274004534,
+      "peak_force_N": 30.000000000000007,
+      "peak_elliptical_workspace": 0.5259972722336553,
+      "tracking_error_m": 11.902360056425387,
+      "terminal_state_error": 32.661673264713386,
+      "maximum_norm_error": 9.127401068287355e-08,
+      "maximum_tangent_error": 3.1407566325469816e-08,
+      "energy_defect_J": 1.1880439276801269e-07,
+      "momentum_defect_Ns": 2.3311848995107304e-14,
+      "transverse_peak_m": 0.41394958596240017,
+      "noncoplanarity_peak": 0.736137074546958,
+      "peak_vertical_angular_momentum_each_link_kg_m2_s": [
+        0.0798478535763629,
+        0.12212688391029308
+      ],
+      "terminal_sampled_radius": 0.9675394009623707
+    }
+  },
+  "geometry_sweep": [
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 93.94488743237696,
+      "growth_rate_rad_s": [
+        5.244685108543886,
+        13.474407256880687
+      ],
+      "modal_force_coupling": [
+        -0.49422263428164614,
+        -0.17947250022754616
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 69.85489952095857,
+      "growth_rate_rad_s": [
+        5.223040018991655,
+        11.666966900866171
+      ],
+      "modal_force_coupling": [
+        -0.4903078858018587,
+        -0.18259440117487935
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 48.52602362855048,
+      "growth_rate_rad_s": [
+        5.17983122334302,
+        9.804782211195977
+      ],
+      "modal_force_coupling": [
+        -0.48171485777873246,
+        -0.1981960545654084
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 87.63663137018061,
+      "growth_rate_rad_s": [
+        5.1186289019549,
+        17.7276847647851
+      ],
+      "modal_force_coupling": [
+        -0.5768534462087275,
+        -0.19730740216286927
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 55.651681115752574,
+      "growth_rate_rad_s": [
+        5.094837445298883,
+        14.191397917021048
+      ],
+      "modal_force_coupling": [
+        -0.5726953877809113,
+        -0.19516416613312643
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 34.24101995642938,
+      "growth_rate_rad_s": [
+        5.048688928037569,
+        11.231299337509295
+      ],
+      "modal_force_coupling": [
+        -0.5638405267277523,
+        -0.2106897215200593
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 95.64169227525241,
+      "growth_rate_rad_s": [
+        5.350752613650594,
+        22.09774032455225
+      ],
+      "modal_force_coupling": [
+        -0.6816606880094865,
+        -0.19805249201696057
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 50.84504574254936,
+      "growth_rate_rad_s": [
+        5.322201789889687,
+        16.19487099354069
+      ],
+      "modal_force_coupling": [
+        -0.6765990874095655,
+        -0.19731481752617822
+      ]
+    },
+    {
+      "length_ratio": 0.34615384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 28.21663045354137,
+      "growth_rate_rad_s": [
+        5.266571535216775,
+        12.187167060838666
+      ],
+      "modal_force_coupling": [
+        -0.665608209720664,
+        -0.22375201514731666
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 23.130578759489413,
+      "growth_rate_rad_s": [
+        4.86478566895687,
+        10.132130324146377
+      ],
+      "modal_force_coupling": [
+        -0.4597100793180744,
+        -0.2552117425738598
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 17.212698026764418,
+      "growth_rate_rad_s": [
+        4.781470722154301,
+        8.88904713025633
+      ],
+      "modal_force_coupling": [
+        -0.44298518704871104,
+        -0.2784001836840625
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 11.973849233866304,
+      "growth_rate_rad_s": [
+        4.613968881227535,
+        7.677402148963872
+      ],
+      "modal_force_coupling": [
+        -0.40659826929190895,
+        -0.3255898150417226
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 23.009263913491747,
+      "growth_rate_rad_s": [
+        4.713443801056525,
+        13.42773377829187
+      ],
+      "modal_force_coupling": [
+        -0.5521037428993149,
+        -0.25859537201526417
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 14.663408684941416,
+      "growth_rate_rad_s": [
+        4.637270827783099,
+        10.87497931686496
+      ],
+      "modal_force_coupling": [
+        -0.5375962332359213,
+        -0.2775956572760383
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 9.081193307544476,
+      "growth_rate_rad_s": [
+        4.489402756168511,
+        8.809584724033286
+      ],
+      "modal_force_coupling": [
+        -0.5064946207129066,
+        -0.32522222790534827
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 26.21365493284568,
+      "growth_rate_rad_s": [
+        4.917936310773851,
+        16.76931135929971
+      ],
+      "modal_force_coupling": [
+        -0.6615192413556527,
+        -0.257445870986381
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 14.031842968933379,
+      "growth_rate_rad_s": [
+        4.831176518231336,
+        12.44375105799633
+      ],
+      "modal_force_coupling": [
+        -0.6446500196580491,
+        -0.28486104411400814
+      ]
+    },
+    {
+      "length_ratio": 0.7115384615384615,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 7.888764973021399,
+      "growth_rate_rad_s": [
+        4.6626089791426875,
+        9.60145712222048
+      ],
+      "modal_force_coupling": [
+        -0.6076763870145803,
+        -0.3518929692320358
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 7.838603162338011,
+      "growth_rate_rad_s": [
+        4.2757564991565955,
+        8.503503982382211
+      ],
+      "modal_force_coupling": [
+        -0.4008851450451583,
+        -0.3402315256650075
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 5.88892041338037,
+      "growth_rate_rad_s": [
+        4.0988131386466025,
+        7.649005896928636
+      ],
+      "modal_force_coupling": [
+        -0.3669231528490674,
+        -0.3729744470110536
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.23913043478260868,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 4.174296742286436,
+      "growth_rate_rad_s": [
+        3.79697434822353,
+        6.881731017608384
+      ],
+      "modal_force_coupling": [
+        -0.31085188997833413,
+        -0.4179736627432121
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 9.453139588880301,
+      "growth_rate_rad_s": [
+        4.165977801336939,
+        11.206513270789355
+      ],
+      "modal_force_coupling": [
+        -0.5155525128915396,
+        -0.3254162193289763
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 6.231377515878793,
+      "growth_rate_rad_s": [
+        4.015572814208052,
+        9.263813440984435
+      ],
+      "modal_force_coupling": [
+        -0.4859327993229908,
+        -0.3604696567952549
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 0.7391304347826088,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 4.130726964065798,
+      "growth_rate_rad_s": [
+        3.7535008001155896,
+        7.772377724002159
+      ],
+      "modal_force_coupling": [
+        -0.43207579746889896,
+        -0.419066586089185
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 0.3,
+      "angular_mass_condition": 12.000175846666162,
+      "growth_rate_rad_s": [
+        4.355727238923886,
+        13.966380133911226
+      ],
+      "modal_force_coupling": [
+        -0.6325814199551777,
+        -0.32206649980894575
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 1.0,
+      "angular_mass_condition": 6.791252557634825,
+      "growth_rate_rad_s": [
+        4.188510193432045,
+        10.587442117088942
+      ],
+      "modal_force_coupling": [
+        -0.5979773085350522,
+        -0.3730182311577023
+      ]
+    },
+    {
+      "length_ratio": 1.3076923076923077,
+      "mass_ratio": 1.6521739130434783,
+      "second_link_inertia_scale": 2.2,
+      "angular_mass_condition": 4.271992198986641,
+      "growth_rate_rad_s": [
+        3.896568631738121,
+        8.474814835073124
+      ],
+      "modal_force_coupling": [
+        -0.5330484549035347,
+        -0.45711989439859957
+      ]
+    }
+  ],
+  "independent_rk45_max_position_difference_m": 2.436785452658987e-10
+}
