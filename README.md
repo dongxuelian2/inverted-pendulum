@@ -28,6 +28,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed paired triple-pendulum swing-up](studies/triple-serial-pendulum/serial-animation.svg)
 
+- **[Single-input four- and five-link pendulums](studies/high-order-serial-inverted-pendulum/)**
+  - **Problem:** Swing four and five passive serial links upright with one bounded fixed-base torque and explicit nonadjacent rod clearance.
+  - **Result:** Both complete the 4.00 s transfers and recover from signed distal impulses. Absolute nominal motor works are 10.07 and 12.44 J. A matched five-link taper uses 10.49 J in the positive-impulse case.
+  - [Interactive lab](studies/high-order-serial-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/high-order-serial-inverted-pendulum/README.md) · [Tests](studies/high-order-serial-inverted-pendulum/tests/)
+
+  ![Computed four- and five-link single-input swing-ups](studies/high-order-serial-inverted-pendulum/animation.svg)
+
 - **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)**
   - **Problem:** Swing three serial links from hanging rest to upright through a confined obstacle layout using only one bounded base torque.
   - **Result:** Direct collocation, multiple shooting and nonlinear sampled feedback achieve swing-up in 2.4–2.8 s across three obstacle layouts, with continuous numerical environment-clearance bounds of at least 1.5 mm. Both nonlinear feedback and TVLQR recover from a swing-phase impulse in the staggered-posts scene, where the open-loop baseline fails.
