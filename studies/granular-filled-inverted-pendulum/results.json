@@ -1,0 +1,219 @@
+{
+  "scenarios": {
+    "Granular \u00b7 28 discs": {
+      "particle_count": 28,
+      "payload_kg": 0.5119247,
+      "absolute_work_j": 12.64879447,
+      "collision_heat_j": 1.76633867,
+      "max_overlap_m": 0.00484755,
+      "maximum_contacts": 59,
+      "peak_motor_torque_nm": 6.3215082,
+      "peak_payload_torque_nm": 4.83652014,
+      "bed_excursion_m": 0.37992994,
+      "final_abs_lean_rad": 0.00148309,
+      "energy_defect_j": 0.00305887
+    },
+    "Granular \u00b7 agitation": {
+      "particle_count": 28,
+      "payload_kg": 0.5119247,
+      "absolute_work_j": 12.68683705,
+      "collision_heat_j": 1.72864114,
+      "max_overlap_m": 0.00483426,
+      "maximum_contacts": 59,
+      "peak_motor_torque_nm": 6.08210857,
+      "peak_payload_torque_nm": 7.12072934,
+      "bed_excursion_m": 0.37937725,
+      "final_abs_lean_rad": 0.00046123,
+      "energy_defect_j": 0.00403922
+    },
+    "Granular \u00b7 coarse sparse bed": {
+      "particle_count": 16,
+      "payload_kg": 0.28930631,
+      "absolute_work_j": 9.86662883,
+      "collision_heat_j": 1.24878933,
+      "max_overlap_m": 0.0052721,
+      "maximum_contacts": 33,
+      "peak_motor_torque_nm": 4.82539459,
+      "peak_payload_torque_nm": 5.08920006,
+      "bed_excursion_m": 0.4945864,
+      "final_abs_lean_rad": 0.00141928,
+      "energy_defect_j": -0.00075997
+    },
+    "Granular \u00b7 sticky dense bed": {
+      "particle_count": 40,
+      "payload_kg": 0.72143006,
+      "absolute_work_j": 14.78960715,
+      "collision_heat_j": 1.89783605,
+      "max_overlap_m": 0.00397335,
+      "maximum_contacts": 83,
+      "peak_motor_torque_nm": 7.25075071,
+      "peak_payload_torque_nm": 5.71074665,
+      "bed_excursion_m": 0.26313933,
+      "final_abs_lean_rad": 0.00301444,
+      "energy_defect_j": 0.00747522
+    },
+    "Empty cavity": {
+      "particle_count": 0,
+      "payload_kg": 0.0,
+      "absolute_work_j": 5.10193314,
+      "collision_heat_j": 0.0,
+      "max_overlap_m": 0.0,
+      "maximum_contacts": 0,
+      "peak_motor_torque_nm": 2.51538264,
+      "peak_payload_torque_nm": 0.0,
+      "bed_excursion_m": 0.0,
+      "final_abs_lean_rad": 0.0004519,
+      "energy_defect_j": 0.0
+    },
+    "Equal fixed mass": {
+      "particle_count": 0,
+      "payload_kg": 0.5119247,
+      "absolute_work_j": 10.42465749,
+      "collision_heat_j": 0.0,
+      "max_overlap_m": 0.0,
+      "maximum_contacts": 0,
+      "peak_motor_torque_nm": 5.18579941,
+      "peak_payload_torque_nm": 0.0,
+      "bed_excursion_m": 0.0,
+      "final_abs_lean_rad": 0.00023219,
+      "energy_defect_j": 0.0
+    },
+    "Barotropic particle fluid": {
+      "particle_count": 28,
+      "payload_kg": 0.5119247,
+      "absolute_work_j": 12.28151907,
+      "collision_heat_j": 1.44678539,
+      "max_overlap_m": 0.00389116,
+      "maximum_contacts": 114,
+      "peak_motor_torque_nm": 6.1619231,
+      "peak_payload_torque_nm": 4.63231761,
+      "bed_excursion_m": 0.36914892,
+      "final_abs_lean_rad": 0.00106399,
+      "energy_defect_j": 0.00147327
+    }
+  },
+  "verification": {
+    "material_sweep": [
+      {
+        "coordinate": "count",
+        "value": 16,
+        "work_j": 9.84429753,
+        "heat_j": 1.27205886,
+        "final_lean_rad": 0.00053129
+      },
+      {
+        "coordinate": "count",
+        "value": 28,
+        "work_j": 12.66309812,
+        "heat_j": 1.73687545,
+        "final_lean_rad": 0.00119129
+      },
+      {
+        "coordinate": "count",
+        "value": 40,
+        "work_j": 14.90691805,
+        "heat_j": 1.88414934,
+        "final_lean_rad": 0.001118
+      },
+      {
+        "coordinate": "friction",
+        "value": 0.2,
+        "work_j": 12.67399898,
+        "heat_j": 1.75888656,
+        "final_lean_rad": 0.00079479
+      },
+      {
+        "coordinate": "friction",
+        "value": 0.48,
+        "work_j": 12.66309812,
+        "heat_j": 1.73687545,
+        "final_lean_rad": 0.00119129
+      },
+      {
+        "coordinate": "friction",
+        "value": 0.72,
+        "work_j": 12.63446587,
+        "heat_j": 1.7399759,
+        "final_lean_rad": 0.00324887
+      },
+      {
+        "coordinate": "restitution",
+        "value": 0.32,
+        "work_j": 12.6345494,
+        "heat_j": 1.76051442,
+        "final_lean_rad": 0.00187119
+      },
+      {
+        "coordinate": "restitution",
+        "value": 0.48,
+        "work_j": 12.66309812,
+        "heat_j": 1.73687545,
+        "final_lean_rad": 0.00119129
+      },
+      {
+        "coordinate": "restitution",
+        "value": 0.66,
+        "work_j": 12.64681591,
+        "heat_j": 1.73370906,
+        "final_lean_rad": 0.00322092
+      },
+      {
+        "coordinate": "dispersion",
+        "value": 0.0,
+        "work_j": 12.59987133,
+        "heat_j": 1.7783528,
+        "final_lean_rad": 0.00220353
+      },
+      {
+        "coordinate": "dispersion",
+        "value": 0.08,
+        "work_j": 12.66309812,
+        "heat_j": 1.73687545,
+        "final_lean_rad": 0.00119129
+      },
+      {
+        "coordinate": "dispersion",
+        "value": 0.13,
+        "work_j": 12.72192884,
+        "heat_j": 1.76966147,
+        "final_lean_rad": 1.083e-05
+      }
+    ],
+    "finer_step_metrics": {
+      "particle_count": 28,
+      "payload_kg": 0.5119247,
+      "absolute_work_j": 12.62824778,
+      "collision_heat_j": 1.74300454,
+      "max_overlap_m": 0.00465817,
+      "maximum_contacts": 58,
+      "peak_motor_torque_nm": 6.28764442,
+      "peak_payload_torque_nm": 6.64505998,
+      "bed_excursion_m": 0.37880741,
+      "final_abs_lean_rad": 0.00157638,
+      "energy_defect_j": 0.00076702
+    },
+    "matched_bulk_fill_finer_discs": {
+      "particle_count": 72,
+      "payload_kg": 0.5075896,
+      "absolute_work_j": 12.66740037,
+      "collision_heat_j": 1.89949209,
+      "max_overlap_m": 0.00288692,
+      "maximum_contacts": 155,
+      "peak_motor_torque_nm": 6.27142366,
+      "peak_payload_torque_nm": 5.38779051,
+      "bed_excursion_m": 0.38820269,
+      "final_abs_lean_rad": 0.00402065,
+      "energy_defect_j": 0.00621605
+    },
+    "independent_integrator_differences": {
+      "absolute_work_j": 0.01547721,
+      "collision_heat_j": 0.00294153,
+      "final_abs_lean_rad": 0.00152177
+    },
+    "full_horizon_step_refinement_differences": {
+      "absolute_work_j": 0.0205467,
+      "collision_heat_j": 0.02333414,
+      "final_abs_lean_rad": 9.329e-05
+    }
+  }
+}

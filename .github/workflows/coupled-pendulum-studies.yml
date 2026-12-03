@@ -1,0 +1,70 @@
+name: Coupled pendulum studies
+
+on:
+  pull_request:
+    paths:
+      - 'studies/modular-reconfigurable-pendulum/**'
+      - 'studies/tightrope-inverted-pendulum/**'
+      - 'studies/multi-rod-juggling-pendulum/**'
+      - 'studies/granular-filled-inverted-pendulum/**'
+      - 'studies/hopping-spring-leg-pendulum/**'
+      - 'studies/floating-platform-inverted-pendulum/**'
+      - 'studies/networked-pendulum-array/**'
+      - 'studies/spherical-wheel-inverted-pendulum/**'
+      - 'shared/study_visualization/**'
+      - '.github/workflows/coupled-pendulum-studies.yml'
+  push:
+    paths:
+      - 'studies/modular-reconfigurable-pendulum/**'
+      - 'studies/tightrope-inverted-pendulum/**'
+      - 'studies/multi-rod-juggling-pendulum/**'
+      - 'studies/granular-filled-inverted-pendulum/**'
+      - 'studies/hopping-spring-leg-pendulum/**'
+      - 'studies/floating-platform-inverted-pendulum/**'
+      - 'studies/networked-pendulum-array/**'
+      - 'studies/spherical-wheel-inverted-pendulum/**'
+      - 'shared/study_visualization/**'
+      - '.github/workflows/coupled-pendulum-studies.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  numerical-and-browser-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        study:
+          - modular-reconfigurable-pendulum
+          - tightrope-inverted-pendulum
+          - multi-rod-juggling-pendulum
+          - granular-filled-inverted-pendulum
+          - hopping-spring-leg-pendulum
+          - floating-platform-inverted-pendulum
+          - networked-pendulum-array
+          - spherical-wheel-inverted-pendulum
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: studies/${{ matrix.study }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python ../../shared/study_visualization/check_assets.py .
+      - run: node --check ../../shared/study_visualization/lab.js
+      - run: for file in web/*.js; do node --check "$file" || exit; done
+      - run: npm --prefix "$RUNNER_TEMP/pendulum-browser" install playwright@1.51.1
+      - run: '"$RUNNER_TEMP/pendulum-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - run: NODE_PATH="$RUNNER_TEMP/pendulum-browser/node_modules" node ../../shared/study_visualization/test_browser.js
+      - run: python tools/make_artifacts.py
+      - run: python ../../shared/study_visualization/check_assets.py .

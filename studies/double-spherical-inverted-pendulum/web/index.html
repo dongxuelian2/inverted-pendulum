@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendulum laboratory</title>
+<link rel="stylesheet" href="../../../shared/trajectory_lab/lab.css">
+<header><a href="../README.md">Mathematics and reproduction</a><h1></h1></header>
+<main>
+  <section aria-label="Computed trajectory">
+    <canvas id="viewport" aria-label="3D trajectory. Drag to rotate. Scroll to zoom."></canvas>
+    <div id="transport"><button id="play" type="button">Pause</button>
+      <input id="seek" aria-label="Playback time" type="range" min="0" max="1000" value="0"><output></output>
+    </div>
+    <div id="readings" aria-label="Current values"></div>
+  </section>
+  <section id="panel" aria-label="Simulation controls and plots">
+    <form id="settings">
+      <label>Scenario <select id="scenario" name="scene"></select></label>
+      <button>Simulate</button>
+    </form>
+    <p id="status" aria-live="polite"></p>
+    <canvas id="plot" aria-label="Time series with each signal scaled to its own range"></canvas>
+    <div id="legend"></div>
+  </section>
+</main>
+<script src="../../../shared/trajectory_lab/lab.js"></script>
+<script src="data.js"></script>
+<script>new Laboratory(config);</script>
+</html>

@@ -1,0 +1,70 @@
+{
+  "scenarios": {
+    "Fixed pretension": {
+      "elements": 22,
+      "final_material_coordinate_m": 3.82995557,
+      "final_lean_rad": 0.00205461,
+      "minimum_tension_n": 59.43328586,
+      "maximum_cable_strain": 0.0248633,
+      "peak_friction_ratio": 0.1043252,
+      "peak_carriage_normal_load_n": 8.66953112,
+      "drive_work_j": 0.37746266,
+      "anchor_work_j": 0.0,
+      "energy_defect_j": -1e-08
+    },
+    "Active anchor screws": {
+      "elements": 22,
+      "final_material_coordinate_m": 3.85329397,
+      "final_lean_rad": 0.00188062,
+      "minimum_tension_n": 59.94633693,
+      "maximum_cable_strain": 0.03817538,
+      "peak_friction_ratio": 0.10796979,
+      "peak_carriage_normal_load_n": 8.56217422,
+      "drive_work_j": 0.31150658,
+      "anchor_work_j": 20.51014826,
+      "energy_defect_j": -1e-08
+    },
+    "Wave-aware traversal": {
+      "elements": 22,
+      "final_material_coordinate_m": 3.89258569,
+      "final_lean_rad": 0.00153954,
+      "minimum_tension_n": 59.78487976,
+      "maximum_cable_strain": 0.03826904,
+      "peak_friction_ratio": 0.12662619,
+      "peak_carriage_normal_load_n": 8.56372831,
+      "drive_work_j": 0.37120345,
+      "anchor_work_j": 20.47670962,
+      "energy_defect_j": -1e-08
+    },
+    "Fine-mesh verification": {
+      "elements": 44,
+      "final_material_coordinate_m": 3.88916401,
+      "final_lean_rad": 0.00175029,
+      "minimum_tension_n": 59.13185687,
+      "maximum_cable_strain": 0.03905534,
+      "peak_friction_ratio": 0.12939639,
+      "peak_carriage_normal_load_n": 9.25781319,
+      "drive_work_j": 0.39092286,
+      "anchor_work_j": 20.51169359,
+      "energy_defect_j": -3e-08
+    },
+    "Low-pretension stress": {
+      "elements": 22,
+      "final_material_coordinate_m": 3.89059922,
+      "final_lean_rad": 0.00047687,
+      "minimum_tension_n": 43.9354277,
+      "maximum_cable_strain": 0.02941564,
+      "peak_friction_ratio": 0.16182972,
+      "peak_carriage_normal_load_n": 8.63063355,
+      "drive_work_j": 0.54567708,
+      "anchor_work_j": 15.19135696,
+      "energy_defect_j": -1e-08
+    }
+  },
+  "verification": {
+    "spatial_refinement_final_position_difference_m": 0.00342168,
+    "spatial_refinement_peak_load_difference_n": 0.69408488,
+    "independent_integration_difference_m": 0.0,
+    "minimum_characteristic_transverse_wave_speed_mps": 14.79888095
+  }
+}

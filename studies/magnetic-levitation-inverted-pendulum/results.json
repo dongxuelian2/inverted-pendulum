@@ -1,0 +1,170 @@
+{
+  "scenarios": {
+    "tracking": {
+      "peak_tilt_degrees": 25.46354583240638,
+      "terminal_tilt_degrees": 7.434206754425521e-05,
+      "yaw_capture_error_degrees": 0.0,
+      "peak_position_error_m": 0.001902652918392255,
+      "terminal_position_error_m": 4.127890760105168e-07,
+      "peak_current_A": 5.165762223487515,
+      "peak_voltage_V": 10.945240293435923,
+      "peak_absolute_bus_power_W": 191.14935421908982,
+      "peak_temperature_C": 25.40428628406274,
+      "minimum_filament_distance_m": 0.019098333954413692,
+      "signed_bus_energy_J": 439.82127484359535,
+      "absolute_bus_energy_J": 439.8340581111285,
+      "copper_loss_J": 439.39164751871596,
+      "coil_energy_defect_J": -0.00012928182025545576,
+      "thermal_energy_defect_J": -3.865352482534945e-12,
+      "mechanical_energy_defect_J": 2.594856608406572e-08,
+      "quaternion_norm_defect": 7.527966028320066e-10,
+      "passed": true
+    },
+    "winding": {
+      "peak_tilt_degrees": 25.46354583240638,
+      "terminal_tilt_degrees": 0.03500073055583304,
+      "yaw_capture_error_degrees": 0.11708555342930758,
+      "peak_position_error_m": 0.0020010753209584444,
+      "terminal_position_error_m": 0.00043442661227577464,
+      "peak_current_A": 5.204392166294431,
+      "peak_voltage_V": 10.945240293435923,
+      "peak_absolute_bus_power_W": 193.2888077326668,
+      "peak_temperature_C": 25.28859446974649,
+      "minimum_filament_distance_m": 0.015322610034059488,
+      "signed_bus_energy_J": 435.53001893142374,
+      "absolute_bus_energy_J": 435.5440204444926,
+      "copper_loss_J": 435.1100333745859,
+      "coil_energy_defect_J": -0.0001284602495221776,
+      "thermal_energy_defect_J": 9.038103598868474e-12,
+      "mechanical_energy_defect_J": 2.6771735319342394e-08,
+      "quaternion_norm_defect": 7.781948418994489e-10,
+      "passed": true
+    },
+    "capture": {
+      "peak_tilt_degrees": 37.28837078129596,
+      "terminal_tilt_degrees": 5.873689670851706e-05,
+      "yaw_capture_error_degrees": 0.0,
+      "peak_position_error_m": 0.0018075931192997668,
+      "terminal_position_error_m": 4.2051056218078147e-07,
+      "peak_current_A": 5.313097068803838,
+      "peak_voltage_V": 10.584624248947017,
+      "peak_absolute_bus_power_W": 228.6744691242115,
+      "peak_temperature_C": 25.853009530385986,
+      "minimum_filament_distance_m": 0.013611280210542887,
+      "signed_bus_energy_J": 410.6371475444113,
+      "absolute_bus_energy_J": 410.6458222972733,
+      "copper_loss_J": 410.20767043902,
+      "coil_energy_defect_J": -0.0002791904525131228,
+      "thermal_energy_defect_J": 5.8548721426632255e-12,
+      "mechanical_energy_defect_J": 2.677640876060962e-08,
+      "quaternion_norm_defect": 1.0111863568695867e-09,
+      "passed": true
+    }
+  },
+  "layout_search": {
+    "three rings": {
+      "feasible_trim_count": 81,
+      "point_count": 81,
+      "central_upright": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt_degrees": 0.0,
+        "min_weighted_wrench_singular_value": 0.026871801210410863,
+        "trim_defect_N": 2.6741013741775875e-16,
+        "trim_power_W": 125.34576106858195,
+        "trim_peak_A": 3.736116611005283
+      },
+      "lowest_weighted_rank_margin": 0.00996641214757648
+    },
+    "two rings": {
+      "feasible_trim_count": 78,
+      "point_count": 81,
+      "central_upright": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt_degrees": 0.0,
+        "min_weighted_wrench_singular_value": 0.025018075136273313,
+        "trim_defect_N": 1.1160402699458053e-16,
+        "trim_power_W": 198.73407639178836,
+        "trim_peak_A": 5.5163315691084405
+      },
+      "lowest_weighted_rank_margin": 0.006097635473640682
+    },
+    "closer three rings": {
+      "feasible_trim_count": 81,
+      "point_count": 81,
+      "central_upright": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt_degrees": 0.0,
+        "min_weighted_wrench_singular_value": 0.03517827836998435,
+        "trim_defect_N": 2.6504981856739016e-16,
+        "trim_power_W": 63.454430289076875,
+        "trim_peak_A": 2.562129046100322
+      },
+      "lowest_weighted_rank_margin": 0.01259948951973155
+    },
+    "wider three rings": {
+      "feasible_trim_count": 81,
+      "point_count": 81,
+      "central_upright": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt_degrees": 0.0,
+        "min_weighted_wrench_singular_value": 0.020248776180630118,
+        "trim_defect_N": 1.8683868586766405e-16,
+        "trim_power_W": 236.66989000461447,
+        "trim_peak_A": 5.306656304683438
+      },
+      "lowest_weighted_rank_margin": 0.008860263375649319
+    }
+  },
+  "field_validation": [
+    {
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt_degrees": 0.0,
+      "quadrature_gradient_error": 1.9652873771252676e-09,
+      "winding_pack_error": 0.01518540667531329
+    },
+    {
+      "position_m": [
+        0.007,
+        -0.005,
+        0.005
+      ],
+      "tilt_degrees": 18.0,
+      "quadrature_gradient_error": 4.035197740183748e-05,
+      "winding_pack_error": 0.018924205096597792
+    },
+    {
+      "position_m": [
+        -0.007,
+        0.0,
+        -0.006
+      ],
+      "tilt_degrees": -28.0,
+      "quadrature_gradient_error": 0.000892263545166338,
+      "winding_pack_error": 0.022878161827744346
+    }
+  ],
+  "integrator_refinement": {
+    "max_position_difference_m": 1.9045712214260946e-08,
+    "bus_energy_difference_J": 2.7936719675381028e-05
+  }
+}
