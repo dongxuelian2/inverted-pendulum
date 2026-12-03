@@ -35,6 +35,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Animated optimized swing-up in three obstacle layouts](studies/obstacle-constrained-triple-pendulum/animation.svg)
 
+- **[Jointless tensegrity inverted tower](studies/tensegrity-inverted-tower/)**
+  - **Problem:** Deploy a two-storey cable-connected tower and recover from load disturbances and cable loss.
+  - **Result:** Tension-only winches raise the loaded structure by 149.45 mm and halve peak deflection at a matched impulse. Simultaneous cable loss and a stronger impulse leave 0.75 mm final node error.
+  - [3D interactive lab](studies/tensegrity-inverted-tower/README.md#run-the-lab) · [Mathematics and results](studies/tensegrity-inverted-tower/README.md) · [Tests](studies/tensegrity-inverted-tower/tests/)
+
+  ![Computed tensegrity deployment](studies/tensegrity-inverted-tower/animation.svg)
+
 - **[Variable-length spring pendulum](studies/variable-length-spring-pendulum/)**
   - **Problem:** Compare fixed, passive spring and motorized telescoping rods with common swing-up endpoints and cart-drive limits.
   - **Result:** Active telescoping reaches upright in 1.05 s versus 1.28 s fixed and 2.00 s passive. At a common 2.50 s deadline the optimized active trajectory uses 3.03 J of absolute mechanical work across both drives, 33% less than the fixed rod.
