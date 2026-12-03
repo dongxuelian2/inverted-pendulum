@@ -186,3 +186,10 @@ The continuous 35.70 s simulation removes 3.23 L of material. Coordinated contro
   - [3D interactive lab](studies/tensegrity-inverted-tower/README.md#run-the-lab) · [Mathematics and results](studies/tensegrity-inverted-tower/README.md) · [Tests](studies/tensegrity-inverted-tower/tests/)
 
   ![Computed tensegrity deployment](studies/tensegrity-inverted-tower/animation.svg)
+
+- **[Liquid-sloshing inverted pendulum](studies/liquid-sloshing-inverted-pendulum/)**
+  - **Problem:** Swing a half-full open tank upright with one cart motor while bounding water height and fluid loads.
+  - **Result:** Phase-assisted control cuts matched cart work from 19.86 to 15.22 J. The 96-cell Eulerian replay confirms the savings and keeps the highest water depth at 135.52 mm, 12.48 mm below the rim, within the wet, single-valued free-surface model.
+  - [Interactive lab](studies/liquid-sloshing-inverted-pendulum/README.md#run-the-lab) · [Fluid model and results](studies/liquid-sloshing-inverted-pendulum/README.md) · [Tests](studies/liquid-sloshing-inverted-pendulum/tests/)
+
+  ![Computed free-surface and center-of-mass motion](studies/liquid-sloshing-inverted-pendulum/animation.svg)
