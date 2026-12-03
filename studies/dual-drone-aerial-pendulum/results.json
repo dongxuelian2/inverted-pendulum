@@ -1,0 +1,853 @@
+{
+  "scenarios": {
+    "cooperative": {
+      "passes": [
+        {
+          "release_s": 0.2849999999999999,
+          "catch_s": 0.7242248947576029,
+          "flight_s": 0.43922489475760235,
+          "receiver": 1,
+          "capture_position_error_m": 4.6068570429522324e-06,
+          "closing_speed_m_s": 0.19628620643448796,
+          "capture_axis_error_degrees": 0.08102966029203468,
+          "tip_sign": 1,
+          "rod_rotation_degrees": 154.68861156605686,
+          "predicted_datum_m": [
+            1.119997376660464,
+            0.0,
+            3.0667532049583426
+          ],
+          "caught": true,
+          "loss_J": 0.006015881487187569,
+          "linear_defect_Ns": 0.0,
+          "angular_defect_Nms": 4.4702800766818725e-19,
+          "capture_linear_impulse_Ns": 0.00975214378130227
+        },
+        {
+          "release_s": 7.059224894757635,
+          "catch_s": 7.498970990077243,
+          "flight_s": 0.4397460953196093,
+          "receiver": 0,
+          "capture_position_error_m": 0.0001748351735989409,
+          "closing_speed_m_s": 0.37482860969052745,
+          "capture_axis_error_degrees": 1.3672593260118133,
+          "tip_sign": -1,
+          "rod_rotation_degrees": 154.6398728615137,
+          "predicted_datum_m": [
+            0.32959691717669726,
+            0.1497084314979647,
+            4.693263086628248
+          ],
+          "caught": true,
+          "loss_J": 0.0017936035441276088,
+          "linear_defect_Ns": 0.0,
+          "angular_defect_Nms": 1.8399521000200487e-18,
+          "capture_linear_impulse_Ns": 0.004372600448355452
+        }
+      ],
+      "captures": 2,
+      "min_airframe_distance_m": 0.6472066602651749,
+      "min_rod_rotor_clearance_m": 0.02590686824927031,
+      "max_tilt_degrees": [
+        45.638877601555855,
+        36.50636208932326
+      ],
+      "max_speed_m_s": 4.995065438003597,
+      "energy_each_drone_J": [
+        590.9543729761906,
+        634.8616801398986
+      ],
+      "energy_total_J": 1225.8160531160893,
+      "peak_rotor_thrust_N": 4.686319435631338,
+      "peak_grip_force_N": 0.622817358259957,
+      "peak_grip_torque_Nm": 0.03302622310646991,
+      "quaternion_defect": 3.850145979811259e-09,
+      "ending_rod_upright_error_deg": 3.022016117967981,
+      "duration_s": 10.498970990077376,
+      "passed": true
+    },
+    "disturbed": {
+      "passes": [
+        {
+          "release_s": 0.2849999999999999,
+          "catch_s": 0.7242248947575467,
+          "flight_s": 0.4392248947575471,
+          "receiver": 1,
+          "capture_position_error_m": 0.009460715589338316,
+          "closing_speed_m_s": 0.18616829233418658,
+          "capture_axis_error_degrees": 0.7113184453620367,
+          "tip_sign": 1,
+          "rod_rotation_degrees": 154.6886115660368,
+          "predicted_datum_m": [
+            1.1268488404313708,
+            -0.0066275479594075076,
+            3.06785994347353
+          ],
+          "caught": true,
+          "loss_J": 0.0039176386460008095,
+          "linear_defect_Ns": 0.0,
+          "angular_defect_Nms": 4.336808689942018e-19,
+          "capture_linear_impulse_Ns": 0.007469320035935508
+        }
+      ],
+      "captures": 1,
+      "min_airframe_distance_m": 0.6923307999599789,
+      "min_rod_rotor_clearance_m": 0.02220014076989783,
+      "max_tilt_degrees": [
+        35.765161298296434,
+        40.37871905795662
+      ],
+      "max_speed_m_s": 4.991998252452547,
+      "energy_each_drone_J": [
+        221.33567639470277,
+        211.01826483451842
+      ],
+      "energy_total_J": 432.35394122922116,
+      "peak_rotor_thrust_N": 4.6625,
+      "peak_grip_force_N": 0.6227592267135325,
+      "peak_grip_torque_Nm": 0.03289453039852846,
+      "quaternion_defect": 5.490319088252704e-09,
+      "ending_rod_upright_error_deg": 1.7104290742198556,
+      "duration_s": 3.724224894757537,
+      "passed": true
+    },
+    "single": {
+      "passes": [
+        {
+          "release_s": 0.2849999999999999,
+          "catch_s": 0.7242248947576029,
+          "flight_s": 0.43922489475760235,
+          "receiver": 0,
+          "capture_position_error_m": 0.6298659800966717,
+          "closing_speed_m_s": 3.1143459268496834,
+          "capture_axis_error_degrees": 83.17991855924146,
+          "tip_sign": 1,
+          "rod_rotation_degrees": 154.68861156605686,
+          "predicted_datum_m": [
+            1.119997376660464,
+            0.0,
+            3.0667532049583426
+          ],
+          "caught": false
+        }
+      ],
+      "captures": 0,
+      "min_airframe_distance_m": 0.408228626284214,
+      "min_rod_rotor_clearance_m": 0.0008104093742353317,
+      "max_tilt_degrees": [
+        113.59847358748124,
+        0.0
+      ],
+      "max_speed_m_s": 5.1398625545744405,
+      "energy_each_drone_J": [
+        113.65866029804123,
+        37.02424881157896
+      ],
+      "energy_total_J": 150.6829091096202,
+      "peak_rotor_thrust_N": 6.0,
+      "peak_grip_force_N": 0.6227592267135325,
+      "peak_grip_torque_Nm": 0.03289453039852846,
+      "quaternion_defect": 1.0116960202921632e-07,
+      "ending_rod_upright_error_deg": 0.0,
+      "duration_s": 0.7242248947576029,
+      "passed": false
+    },
+    "finite-motor": {
+      "passes": [
+        {
+          "release_s": 0.2849999999999999,
+          "catch_s": 0.7237134605043621,
+          "flight_s": 0.4387134605043632,
+          "receiver": 1,
+          "capture_position_error_m": 5.721361393992e-06,
+          "closing_speed_m_s": 0.23250141698126647,
+          "capture_axis_error_degrees": 0.07873750753675325,
+          "tip_sign": 1,
+          "rod_rotation_degrees": 155.19559792756198,
+          "predicted_datum_m": [
+            1.1112251789212924,
+            0.0,
+            3.012991997715494
+          ],
+          "caught": true,
+          "loss_J": 0.006374558352037929,
+          "linear_defect_Ns": 6.776263578034403e-21,
+          "angular_defect_Nms": 8.940560153363745e-19,
+          "capture_linear_impulse_Ns": 0.010105981101587194
+        }
+      ],
+      "captures": 1,
+      "min_airframe_distance_m": 0.6824033960601015,
+      "min_rod_rotor_clearance_m": 0.03133842177300243,
+      "max_tilt_degrees": [
+        38.00452416454995,
+        40.47063127955411
+      ],
+      "max_speed_m_s": 4.977398029144263,
+      "energy_each_drone_J": [
+        220.84355976063148,
+        207.92153330223456
+      ],
+      "energy_total_J": 428.7650930628661,
+      "peak_rotor_thrust_N": 4.662499999693682,
+      "peak_grip_force_N": 0.6227592266726182,
+      "peak_grip_torque_Nm": 0.03570646863441253,
+      "quaternion_defect": 2.1804780203638074e-13,
+      "ending_rod_upright_error_deg": 1.0329459147056406,
+      "duration_s": 3.723713460504352,
+      "passed": true
+    }
+  },
+  "matched_transport": {
+    "destination_m": [
+      1.4765790533686984,
+      0.0007143714515241394,
+      3.3533849151369375
+    ],
+    "cooperative_one_delivery": {
+      "passes": [
+        {
+          "release_s": 0.2849999999999999,
+          "catch_s": 0.7242248947576029,
+          "flight_s": 0.43922489475760235,
+          "receiver": 1,
+          "capture_position_error_m": 4.6068570429522324e-06,
+          "closing_speed_m_s": 0.19628620643448796,
+          "capture_axis_error_degrees": 0.08102966029203468,
+          "tip_sign": 1,
+          "rod_rotation_degrees": 154.68861156605686,
+          "predicted_datum_m": [
+            1.119997376660464,
+            0.0,
+            3.0667532049583426
+          ],
+          "caught": true,
+          "loss_J": 0.006015881487187569,
+          "linear_defect_Ns": 0.0,
+          "angular_defect_Nms": 4.4702800766818725e-19,
+          "capture_linear_impulse_Ns": 0.00975214378130227
+        }
+      ],
+      "captures": 1,
+      "min_airframe_distance_m": 0.6954386428451717,
+      "min_rod_rotor_clearance_m": 0.02590686824927031,
+      "max_tilt_degrees": [
+        35.76360628979686,
+        36.50636208932326
+      ],
+      "max_speed_m_s": 4.990249874954048,
+      "energy_each_drone_J": [
+        221.31017137480958,
+        209.1231866981989
+      ],
+      "energy_total_J": 430.4333580730085,
+      "peak_rotor_thrust_N": 4.6625,
+      "peak_grip_force_N": 0.6227592267135325,
+      "peak_grip_torque_Nm": 0.03289453039852846,
+      "quaternion_defect": 3.850145979811259e-09,
+      "ending_rod_upright_error_deg": 0.8400365448074767,
+      "duration_s": 3.724224894757593,
+      "passed": true
+    },
+    "single_vehicle_toss": {
+      "duration_s": 0.7242248947576029,
+      "energy_through_missed_catch_J": 113.65866029804123,
+      "result": {
+        "release_s": 0.2849999999999999,
+        "catch_s": 0.7242248947576029,
+        "flight_s": 0.43922489475760235,
+        "receiver": 0,
+        "capture_position_error_m": 0.6298659800966717,
+        "closing_speed_m_s": 3.1143459268496834,
+        "capture_axis_error_degrees": 83.17991855924146,
+        "tip_sign": 1,
+        "rod_rotation_degrees": 154.68861156605686,
+        "predicted_datum_m": [
+          1.119997376660464,
+          0.0,
+          3.0667532049583426
+        ],
+        "caught": false
+      }
+    },
+    "direct_carry_same_deadline": {
+      "duration_s": 3.724224894757593,
+      "energy_J": 201.56692646696592,
+      "max_tilt_degrees": 7.529576654819455,
+      "peak_rotor_thrust_N": 1.5874206311938386,
+      "position_error_m": 0.0002043717056089978,
+      "ending_speed_m_s": 0.001151290617529127,
+      "ending_rod_tilt_degrees": 0.029524622378440325
+    },
+    "direct_carry_2_6_seconds": {
+      "duration_s": 2.6,
+      "energy_J": 144.61855436666963,
+      "max_tilt_degrees": 22.24785380940707,
+      "peak_rotor_thrust_N": 1.8972000719919577,
+      "position_error_m": 0.0029099224234092474,
+      "ending_speed_m_s": 0.006852429584266651,
+      "ending_rod_tilt_degrees": 0.49367110268605213
+    }
+  },
+  "independent_integration": {
+    "passes": [
+      {
+        "release_s": 0.28500000000000025,
+        "catch_s": 0.7242668639060751,
+        "flight_s": 0.43926686390607517,
+        "receiver": 1,
+        "capture_position_error_m": 4.5165680473633576e-06,
+        "closing_speed_m_s": 0.2085499649572584,
+        "capture_axis_error_degrees": 0.08390184225240878,
+        "tip_sign": 1,
+        "rod_rotation_degrees": 154.6973580605763,
+        "predicted_datum_m": [
+          1.1199442497043075,
+          0.0,
+          3.0669257665349132
+        ],
+        "caught": true,
+        "loss_J": 0.006366948598372391,
+        "linear_defect_Ns": 0.0,
+        "angular_defect_Nms": 5.311484201212962e-19,
+        "capture_linear_impulse_Ns": 0.010090256041685584
+      }
+    ],
+    "captures": 1,
+    "min_airframe_distance_m": 0.6969760893512404,
+    "min_rod_rotor_clearance_m": 0.025655289176915518,
+    "max_tilt_degrees": [
+      35.99832657935721,
+      35.99992153344017
+    ],
+    "max_speed_m_s": 4.9965095732324825,
+    "energy_each_drone_J": [
+      221.2868648025308,
+      209.3923714199628
+    ],
+    "energy_total_J": 430.6792362224936,
+    "peak_rotor_thrust_N": 4.6625,
+    "peak_grip_force_N": 0.6227592267135325,
+    "peak_grip_torque_Nm": 0.03289453039852855,
+    "quaternion_defect": 1.3322676295501878e-15,
+    "ending_rod_upright_error_deg": 0.7809659183657874,
+    "duration_s": 3.7242668639060774,
+    "passed": true
+  },
+  "uncertainty_trials": [
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": 0.7122857262455049,
+        "wind": 0.032915882981403924,
+        "latency": 0.019747752157961797,
+        "estimate_error": 0.002368416348712366,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7103365486992703,
+            "flight_s": 0.42533654869927107,
+            "receiver": 1,
+            "capture_position_error_m": 0.005825511639787669,
+            "closing_speed_m_s": 0.21714637789339777,
+            "capture_axis_error_degrees": 0.45740787740180816,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 153.98159343430277,
+            "predicted_datum_m": [
+              1.1198015450753,
+              -0.003386578868003977,
+              3.046305099688156
+            ],
+            "caught": true,
+            "loss_J": 0.003638122851764458,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 1.788112030672749e-18,
+            "capture_linear_impulse_Ns": 0.00707176533591302
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6897269517706973,
+        "min_rod_rotor_clearance_m": 0.02469175913851598,
+        "max_tilt_degrees": [
+          36.949366388108146,
+          46.29269029593813
+        ],
+        "max_speed_m_s": 4.988945566865259,
+        "energy_each_drone_J": [
+          220.297928305835,
+          211.03704600460372
+        ],
+        "energy_total_J": 431.3349743104387,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.03381336586811329,
+        "quaternion_defect": 5.583705275924444e-09,
+        "ending_rod_upright_error_deg": 1.6281321736306955,
+        "duration_s": 3.710336548699261,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": -1.0551388954921113,
+        "wind": 0.07317167637275669,
+        "latency": 0.01750621314577812,
+        "estimate_error": 0.003432771663323446,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.746285789495387,
+            "flight_s": 0.4612857894953863,
+            "receiver": 1,
+            "capture_position_error_m": 0.011631724480218658,
+            "closing_speed_m_s": 0.17883797015742642,
+            "capture_axis_error_degrees": 1.0334563991491892,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 155.73594538209136,
+            "predicted_datum_m": [
+              1.135682676592797,
+              -0.008599170288572145,
+              3.0968945955433913
+            ],
+            "caught": true,
+            "loss_J": 0.003930716310548421,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 1.791395985745431e-18,
+            "capture_linear_impulse_Ns": 0.007580951034620214
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6942922615174524,
+        "min_rod_rotor_clearance_m": 0.019069073861984583,
+        "max_tilt_degrees": [
+          34.161178755902704,
+          37.03504058741273
+        ],
+        "max_speed_m_s": 4.995614766536105,
+        "energy_each_drone_J": [
+          223.00054598632926,
+          211.91749546092575
+        ],
+        "energy_total_J": 434.918041447255,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.031533420654511875,
+        "quaternion_defect": 4.0165493153665466e-09,
+        "ending_rod_upright_error_deg": 1.9702321379412375,
+        "duration_s": 3.7462857894953765,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": -0.9669045550435807,
+        "wind": 0.033778945342167535,
+        "latency": 0.008528354557349368,
+        "estimate_error": 0.005121179866183222,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.744368273430845,
+            "flight_s": 0.4593682734308463,
+            "receiver": 1,
+            "capture_position_error_m": 0.010016422505143346,
+            "closing_speed_m_s": 0.12741640153005657,
+            "capture_axis_error_degrees": 0.5082924170034037,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 155.64836366251183,
+            "predicted_datum_m": [
+              1.1372626278360332,
+              -0.003662700424485315,
+              3.0942348990649506
+            ],
+            "caught": true,
+            "loss_J": 0.004221445145644487,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 8.673617379884035e-19,
+            "capture_linear_impulse_Ns": 0.007878041690307359
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6973150114323546,
+        "min_rod_rotor_clearance_m": 0.021084469310318984,
+        "max_tilt_degrees": [
+          34.28356620753248,
+          36.44430224940017
+        ],
+        "max_speed_m_s": 4.997131669076473,
+        "energy_each_drone_J": [
+          222.83609858687802,
+          210.30054013097833
+        ],
+        "energy_total_J": 433.1366387178564,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.03164724132878939,
+        "quaternion_defect": 2.927014186582255e-09,
+        "ending_rod_upright_error_deg": 1.3059766245775817,
+        "duration_s": 3.7443682734308346,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": 0.3740493122097279,
+        "wind": 0.06170712099531225,
+        "latency": 0.010198526573028615,
+        "estimate_error": -0.0032731353385826775,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7168362340887936,
+            "flight_s": 0.4318362340887946,
+            "receiver": 1,
+            "capture_position_error_m": 0.01123516715991053,
+            "closing_speed_m_s": 0.2251825451643798,
+            "capture_axis_error_degrees": 0.6655977759467563,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 154.31732798691627,
+            "predicted_datum_m": [
+              1.1128473161242909,
+              -0.007541953912593442,
+              3.0564165515536446
+            ],
+            "caught": true,
+            "loss_J": 0.005865365614286633,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 8.673617379884035e-19,
+            "capture_linear_impulse_Ns": 0.009623831874610776
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6898212122187619,
+        "min_rod_rotor_clearance_m": 0.023692480026666306,
+        "max_tilt_degrees": [
+          36.40995793481538,
+          40.1397345919367
+        ],
+        "max_speed_m_s": 4.9932688398481115,
+        "energy_each_drone_J": [
+          220.7888335804962,
+          210.07821433196426
+        ],
+        "energy_total_J": 430.86704791246046,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.033377047122882524,
+        "quaternion_defect": 6.334318181089316e-09,
+        "ending_rod_upright_error_deg": 1.5506932576531662,
+        "duration_s": 3.7168362340887837,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": 0.1419204462411705,
+        "wind": 0.0047862942078131495,
+        "latency": 0.019035516955829387,
+        "estimate_error": 0.001579972789464778,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7213961347858556,
+            "flight_s": 0.43639613478585415,
+            "receiver": 1,
+            "capture_position_error_m": 0.0028393226465626325,
+            "closing_speed_m_s": 0.17875750169939658,
+            "capture_axis_error_degrees": 0.24552108019992436,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 154.547739556552,
+            "predicted_datum_m": [
+              1.121948563412526,
+              -0.0003539607747098005,
+              3.0628536173889485
+            ],
+            "caught": true,
+            "loss_J": 0.0038987250981417088,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 1.788112030672749e-18,
+            "capture_linear_impulse_Ns": 0.007418535406107082
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6915928598915727,
+        "min_rod_rotor_clearance_m": 0.0269078130674482,
+        "max_tilt_degrees": [
+          36.04669104752244,
+          41.32158100059108
+        ],
+        "max_speed_m_s": 4.989942284560265,
+        "energy_each_drone_J": [
+          221.09238188245857,
+          209.94281564930714
+        ],
+        "energy_total_J": 431.0351975317657,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.0330776051606089,
+        "quaternion_defect": 4.707752854216096e-09,
+        "ending_rod_upright_error_deg": 1.3060144710125297,
+        "duration_s": 3.721396134785846,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": 0.671028124221972,
+        "wind": 0.026589447609740125,
+        "latency": 0.022326054561082775,
+        "estimate_error": 0.004717453455866372,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7111203745713327,
+            "flight_s": 0.426120374571334,
+            "receiver": 1,
+            "capture_position_error_m": 0.008763618839427306,
+            "closing_speed_m_s": 0.20551110969038044,
+            "capture_axis_error_degrees": 0.7439130413415009,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 154.02254587865826,
+            "predicted_datum_m": [
+              1.1241426505677168,
+              -0.0023286850962754378,
+              3.047652004762233
+            ],
+            "caught": true,
+            "loss_J": 0.003215628591726527,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 1.0622968402425924e-18,
+            "capture_linear_impulse_Ns": 0.0064740990091748385
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6902923676193186,
+        "min_rod_rotor_clearance_m": 0.0232943014812752,
+        "max_tilt_degrees": [
+          36.86599550924746,
+          46.94389493725127
+        ],
+        "max_speed_m_s": 4.988893172701306,
+        "energy_each_drone_J": [
+          220.35312653518585,
+          210.31095400614726
+        ],
+        "energy_total_J": 430.6640805413331,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.03376014432129248,
+        "quaternion_defect": 4.138543729936828e-09,
+        "ending_rod_upright_error_deg": 1.9977931394103565,
+        "duration_s": 3.711120374571323,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": 0.7237970923917809,
+        "wind": 0.014597903088897567,
+        "latency": 0.010734583085721786,
+        "estimate_error": -0.005474354810553255,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7101182919469071,
+            "flight_s": 0.42511829194690726,
+            "receiver": 1,
+            "capture_position_error_m": 0.010261180289442028,
+            "closing_speed_m_s": 0.24522632817400383,
+            "capture_axis_error_degrees": 0.26866106077922464,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 153.97016720488148,
+            "predicted_datum_m": [
+              1.1053758207949864,
+              -0.002477957919705642,
+              3.045115637765138
+            ],
+            "caught": true,
+            "loss_J": 0.006539169032606096,
+            "linear_defect_Ns": 1.1102230246251565e-16,
+            "angular_defect_Nms": 6.133173666733497e-19,
+            "capture_linear_impulse_Ns": 0.010244472479034055
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.688485585920605,
+        "min_rod_rotor_clearance_m": 0.028487717649812918,
+        "max_tilt_degrees": [
+          36.96305722655075,
+          41.79105428964174
+        ],
+        "max_speed_m_s": 4.990452276152587,
+        "energy_each_drone_J": [
+          220.27291923104863,
+          208.72945762046257
+        ],
+        "energy_total_J": 429.0023768515112,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.033828215318451677,
+        "quaternion_defect": 6.385535211705928e-09,
+        "ending_rod_upright_error_deg": 1.153266623729492,
+        "duration_s": 3.710118291946898,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": -0.8988473206243757,
+        "wind": 0.051228671493184094,
+        "latency": 0.017129529585879794,
+        "estimate_error": 0.00561011678921052,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7428986441988837,
+            "flight_s": 0.45789864419888393,
+            "receiver": 1,
+            "capture_position_error_m": 0.011892050757140782,
+            "closing_speed_m_s": 0.16132375499444623,
+            "capture_axis_error_degrees": 0.7188155077407584,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 155.58080982231644,
+            "predicted_datum_m": [
+              1.1380997018082228,
+              -0.005697808238802302,
+              3.092766739135451
+            ],
+            "caught": true,
+            "loss_J": 0.0033123950712152794,
+            "linear_defect_Ns": 8.673617379884035e-19,
+            "angular_defect_Nms": 1.801211927639142e-18,
+            "capture_linear_impulse_Ns": 0.006735956554766501
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.695499564101885,
+        "min_rod_rotor_clearance_m": 0.020174730043594418,
+        "max_tilt_degrees": [
+          34.40300734698027,
+          37.32247041026051
+        ],
+        "max_speed_m_s": 4.994502041725418,
+        "energy_each_drone_J": [
+          222.72742401105552,
+          211.6793822725624
+        ],
+        "energy_total_J": 434.4068062836179,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.03173503390786558,
+        "quaternion_defect": 3.5283354016257817e-09,
+        "ending_rod_upright_error_deg": 1.6706843285516575,
+        "duration_s": 3.742898644198873,
+        "passed": true
+      }
+    },
+    {
+      "parameters": {
+        "passes": 1,
+        "release_offset": -0.4528540688408049,
+        "wind": 0.027784477952615166,
+        "latency": 0.010799783659343582,
+        "estimate_error": -0.003726343690988572,
+        "use_same_receiver": false,
+        "rotor_time_constant": 0.0,
+        "verifier": "rk4"
+      },
+      "outcome": {
+        "passes": [
+          {
+            "release_s": 0.2849999999999999,
+            "catch_s": 0.7334655142951338,
+            "flight_s": 0.4484655142951352,
+            "receiver": 1,
+            "capture_position_error_m": 0.008563126704033803,
+            "closing_speed_m_s": 0.21639920752365446,
+            "capture_axis_error_degrees": 0.39708258380179473,
+            "tip_sign": 1,
+            "rod_rotation_degrees": 155.1381157691039,
+            "predicted_datum_m": [
+              1.1170017692681047,
+              -0.00367570500149336,
+              3.0795107391581995
+            ],
+            "caught": true,
+            "loss_J": 0.005817348617384366,
+            "linear_defect_Ns": 0.0,
+            "angular_defect_Nms": 6.22826730135561e-19,
+            "capture_linear_impulse_Ns": 0.00962396758001204
+          }
+        ],
+        "captures": 1,
+        "min_airframe_distance_m": 0.6920829696880877,
+        "min_rod_rotor_clearance_m": 0.02385549548669803,
+        "max_tilt_degrees": [
+          35.10716515978401,
+          36.376531716826214
+        ],
+        "max_speed_m_s": 4.992460401140312,
+        "energy_each_drone_J": [
+          222.0043582809338,
+          210.5592386702837
+        ],
+        "energy_total_J": 432.5635969512175,
+        "peak_rotor_thrust_N": 4.6625,
+        "peak_grip_force_N": 0.6227592267135325,
+        "peak_grip_torque_Nm": 0.03231035698936865,
+        "quaternion_defect": 4.433583500329519e-09,
+        "ending_rod_upright_error_deg": 1.1757066691601419,
+        "duration_s": 3.7334655142951236,
+        "passed": true
+      }
+    }
+  ],
+  "successful_uncertainty_trials": 9
+}
