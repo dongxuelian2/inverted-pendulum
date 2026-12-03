@@ -97,3 +97,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [3D interactive lab](studies/double-spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/double-spherical-inverted-pendulum/README.md) · [Tests](studies/double-spherical-inverted-pendulum/tests/)
 
   ![Computed noncoplanar two-link swing and oblique disturbance recovery](studies/double-spherical-inverted-pendulum/animation.svg)
+
+- **[Single-input four- and five-link pendulums](studies/high-order-serial-inverted-pendulum/)**
+  - **Problem:** Swing four and five passive serial links upright with one bounded fixed-base torque and explicit nonadjacent rod clearance.
+  - **Result:** Both complete the 4.00 s transfers and recover from signed distal impulses. Absolute nominal motor works are 10.07 and 12.44 J. A matched five-link taper uses 10.49 J in the positive-impulse case.
+  - [Interactive lab](studies/high-order-serial-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/high-order-serial-inverted-pendulum/README.md) · [Tests](studies/high-order-serial-inverted-pendulum/tests/)
+
+  ![Computed four- and five-link single-input swing-ups](studies/high-order-serial-inverted-pendulum/animation.svg)
