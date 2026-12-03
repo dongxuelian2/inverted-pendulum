@@ -3,12 +3,26 @@ name: Coupled pendulum studies
 on:
   pull_request:
     paths:
-      - 'studies/**'
+      - 'studies/modular-reconfigurable-pendulum/**'
+      - 'studies/tightrope-inverted-pendulum/**'
+      - 'studies/multi-rod-juggling-pendulum/**'
+      - 'studies/granular-filled-inverted-pendulum/**'
+      - 'studies/hopping-spring-leg-pendulum/**'
+      - 'studies/floating-platform-inverted-pendulum/**'
+      - 'studies/networked-pendulum-array/**'
+      - 'studies/spherical-wheel-inverted-pendulum/**'
       - 'shared/study_visualization/**'
       - '.github/workflows/coupled-pendulum-studies.yml'
   push:
     paths:
-      - 'studies/**'
+      - 'studies/modular-reconfigurable-pendulum/**'
+      - 'studies/tightrope-inverted-pendulum/**'
+      - 'studies/multi-rod-juggling-pendulum/**'
+      - 'studies/granular-filled-inverted-pendulum/**'
+      - 'studies/hopping-spring-leg-pendulum/**'
+      - 'studies/floating-platform-inverted-pendulum/**'
+      - 'studies/networked-pendulum-array/**'
+      - 'studies/spherical-wheel-inverted-pendulum/**'
       - 'shared/study_visualization/**'
       - '.github/workflows/coupled-pendulum-studies.yml'
 

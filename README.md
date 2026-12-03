@@ -107,7 +107,7 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
 - **[Granular-material-filled inverted pendulum](studies/granular-filled-inverted-pendulum/)**
   - **Problem:** Swing a cavity upright and quantify reciprocal loads and dissipation as a bed of grains redistributes.
-  - **Result:** The 28-disc bed's center moves 0.380 m within the shell, with 1.765 J in contact heat and 12.65 J in absolute motor work. The matched barotropic fluid requires 12.28 J.
+  - **Result:** The 28-disc bed's center moves 0.380 m within the shell, with 1.77 J in contact heat and 12.65 J in absolute motor work. The matched barotropic fluid requires 12.28 J.
   - [Interactive lab](studies/granular-filled-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/granular-filled-inverted-pendulum/results.json) · [Tests](studies/granular-filled-inverted-pendulum/tests/)
 
   ![Computed grain redistribution](studies/granular-filled-inverted-pendulum/animation.svg)
