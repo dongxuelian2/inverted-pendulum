@@ -179,3 +179,10 @@ The continuous 35.70 s simulation removes 3.23 L of material. Coordinated contro
   - [Interactive lab](studies/spherical-wheel-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/spherical-wheel-inverted-pendulum/results.json) · [Tests](studies/spherical-wheel-inverted-pendulum/tests/)
 
   ![Computed ball rolling and terrain-aware tracking](studies/spherical-wheel-inverted-pendulum/animation.svg)
+
+- **[Jointless tensegrity inverted tower](studies/tensegrity-inverted-tower/)**
+  - **Problem:** Deploy a two-storey cable-connected tower and recover from load disturbances and cable loss.
+  - **Result:** Tension-only winches raise the loaded structure by 149.45 mm and halve peak deflection at a matched impulse. Simultaneous cable loss and a stronger impulse leave 0.75 mm final node error.
+  - [3D interactive lab](studies/tensegrity-inverted-tower/README.md#run-the-lab) · [Mathematics and results](studies/tensegrity-inverted-tower/README.md) · [Tests](studies/tensegrity-inverted-tower/tests/)
+
+  ![Computed tensegrity deployment](studies/tensegrity-inverted-tower/animation.svg)
