@@ -1,0 +1,320 @@
+{
+  "scenarios": {
+    "Random sea \u00b7 predictive": {
+      "world_lean_rms_rad": 0.00211477,
+      "world_lean_peak_final_two_thirds_rad": 0.00532518,
+      "hull_motion_rms": [
+        0.02931869,
+        0.00203808,
+        0.00216257
+      ],
+      "peak_thruster_n": 4.29354328,
+      "absolute_actuator_work_j": 4.94204762,
+      "electrical_energy_proxy_j": 101.33215784,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.00084126
+    },
+    "Random sea \u00b7 joint feedback": {
+      "world_lean_rms_rad": 0.0077627,
+      "world_lean_peak_final_two_thirds_rad": 0.01895374,
+      "hull_motion_rms": [
+        0.11041657,
+        0.00712151,
+        0.00814612
+      ],
+      "peak_thruster_n": 0.87633963,
+      "absolute_actuator_work_j": 2.9338283,
+      "electrical_energy_proxy_j": 5.15715745,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.00217447
+    },
+    "Random sea \u00b7 pendulum only": {
+      "world_lean_rms_rad": 0.02799391,
+      "world_lean_peak_final_two_thirds_rad": 0.07387891,
+      "hull_motion_rms": [
+        0.11837184,
+        0.02086048,
+        0.02326298
+      ],
+      "peak_thruster_n": 0.0,
+      "absolute_actuator_work_j": 0.37735042,
+      "electrical_energy_proxy_j": 0.47765877,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.00528927
+    },
+    "Same sea \u00b7 radiation-memory verification": {
+      "world_lean_rms_rad": 0.00188024,
+      "world_lean_peak_final_two_thirds_rad": 0.0046952,
+      "hull_motion_rms": [
+        0.02727652,
+        0.0018721,
+        0.00197239
+      ],
+      "peak_thruster_n": 4.28458125,
+      "absolute_actuator_work_j": 4.72259409,
+      "electrical_energy_proxy_j": 101.22492477,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.0007811
+    },
+    "Hanging launch in regular waves": {
+      "world_lean_rms_rad": 0.00143482,
+      "world_lean_peak_final_two_thirds_rad": 0.00261692,
+      "hull_motion_rms": [
+        0.02756368,
+        0.00118717,
+        0.00160663
+      ],
+      "peak_thruster_n": 3.66344508,
+      "absolute_actuator_work_j": 25.70708682,
+      "electrical_energy_proxy_j": 126.30830563,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.00100399
+    },
+    "Extreme multidirectional sea": {
+      "world_lean_rms_rad": 0.00362828,
+      "world_lean_peak_final_two_thirds_rad": 0.00904931,
+      "hull_motion_rms": [
+        0.05263014,
+        0.0036134,
+        0.0038058
+      ],
+      "peak_thruster_n": 8.25323961,
+      "absolute_actuator_work_j": 17.09442702,
+      "electrical_energy_proxy_j": 270.74124327,
+      "energy_defect_j": 0.0,
+      "final_relative_lean_rad": 0.00150903
+    }
+  },
+  "verification": {
+    "independent_roll_pitch_heave_rms_difference": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "closed_loop_frequency_sweep": [
+      [
+        0.5,
+        0.02343325,
+        0.02196752
+      ],
+      [
+        0.6,
+        0.02348303,
+        0.02199873
+      ],
+      [
+        0.7,
+        0.02353321,
+        0.02203374
+      ],
+      [
+        0.8,
+        0.02358784,
+        0.02207217
+      ],
+      [
+        0.9,
+        0.02364194,
+        0.02210648
+      ],
+      [
+        1.0,
+        0.0236886,
+        0.02213061
+      ],
+      [
+        1.1,
+        0.02372158,
+        0.02213945
+      ],
+      [
+        1.2,
+        0.02373468,
+        0.02212769
+      ],
+      [
+        1.3,
+        0.02372144,
+        0.02208967
+      ],
+      [
+        1.4,
+        0.0236752,
+        0.02201948
+      ],
+      [
+        1.5,
+        0.02358928,
+        0.02191122
+      ],
+      [
+        1.6,
+        0.02345736,
+        0.02175933
+      ],
+      [
+        1.7,
+        0.02327378,
+        0.02155891
+      ],
+      [
+        1.8,
+        0.02303401,
+        0.02130609
+      ],
+      [
+        1.9,
+        0.02273496,
+        0.02099842
+      ],
+      [
+        2.0,
+        0.02237539,
+        0.0206351
+      ],
+      [
+        2.1,
+        0.02195601,
+        0.02021719
+      ],
+      [
+        2.2,
+        0.02147961,
+        0.01974762
+      ],
+      [
+        2.3,
+        0.02095087,
+        0.01923105
+      ],
+      [
+        2.4,
+        0.02037615,
+        0.01867361
+      ],
+      [
+        2.5,
+        0.01976299,
+        0.01808251
+      ],
+      [
+        2.6,
+        0.01911971,
+        0.0174656
+      ],
+      [
+        2.7,
+        0.01845492,
+        0.0168309
+      ],
+      [
+        2.8,
+        0.01777702,
+        0.01618623
+      ],
+      [
+        2.9,
+        0.01709391,
+        0.01553885
+      ],
+      [
+        3.0,
+        0.01641268,
+        0.01489524
+      ],
+      [
+        3.1,
+        0.01573944,
+        0.01426098
+      ],
+      [
+        3.2,
+        0.01507931,
+        0.01364065
+      ],
+      [
+        3.3,
+        0.01443636,
+        0.01303788
+      ],
+      [
+        3.4,
+        0.01381371,
+        0.01245542
+      ],
+      [
+        3.5,
+        0.01321362,
+        0.0118952
+      ],
+      [
+        3.6,
+        0.01263759,
+        0.01135847
+      ],
+      [
+        3.7,
+        0.0120865,
+        0.01084589
+      ],
+      [
+        3.8,
+        0.01156068,
+        0.01035766
+      ],
+      [
+        3.9,
+        0.01106009,
+        0.00989361
+      ],
+      [
+        4.0,
+        0.01058434,
+        0.00945327
+      ],
+      [
+        4.1,
+        0.01013281,
+        0.00903596
+      ],
+      [
+        4.2,
+        0.0097047,
+        0.00864087
+      ],
+      [
+        4.3,
+        0.0092991,
+        0.00826707
+      ],
+      [
+        4.4,
+        0.00891501,
+        0.00791357
+      ],
+      [
+        4.5,
+        0.0085514,
+        0.00757936
+      ],
+      [
+        4.6,
+        0.00820723,
+        0.0072634
+      ],
+      [
+        4.7,
+        0.00788145,
+        0.0069647
+      ],
+      [
+        4.8,
+        0.00757303,
+        0.00668225
+      ]
+    ],
+    "long_memory_model_run_s": 48.0,
+    "long_memory_model_world_lean_rms_rad": 0.00169532,
+    "long_memory_model_energy_defect_j": 0.0
+  }
+}

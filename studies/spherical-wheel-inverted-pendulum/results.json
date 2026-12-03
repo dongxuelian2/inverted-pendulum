@@ -1,0 +1,176 @@
+{
+  "scenarios": {
+    "Curved terrain \u00b7 feed-forward": {
+      "rms_tracking_m": 0.05988535,
+      "final_tracking_m": 0.00039601,
+      "final_lean_rad": 0.05808259,
+      "peak_lean_rad": 0.25975573,
+      "peak_contact_slip_mps": 7e-07,
+      "min_normal_load_n": 48.99907427,
+      "maximum_friction_utilization": 0.58160061,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 16.7264565,
+      "peak_path_error_m": 0.1374348,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": 0.0
+    },
+    "Same terrain \u00b7 flat controller": {
+      "rms_tracking_m": 0.51285647,
+      "final_tracking_m": 0.3334176,
+      "final_lean_rad": 0.10047053,
+      "peak_lean_rad": 0.24822951,
+      "peak_contact_slip_mps": 1.09e-06,
+      "min_normal_load_n": 47.21219965,
+      "maximum_friction_utilization": 0.6180271,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 28.34146831,
+      "peak_path_error_m": 0.83503735,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": -0.0
+    },
+    "Curved corridor \u00b7 staged rise": {
+      "rms_tracking_m": 0.11013852,
+      "final_tracking_m": 0.00173498,
+      "final_lean_rad": 0.05711947,
+      "peak_lean_rad": 0.40199502,
+      "peak_contact_slip_mps": 2.4e-07,
+      "min_normal_load_n": 45.88621003,
+      "maximum_friction_utilization": 0.68087119,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 15.32607593,
+      "peak_path_error_m": 0.27376436,
+      "narrow_corridor_edge_clearance_m": 0.03587396,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": 0.0
+    },
+    "Low-friction patch": {
+      "rms_tracking_m": 0.05628811,
+      "final_tracking_m": 0.00490911,
+      "final_lean_rad": 0.05782599,
+      "peak_lean_rad": 0.28041235,
+      "peak_contact_slip_mps": 6.49692298,
+      "min_normal_load_n": 47.56294746,
+      "maximum_friction_utilization": 1.0,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 58.5516999,
+      "peak_path_error_m": 0.11436719,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": 0.0
+    },
+    "Low-friction \u00b7 planned detour": {
+      "rms_tracking_m": 0.04375661,
+      "final_tracking_m": 0.00039242,
+      "final_lean_rad": 0.05709931,
+      "peak_lean_rad": 0.24470816,
+      "peak_contact_slip_mps": 0.00721527,
+      "min_normal_load_n": 48.9994792,
+      "maximum_friction_utilization": 0.7158987,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 12.20659245,
+      "peak_path_error_m": 0.08624372,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": 0.0
+    },
+    "Flat ground \u00b7 reference": {
+      "rms_tracking_m": 0.22848403,
+      "final_tracking_m": 0.06127294,
+      "final_lean_rad": 0.01217186,
+      "peak_lean_rad": 0.2236068,
+      "peak_contact_slip_mps": 0.0,
+      "min_normal_load_n": 48.62525213,
+      "maximum_friction_utilization": 0.55561754,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 10.41227397,
+      "peak_path_error_m": 0.4194636,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": 0.0
+    }
+  },
+  "verification": {
+    "rolling_linear_solve_and_step_difference_m": 0.0,
+    "regularized_contact_metrics": {
+      "rms_tracking_m": 0.05987875,
+      "final_tracking_m": 0.0004888,
+      "final_lean_rad": 0.05811369,
+      "peak_lean_rad": 0.25979459,
+      "peak_contact_slip_mps": 0.00721527,
+      "min_normal_load_n": 48.99947918,
+      "maximum_friction_utilization": 0.3788192,
+      "peak_motor_nm": 4.2,
+      "absolute_work_j": 16.790083,
+      "peak_path_error_m": 0.13748755,
+      "narrow_corridor_edge_clearance_m": null,
+      "contact_lost": false,
+      "attitude_guard_triggered": false,
+      "energy_defect_j": -0.0
+    },
+    "trajectory_duration_search": [
+      {
+        "travel_time_s": 7.3,
+        "lateral_path_amplitude_m": 0.62,
+        "worst_error_m": 0.09198939,
+        "work_j": 13.83369453,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 23.75965096
+      },
+      {
+        "travel_time_s": 6.5,
+        "lateral_path_amplitude_m": 0.62,
+        "worst_error_m": 0.12302027,
+        "work_j": 15.21727087,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 24.62222836
+      },
+      {
+        "travel_time_s": 7.3,
+        "lateral_path_amplitude_m": 0.71,
+        "worst_error_m": 0.10260325,
+        "work_j": 14.90881763,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 24.94317768
+      },
+      {
+        "travel_time_s": 6.5,
+        "lateral_path_amplitude_m": 0.71,
+        "worst_error_m": 0.1374348,
+        "work_j": 16.72644818,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 26.29743535
+      },
+      {
+        "travel_time_s": 5.65,
+        "lateral_path_amplitude_m": 0.62,
+        "worst_error_m": 0.1710092,
+        "work_j": 18.69596179,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 27.7997969
+      },
+      {
+        "travel_time_s": 5.65,
+        "lateral_path_amplitude_m": 0.71,
+        "worst_error_m": 0.19402575,
+        "work_j": 21.12709096,
+        "contact_lost": false,
+        "friction_use": 0.58160061,
+        "objective": 30.50798905
+      }
+    ],
+    "regularized_contact_rms_tracking_difference_m": 6.59e-06
+  }
+}
