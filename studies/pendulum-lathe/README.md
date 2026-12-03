@@ -116,9 +116,9 @@ The tool program specifies a bounded axial feed and radial cut depth. An inverse
 | Architecture | Motion coupling | Process feedback | Actuator allocation |
 | --- | --- | --- | --- |
 | Local | Block-diagonal arm feedforward | Station coordinates and local load | Independent clipping |
-| Distributed | 1.195 | 0.887 | 0.489 | 0.720 |
+| Distributed | Cross-station inertia terms scaled by 0.45 | Shared stock center and tilt | Independent clipping |
 | Central | Full arm inertia | Shared center, tilt and bending | Independent clipping |
-| Hierarchical | 1.086 | 0.721 | 0.471 | 0.709 |
+| Hierarchical | Full arm inertia | Shared center, tilt and bending | Weighted box-constrained allocation |
 | Rigid-bed | Locked lower pivots | Shared stock geometry | Independent clipping |
 
 The hierarchical controller forms a generalized effort request $u_*$. On a constrained sample it approximately solves
