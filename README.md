@@ -56,6 +56,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed recovery from a substantially pre-bent beam](studies/large-deformation-flexible-pendulum/bent-animation.svg)
 
+- **[Contactless six-axis magnetic inverted pendulum](studies/magnetic-levitation-inverted-pendulum/)**
+  - **Problem:** Capture and track a free rigid rod using only currents in a fixed air-core coil array.
+  - **Result:** An 18-coil array captures a 25.46° tilt from zero current and tracks a three-axis maneuver with 48° yaw. A finite winding-pack replay gives 2.01 mm peak tracking error after a physical off-center impulse.
+  - [Interactive lab](studies/magnetic-levitation-inverted-pendulum/README.md#run-the-lab) · [Field, control and results](studies/magnetic-levitation-inverted-pendulum/README.md) · [Tests](studies/magnetic-levitation-inverted-pendulum/tests/)
+
+  ![Computed six-axis magnetic capture and tracking](studies/magnetic-levitation-inverted-pendulum/animation.svg)
+
 - **[Reaction-wheel cube](studies/reaction-wheel-cube/)**
   - **Problem:** Use three internal rotors to move a rigid cube from its face to an edge and a vertex while respecting unilateral contact and momentum limits.
   - **Result:** Preload and brake launch reaches vertex balance in 2.89 s and cuts peak motor power from 47.04 W to 32.47 W at matched deadlines. A controlled lean unloads horizontal momentum through gravity, and independent impact tests verify impulse, restitution and energy loss.
