@@ -28,13 +28,6 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed paired triple-pendulum swing-up](studies/triple-serial-pendulum/serial-animation.svg)
 
-- **[Single-input four- and five-link pendulums](studies/high-order-serial-inverted-pendulum/)**
-  - **Problem:** Swing four and five passive serial links upright with one bounded fixed-base torque and explicit nonadjacent rod clearance.
-  - **Result:** Both complete the 4.00 s transfers and recover from signed distal impulses. Absolute nominal motor works are 10.07 and 12.44 J. A matched five-link taper uses 10.49 J in the positive-impulse case.
-  - [Interactive lab](studies/high-order-serial-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/high-order-serial-inverted-pendulum/README.md) · [Tests](studies/high-order-serial-inverted-pendulum/tests/)
-
-  ![Computed four- and five-link single-input swing-ups](studies/high-order-serial-inverted-pendulum/animation.svg)
-
 - **[Obstacle-constrained triple pendulum](studies/obstacle-constrained-triple-pendulum/)**
   - **Problem:** Swing three serial links from hanging rest to upright through a confined obstacle layout using only one bounded base torque.
   - **Result:** Direct collocation, multiple shooting and nonlinear sampled feedback achieve swing-up in 2.4–2.8 s across three obstacle layouts, with continuous numerical environment-clearance bounds of at least 1.5 mm. Both nonlinear feedback and TVLQR recover from a swing-phase impulse in the staggered-posts scene, where the open-loop baseline fails.
@@ -63,6 +56,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed recovery from a substantially pre-bent beam](studies/large-deformation-flexible-pendulum/bent-animation.svg)
 
+- **[Contactless six-axis magnetic inverted pendulum](studies/magnetic-levitation-inverted-pendulum/)**
+  - **Problem:** Capture and track a free rigid rod using only currents in a fixed air-core coil array.
+  - **Result:** An 18-coil array captures a 25.46° tilt from zero current and tracks a three-axis maneuver with 48° yaw. A finite winding-pack replay gives 2.01 mm peak tracking error after a physical off-center impulse.
+  - [Interactive lab](studies/magnetic-levitation-inverted-pendulum/README.md#run-the-lab) · [Field, control and results](studies/magnetic-levitation-inverted-pendulum/README.md) · [Tests](studies/magnetic-levitation-inverted-pendulum/tests/)
+
+  ![Computed six-axis magnetic capture and tracking](studies/magnetic-levitation-inverted-pendulum/animation.svg)
+
 - **[Reaction-wheel cube](studies/reaction-wheel-cube/)**
   - **Problem:** Use three internal rotors to move a rigid cube from its face to an edge and a vertex while respecting unilateral contact and momentum limits.
   - **Result:** Preload and brake launch reaches vertex balance in 2.89 s and cuts peak motor power from 47.04 W to 32.47 W at matched deadlines. A controlled lean unloads horizontal momentum through gravity, and independent impact tests verify impulse, restitution and energy loss.
@@ -90,3 +90,17 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive lab](studies/unequal-parallel-double-pendulum/README.md#run-the-lab) · [Controllability map](studies/unequal-parallel-double-pendulum/conditioning.svg) · [Mathematics and results](studies/unequal-parallel-double-pendulum/README.md) · [Tests](studies/unequal-parallel-double-pendulum/tests/)
 
   ![Computed shared-cart swing-up of unequal parallel pendulums](studies/unequal-parallel-double-pendulum/animation.svg)
+
+- **[Spatial double spherical inverted pendulum](studies/double-spherical-inverted-pendulum/)**
+  - **Problem:** Swing two passive spherical joints upright and track a two-axis cart path at bounded vector force.
+  - **Result:** At the matched 2.65 s deadline, spatial swing work is 4.03 J versus 6.83 J for the planar solution. Spatial feedback recovers from an oblique tip impulse and tracks within 7.62 mm.
+  - [3D interactive lab](studies/double-spherical-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/double-spherical-inverted-pendulum/README.md) · [Tests](studies/double-spherical-inverted-pendulum/tests/)
+
+  ![Computed noncoplanar two-link swing and oblique disturbance recovery](studies/double-spherical-inverted-pendulum/animation.svg)
+
+- **[Single-input four- and five-link pendulums](studies/high-order-serial-inverted-pendulum/)**
+  - **Problem:** Swing four and five passive serial links upright with one bounded fixed-base torque and explicit nonadjacent rod clearance.
+  - **Result:** Both complete the 4.00 s transfers and recover from signed distal impulses. Absolute nominal motor works are 10.07 and 12.44 J. A matched five-link taper uses 10.49 J in the positive-impulse case.
+  - [Interactive lab](studies/high-order-serial-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/high-order-serial-inverted-pendulum/README.md) · [Tests](studies/high-order-serial-inverted-pendulum/tests/)
+
+  ![Computed four- and five-link single-input swing-ups](studies/high-order-serial-inverted-pendulum/animation.svg)
