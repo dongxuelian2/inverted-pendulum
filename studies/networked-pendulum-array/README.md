@@ -12,11 +12,11 @@ rings, grids and reproducibly generated irregular graphs.
 
 ## Mechanical model
 
-Let \(\theta_i=0\) be upright, \(\theta_i=\pi\) hanging, and
-\(a_i=(\sin\theta_i,\cos\theta_i)\) be the tip's displacement
+Let $\theta_i=0$ be upright, $\theta_i=\pi$ hanging, and
+$a_i=(\sin\theta_i,\cos\theta_i)$ be the tip's displacement
 relative to its pivot. Ideal two-axis elastic couplings apply to
 relative tip displacement in translating guides. For each graph edge,
-the potential is \(k|a_i-a_j|^2/2=k(1-\cos(\theta_i-\theta_j))\).
+the potential is $k|a_i-a_j|^2/2=k(1-\cos(\theta_i-\theta_j))$.
 Different pivots have the same displacement origin in the linkage.
 
 $$
@@ -26,10 +26,10 @@ E=\tfrac12\sum I_i\dot\theta_i^2+g_0\sum\cos\theta_i
        +k\sum_{ij\in E}(1-\cos(\theta_i-\theta_j)).
 $$
 
-The unit mass moment makes \(g_0=9.81\) N·m and the nominal moment
-of inertia is \(1\) kg·m². The coupling constant is 17 N·m and the
+The unit mass moment makes $g_0=9.81$ N·m and the nominal moment
+of inertia is $1$ kg·m². The coupling constant is 17 N·m and the
 viscous coefficient is 0.13 N·m·s/rad. Each motor has a 32 N·m
-cap. Work sums all active motor \(|u_i\dot\theta_i|\) integrals.
+cap. Work sums all active motor $|u_i\dot\theta_i|$ integrals.
 A physical link failure removes its stored energy from the model
 and is included in the energy ledger. The simultaneous local impulse
 has an independently calculated energy jump.
@@ -37,28 +37,28 @@ has an independently calculated energy jump.
 ## Exact spectral and actuator tests
 
 At upright, identical inertias give graph-mode polynomials
-\(I s^2+cs+k\lambda-g_0\) for every Laplacian eigenvalue \(\lambda\).
-Modes with \(k\lambda<g_0\) are unstable. At equality one eigenvalue
-is zero. If \(V_\lambda\) spans the graph eigenspace, PBH requires
-\(\operatorname{rank}(B^TV_\lambda)=\dim V_\lambda\) for every unstable
-or marginal \(\lambda\). This follows by decomposing the second-order
+$I s^2+cs+k\lambda-g_0$ for every Laplacian eigenvalue $\lambda$.
+Modes with $k\lambda<g_0$ are unstable. At equality one eigenvalue
+is zero. If $V_\lambda$ spans the graph eigenspace, PBH requires
+$\operatorname{rank}(B^TV_\lambda)=\dim V_\lambda$ for every unstable
+or marginal $\lambda$. This follows by decomposing the second-order
 linear pair in the orthogonal graph basis. The coupled velocity part
 of a left eigenvector is nonzero for the relevant root. That converts
 the first-order PBH condition to the observed eigenspace rank check.
 
 On a ring each nonzero wavenumber below Nyquist has a two-dimensional
 sine–cosine eigenspace. One motor cannot control both. With two motors
-\(d\) sites apart, the determinant on wavenumber \(j\) is proportional
-to \(\sin(2\pi jd/n)\), giving an exact layout obstruction.
+$d$ sites apart, the determinant on wavenumber $j$ is proportional
+to $\sin(2\pi jd/n)$, giving an exact layout obstruction.
 An adjacent pair satisfies the rank test for every nonzero
 non-Nyquist wavenumber, although conditioning can be poor. In the
 symmetric one-motor case a blocked unstable mode is excited explicitly.
 
-For collocated proportional control \(u=-K_pB^T\theta\), a stabilizing
-\(K_p\) exists precisely when \(kL_{\mathcal P\mathcal P}-g_0I\)
+For collocated proportional control $u=-K_pB^T\theta$, a stabilizing
+$K_p$ exists precisely when $kL_{\mathcal P\mathcal P}-g_0I$
 is positive definite on the unactuated principal block. Necessity
 uses restriction to zero angles on motors. Sufficiency follows from
-the Schur complement after increasing \(K_p\) on motor nodes.
+the Schur complement after increasing $K_p$ on motor nodes.
 Positive damping then makes the second-order energy Lyapunov function
 strict in the LaSalle sense. This result assumes zero communication
 delay and uses the linearized dynamics.

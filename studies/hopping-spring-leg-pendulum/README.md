@@ -12,12 +12,12 @@ and a 0.32 m platform.
 
 ## Continuous and hybrid dynamics
 
-Let \(q=(x,z,\theta)\), with \(\theta\) measured from upright.
-For a hip offset \(a\) below the center of mass,
-\(r_h=(x,z)-a(\sin\theta,\cos\theta)\).
-During stance, \(p_f\) is fixed at the touchdown point,
-\(\ell=\|r_h-p_f\|\), \(e=(r_h-p_f)/\ell\) and
-\(J=e^TD_qr_h\). With compression \(c=(\ell_0-\ell)_+\),
+Let $q=(x,z,\theta)$, with $\theta$ measured from upright.
+For a hip offset $a$ below the center of mass,
+$r_h=(x,z)-a(\sin\theta,\cos\theta)$.
+During stance, $p_f$ is fixed at the touchdown point,
+$\ell=\|r_h-p_f\|$, $e=(r_h-p_f)/\ell$ and
+$J=e^TD_qr_h$. With compression $c=(\ell_0-\ell)_+$,
 
 $$
 F=[kc-d\dot\ell+u_r]_+,\quad
@@ -25,17 +25,17 @@ D\ddot q=-mg_0e_z+J^TF-e_\theta u_w,\quad
 \dot h=u_w,\qquad D=\operatorname{diag}(m,m,I).
 $$
 
-Here \(h\) is rotor angular momentum and \(u_w\) motor torque on that
-rotor. Ascent and descent without contact both have \(F=0\). Rotor
-power is \(u_w(h/I_w-\dot\theta)\), with the equal and opposite
+Here $h$ is rotor angular momentum and $u_w$ motor torque on that
+rotor. Ascent and descent without contact both have $F=0$. Rotor
+power is $u_w(h/I_w-\dot\theta)$, with the equal and opposite
 body reaction. Angular momentum is conserved about the body center in
-free flight. Axial power in extension is \(u_r\dot\ell\). The axial
+free flight. Axial power in extension is $u_r\dot\ell$. The axial
 drive has a 78 W cap, and the wheel torque and power have 5 N·m and
 95 W caps.
 
 Touchdown occurs when the planned toe reaches its selected terrace at
 the neutral length. A short-entry pad law reduces inward radial velocity
-by the fraction \(\alpha=0.075\). From momentum balance,
+by the fraction $\alpha=0.075$. From momentum balance,
 
 $$
 P=-\frac{\alpha J\dot q^-}{JD^{-1}J^T},\qquad
@@ -43,15 +43,15 @@ P=-\frac{\alpha J\dot q^-}{JD^{-1}J^T},\qquad
 $$
 
 The position and wheel momentum remain continuous. The pad loses
-\(\alpha(2-\alpha)(J\dot q^-)^2/(2JD^{-1}J^T)\).
-Stance toe forces require \(|e_x/e_z|\le\mu=0.78\).
+$\alpha(2-\alpha)(J\dot q^-)^2/(2JD^{-1}J^T)$.
+Stance toe forces require $|e_x/e_z|\le\mu=0.78$.
 The liftoff guard is zero compressive force during extension.
 Residual spring compression at that guard is dissipated in the
 unloaded extension stop.
 
-Total energy is \(mg_0 z+\dot q^TD\dot q/2+h^2/(2I_w)+kc^2/2\)
+Total energy is $mg_0 z+\dot q^TD\dot q/2+h^2/(2I_w)+kc^2/2$
 in stance and excludes spring energy in flight. The smooth loss is
-\((kc+u_r-F)\dot\ell\), which can be audited separately from collision
+$(kc+u_r-F)\dot\ell$, which can be audited separately from collision
 and extension-stop heat. The experiment includes an optional finite
 external impulse during flight or stance.
 
@@ -67,11 +67,11 @@ reach and edge margin. The nominal spring and damper are 308 N/m and
 and failed crossings under common limits.
 
 For the symmetric vertical case the apex map is invariant at
-\(\theta=\dot x=\dot\theta=h=0\), which provides a one-dimensional
+$\theta=\dot x=\dot\theta=h=0$, which provides a one-dimensional
 root problem for apex height. The independent translation symmetry
-removes the neutral \(x\) coordinate from the full section. The code
+removes the neutral $x$ coordinate from the full section. The code
 differences the event-integrated map on
-\((z,\theta,\dot x,\dot\theta,h)\) using two perturbation scales and
+$(z,\theta,\dot x,\dot\theta,h)$ using two perturbation scales and
 records all five Floquet multipliers. The map derivatives are local
 finite differences of the actual hybrid trajectory. An independent
 Runge–Kutta integrator checks corner-free landing times and course

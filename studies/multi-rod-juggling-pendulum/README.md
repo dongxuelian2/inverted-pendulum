@@ -13,8 +13,8 @@ independent Cartesian inertia, attitude, and free-flight motion.
 
 ## Flight and contact dynamics
 
-For a rod of mass \(m=0.24\) kg, length \(\ell=0.50\) m and transverse
-inertia \(I=m\ell^2/12\),
+For a rod of mass $m=0.24$ kg, length $\ell=0.50$ m and transverse
+inertia $I=m\ell^2/12$,
 
 $$
 \ddot p=g,\qquad \dot n=\omega\times n,\qquad
@@ -28,10 +28,10 @@ changes linear velocity at its own event time. The gripper does no work
 on a free rod. The flying hand remains independently actuated with known
 Cartesian mass and wrist inertia.
 
-At capture the end lever is \(r=-\ell n/2\). Let \(e_w\) be the
-wrist axis and \(W=\operatorname{diag}(m I_3,I,m_hI_3,I_h)\) the
+At capture the end lever is $r=-\ell n/2$. Let $e_w$ be the
+wrist axis and $W=\operatorname{diag}(m I_3,I,m_hI_3,I_h)$ the
 combined rod and hand inertia. The rigid grasp conditions for the
-velocity \(v=(\dot p,\omega_w,\dot x_h,\dot\psi)\) are
+velocity $v=(\dot p,\omega_w,\dot x_h,\dot\psi)$ are
 
 $$
 Jv=0,\qquad
@@ -42,18 +42,18 @@ I_3&e_w\times r&-I_3&0\\
 $$
 
 The catch law locates the end in the actual position and attitude
-window. It then applies \(\Lambda=-(JW^{-1}J^T)^{-1}Jv\) and
-\(v^+=v+W^{-1}J^T\Lambda\) while retaining position and attitude.
-The first three components of \(\Lambda\) exchange equal and opposite
+window. It then applies $\Lambda=-(JW^{-1}J^T)^{-1}Jv$ and
+$v^+=v+W^{-1}J^T\Lambda$ while retaining position and attitude.
+The first three components of $\Lambda$ exchange equal and opposite
 linear momentum. The last component carries the angular weld impulse.
 A closing gripper rejects excessive relative speed or impulse. The plastic
-loss is \(-\Lambda^TJv^-/2\). The gripper uses a positive lock and its
+loss is $-\Lambda^TJv^-/2$. The gripper uses a positive lock and its
 closure rating is expressed as a measured wrench and geometry envelope.
 
 In the closed grasp phase the hand follows a twice differentiable
 position-servo trajectory. Inverse dynamics gives the force on the rod
-\(F_g=m(\ddot p-g)\) and the wrist torque
-\(\tau_g=I\dot\omega_w-e_w^T(r\times F_g)\). Motor load adds the gripper
+$F_g=m(\ddot p-g)$ and the wrist torque
+$\tau_g=I\dot\omega_w-e_w^T(r\times F_g)$. Motor load adds the gripper
 body inertia and weight. The numerical work calculation includes the
 unloaded hands in flight. Capsule centerline distance is solved over
 two finite line segments by an interior least-squares candidate and all

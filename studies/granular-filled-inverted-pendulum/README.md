@@ -13,16 +13,16 @@ matched payload, a compressible particle fluid, and several granular beds.
 
 The cavity is 0.25 m wide and extends from 0.20 to 0.86 m along the
 shell. A fixed pivot imposes translation at its bearing while allowing
-rotation. \(R(\theta)\) maps material coordinates to world coordinates
-and \(J\) is the generator for positive clockwise rotation. Particle
+rotation. $R(\theta)$ maps material coordinates to world coordinates
+and $J$ is the generator for positive clockwise rotation. Particle
 positions, velocities and spin rates are integrated in world coordinates.
-The disc inertia is \(I_i=m_i a_i^2/2\).
+The disc inertia is $I_i=m_i a_i^2/2$.
 
-For a pair with gap \(d-a_i-a_j\), the overlap is
-\(\delta=(a_i+a_j-d)_+\). A common contact point on the centerline
-defines both contact lever arms \(r_i,r_j\). Contact speed
-\(w=(v_i+\omega_i Jr_i)-(v_j+\omega_j Jr_j)\) is projected onto
-normal \(n\) and tangent \(Jn\). For a closed contact,
+For a pair with gap $d-a_i-a_j$, the overlap is
+$\delta=(a_i+a_j-d)_+$. A common contact point on the centerline
+defines both contact lever arms $r_i,r_j$. Contact speed
+$w=(v_i+\omega_i Jr_i)-(v_j+\omega_j Jr_j)$ is projected onto
+normal $n$ and tangent $Jn$. For a closed contact,
 
 $$
 f_n=\max(0,k\delta-c_n w_n),\qquad
@@ -49,22 +49,22 @@ exactly. About the fixed pivot, instantaneous angular momentum change
 equals gravity, drive and bearing torque. Total energy consists of
 shell and mobile-payload gravitational, translational, rotational and
 normal contact elastic terms. Each closed contact loses power
-\((k\delta-f_n)w_n-f_tw_t\). Its nonnegativity follows from
+$(k\delta-f_n)w_n-f_tw_t$. Its nonnegativity follows from
 the dashpot sign and the clamp. The shell balance adds motor work and
 bearing heat. The experiment reports their integrated defect.
 
 The mass center and instantaneous rigidly locked inertia are
-\(c=M^{-1}\sum_i m_i p_i\) and
-\(I_{\rm locked}=I_s+\sum_i(m_i|p_i|^2+I_i)\). The actual momentum also
+$c=M^{-1}\sum_i m_i p_i$ and
+$I_{\rm locked}=I_s+\sum_i(m_i|p_i|^2+I_i)$. The actual momentum also
 includes relative particle motion. Consequently a time-dependent
 inertia alone is insufficient to reconstruct the instantaneous load.
 
 ## Comparator, control and convergence
 
 The liquid comparator uses a compact-support pressure-energy model.
-For kernel \(W(q)=(1-q)^4(1+4q)\) on \(0\le q\le1\),
-\(\rho_i=\sum_jm_jW(|p_i-p_j|/h)\) and particle compressional energy is
-\(\tfrac12K\sum_i m_i\langle\rho_i/\rho_0-1\rangle_+^2\).
+For kernel $W(q)=(1-q)^4(1+4q)$ on $0\le q\le1$,
+$\rho_i=\sum_jm_jW(|p_i-p_j|/h)$ and particle compressional energy is
+$\tfrac12K\sum_i m_i\langle\rho_i/\rho_0-1\rangle_+^2$.
 The pressure force is the negative exact position gradient. Pairwise
 viscosity dissipates the normal and tangential relative velocities.
 The comparator uses the same mass and cavity as the 28-disc bed. This is

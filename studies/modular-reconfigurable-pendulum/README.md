@@ -14,8 +14,8 @@ available during release, docking and locked operation.
 ## Kinematics and continuous dynamics
 
 Position is measured in metres, angle clockwise from vertical in radians.
-Let \(q=(x_A,x_B,z_B,\theta_1,\ldots,\theta_5)\). Select an interface
-\(s\in\{1,2\}\), so chain A contains links \(1,\ldots,s\).
+Let $q=(x_A,x_B,z_B,\theta_1,\ldots,\theta_5)$. Select an interface
+$s\in\{1,2\}$, so chain A contains links $1,\ldots,s$.
 For each chain and for each link in that chain,
 
 $$
@@ -25,10 +25,10 @@ r_i=r_{\rm base}+\sum_{j<i}\ell_j e(\theta_j)
 $$
 
 The sum begins at the first link of the same chain. The center acceleration
-is \(J_i\ddot q+b_i\), where each preceding link contributes
-\(-\ell_j e(\theta_j)\dot\theta_j^2\) to \(b_i\) and link \(i\) contributes
+is $J_i\ddot q+b_i$, where each preceding link contributes
+$-\ell_j e(\theta_j)\dot\theta_j^2$ to $b_i$ and link $i$ contributes
 half its own. D'Alembert's principle with carriage masses and central
-moments \(m_i\ell_i^2/12\) gives
+moments $m_i\ell_i^2/12$ gives
 
 $$
 M=M_{\rm carriage+spin}+\sum_i m_iJ_i^TJ_i,\qquad
@@ -36,7 +36,7 @@ M\ddot q=B u+\sum_i m_iJ_i^T(g-b_i)-\nabla V_{\rm hinge}
               +f_{\rm lift\ weight}-D\dot q+C^T\lambda .
 $$
 
-\(B\) selects the two horizontal drives, the lift and the two basal pivots.
+$B$ selects the two horizontal drives, the lift and the two basal pivots.
 Their bounds are 32 N, 28 N, 45 N, 6 N·m and 5 N·m. Each interlink hinge
 has stiffness 23 N·m/rad and damping 0.30 N·m·s/rad. Each generalized
 coordinate has an additional viscous coefficient 0.11 in its corresponding
@@ -44,10 +44,10 @@ SI unit. All five link masses and lengths are specified in
 [model.py](model.py).
 
 In serial mode the socket is at the outer tip of chain A. In parallel
-mode it is on the outrigger at \((x_A+0.60,0.12)\). A floating collar aligns
-before the pin engages. Its measured offset \(d\) becomes fixed in the
-socket material frame on engagement. With \(p(q)\) the socket position
-and \(R(\theta_s)\) its material frame, the closed constraints are
+mode it is on the outrigger at $(x_A+0.60,0.12)$. A floating collar aligns
+before the pin engages. Its measured offset $d$ becomes fixed in the
+socket material frame on engagement. With $p(q)$ the socket position
+and $R(\theta_s)$ its material frame, the closed constraints are
 
 $$
 g_\ell=(x_B,z_B)-p(q)-R(\theta_s)d=0,\quad
@@ -56,9 +56,9 @@ $$
 
 The parallel socket has constant attitude. Closure enforces two position
 constraints and retains relative revolute motion at the pin. The
-acceleration solve uses \(CM^{-1}C^T\), with explicit constraint-drift
+acceleration solve uses $CM^{-1}C^T$, with explicit constraint-drift
 feedback in the time integrator. For exact compatible states this
-feedback is zero. Constraint power is \(\lambda^TC\dot q=0\).
+feedback is zero. Constraint power is $\lambda^TC\dot q=0$.
 
 ## Capture, release and controllability
 
@@ -78,16 +78,16 @@ $$
 \dot q^+=\dot q^-+M^{-1}C^T\Lambda .
 $$
 
-The change in generalized momentum is \(C^T\Lambda\). The net external
+The change in generalized momentum is $C^T\Lambda$. The net external
 linear momentum can change through guide and pivot reactions. For every
-admissible velocity \(w\) the impulse does zero virtual work,
-\(w^TM(\dot q^+-\dot q^-)=0\). The kinetic-energy loss is precisely
-\(\tfrac12(C\dot q^-)^T(CM^{-1}C^T)^{-1}(C\dot q^-)\), which follows from
-\(M\)-orthogonality of the post-impact velocity and the correction.
+admissible velocity $w$ the impulse does zero virtual work,
+$w^TM(\dot q^+-\dot q^-)=0$. The kinetic-energy loss is precisely
+$\tfrac12(C\dot q^-)^T(CM^{-1}C^T)^{-1}(C\dot q^-)$, which follows from
+$M$-orthogonality of the post-impact velocity and the correction.
 A load-admissible release carries position and velocity through unchanged.
 
-Projection onto a basis \(Z\) of the tangent space produces local
-inertia \(Z^TMZ\) and the corresponding projected linear control pair.
+Projection onto a basis $Z$ of the tangent space produces local
+inertia $Z^TMZ$ and the corresponding projected linear control pair.
 The numerical PBH calculation tests each eigenvalue with nonnegative
 real part. Its finite-difference sensitivity and the rank drop in the
 locked mechanism are reported separately from the continuous motion
