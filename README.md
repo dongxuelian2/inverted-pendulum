@@ -42,6 +42,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Synchronized computed swing-up for fixed, passive and active modes](studies/variable-length-spring-pendulum/animation.svg)
 
+- **[Liquid-sloshing inverted pendulum](studies/liquid-sloshing-inverted-pendulum/)**
+  - **Problem:** Swing a half-full open tank upright with one cart motor while bounding water height and fluid loads.
+  - **Result:** Phase-assisted control cuts matched cart work from 19.86 to 15.22 J. The 96-cell Eulerian replay confirms the savings and keeps the highest water level at 135.52 mm below the 148 mm rim.
+  - [Interactive lab](studies/liquid-sloshing-inverted-pendulum/README.md#run-the-lab) · [Fluid model and results](studies/liquid-sloshing-inverted-pendulum/README.md) · [Tests](studies/liquid-sloshing-inverted-pendulum/tests/)
+
+  ![Computed free-surface and center-of-mass motion](studies/liquid-sloshing-inverted-pendulum/animation.svg)
+
 - **[Kapitza pendulum and multi-link vibrational stabilization](studies/kapitza-pendulum/)**
   - **Problem:** Stabilize one-, two-, and three-link upright chains with a common bounded vertical excitation and recover after a finite disturbance.
   - **Result:** All six modes decay under the same 8 Hz waveform. An optimized third harmonic cuts three-link support work from 1,224.88 J to 1,070.34 J over the 10 s test. Bounded joint actuation launches all three systems from hanging rest.
