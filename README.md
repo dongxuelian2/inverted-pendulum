@@ -2,6 +2,18 @@
 
 A collection of inverted pendulum systems, nonlinear dynamics, and control algorithms.
 
+## Featured Study
+
+### [Pendulum Lathe](studies/pendulum-lathe/)
+
+Seven two-stage inverted pendulums carry the spindle, tailstock, two cutting tools, and handling stations. Their motors keep the structure upright while the machine loads a flexible blank, cuts a taper and groove, exchanges an insert, and unloads the part.
+
+The continuous 35.70 s simulation removes 3.23 L of material. Coordinated control cuts contour RMS error from 1.60 mm with independent controllers to 1.09 mm. An impulse and front-elbow outage trial resumes roughing after 1.59 s.
+
+[WebGL laboratory](studies/pendulum-lathe/README.md#run-the-laboratory) · [Mathematics and results](studies/pendulum-lathe/) · [Experiment data](studies/pendulum-lathe/results.json) · [Tests](studies/pendulum-lathe/tests/)
+
+![Pendulum Lathe with computed mechanical motion, workpiece profile and telemetry](studies/pendulum-lathe/animation.svg)
+
 ## Studies
 
 - **[Single inverted pendulum — fixed and cart bases](studies/single-cart-pole/)**

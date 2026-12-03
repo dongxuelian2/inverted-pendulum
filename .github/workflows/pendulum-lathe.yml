@@ -1,0 +1,41 @@
+name: Pendulum lathe verification
+
+on:
+  push:
+    paths:
+      - 'studies/pendulum-lathe/**'
+      - '.github/workflows/pendulum-lathe.yml'
+  pull_request:
+    paths:
+      - 'studies/pendulum-lathe/**'
+      - '.github/workflows/pendulum-lathe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: studies/pendulum-lathe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: studies/pendulum-lathe/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --check web/app.js && node --check web/scene.js && node --check web/bundle.js
+      - run: |
+          for replay in web/replays/*.js; do
+            node --check "$replay"
+          done
