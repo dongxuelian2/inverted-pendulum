@@ -1,0 +1,178 @@
+{
+  "scenarios": {
+    "Serial redocking": {
+      "events": [
+        {
+          "kind": "release",
+          "time": 0.65,
+          "load": 0.0
+        },
+        {
+          "kind": "serial lock",
+          "time": 3.04596777,
+          "impulse": 0.03717387
+        }
+      ],
+      "subchain_lengths": [
+        2,
+        3
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 0.78838975,
+      "constraint_residual_m": 0.0,
+      "absolute_work_j": 15.21010677,
+      "impact_heat_j": 0.00062802,
+      "energy_defect_j": -0.0,
+      "final_max_lean_rad": 0.05891854,
+      "peak_relative_excursion_m": 0.58228387
+    },
+    "Switch to parallel port": {
+      "events": [
+        {
+          "kind": "release",
+          "time": 0.65,
+          "load": 12.39532838
+        },
+        {
+          "kind": "parallel lock",
+          "time": 3.42580123,
+          "impulse": 0.0822663
+        }
+      ],
+      "subchain_lengths": [
+        2,
+        3
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 46.88002532,
+      "constraint_residual_m": 0.0,
+      "absolute_work_j": 38.35185082,
+      "impact_heat_j": 0.00281108,
+      "energy_defect_j": -0.0,
+      "final_max_lean_rad": 0.00025913,
+      "peak_relative_excursion_m": 0.59999994
+    },
+    "Matched fixed topology": {
+      "events": [],
+      "subchain_lengths": [
+        2,
+        3
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 44.41468598,
+      "constraint_residual_m": 0.0,
+      "absolute_work_j": 222.61697483,
+      "impact_heat_j": 0.0,
+      "energy_defect_j": -0.0,
+      "final_max_lean_rad": 0.20851623,
+      "peak_relative_excursion_m": 0.0
+    },
+    "Missed lock deadline": {
+      "events": [
+        {
+          "kind": "release",
+          "time": 0.65,
+          "load": 12.39532838
+        }
+      ],
+      "subchain_lengths": [
+        2,
+        3
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 46.88002532,
+      "constraint_residual_m": 0.0,
+      "absolute_work_j": 42.86251584,
+      "impact_heat_j": 0.0,
+      "energy_defect_j": -0.0,
+      "final_max_lean_rad": 0.00011857,
+      "peak_relative_excursion_m": 0.59999994
+    },
+    "Single-module isolation": {
+      "events": [
+        {
+          "kind": "release",
+          "time": 0.65,
+          "load": 0.0
+        },
+        {
+          "kind": "serial lock",
+          "time": 3.32830429,
+          "impulse": 0.03955322
+        }
+      ],
+      "subchain_lengths": [
+        1,
+        4
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 0.63436939,
+      "constraint_residual_m": 0.0,
+      "absolute_work_j": 11.16194136,
+      "impact_heat_j": 0.0003122,
+      "energy_defect_j": -0.0,
+      "final_max_lean_rad": 0.02186557,
+      "peak_relative_excursion_m": 0.4285894
+    }
+  },
+  "verification": {
+    "projected_stabilizability": {
+      "separated": {
+        "configuration_dimension": 8,
+        "unstable_modes": 5,
+        "minimum_unstable_pbh_singular_value": 0.32222055
+      },
+      "serial": {
+        "configuration_dimension": 6,
+        "unstable_modes": 3,
+        "minimum_unstable_pbh_singular_value": 0.34743969
+      },
+      "parallel": {
+        "configuration_dimension": 6,
+        "unstable_modes": 3,
+        "minimum_unstable_pbh_singular_value": 0.34690291
+      }
+    },
+    "optimized_transfers": [
+      {
+        "port": "serial",
+        "duration_s": 2.83547672,
+        "finite_search_objective": 18.72411013
+      },
+      {
+        "port": "parallel",
+        "duration_s": 2.70838577,
+        "finite_search_objective": 46.34976083
+      }
+    ],
+    "finite_stiffness_collar_metrics": {
+      "events": [
+        {
+          "kind": "release",
+          "time": 0.65,
+          "load": 0.0
+        },
+        {
+          "kind": "serial lock",
+          "time": 3.04596779,
+          "impulse": 0.03717387
+        }
+      ],
+      "subchain_lengths": [
+        2,
+        3
+      ],
+      "latch_load_feasible": true,
+      "peak_latch_load_n": 0.78491826,
+      "constraint_residual_m": 4.361e-05,
+      "absolute_work_j": 15.20799194,
+      "impact_heat_j": 0.00062802,
+      "energy_defect_j": 0.0,
+      "final_max_lean_rad": 0.05865634,
+      "peak_relative_excursion_m": 0.58228345
+    },
+    "compliant_capture_time_difference_s": 2e-08,
+    "independent_capture_time_difference_s": 2e-08,
+    "independent_work_difference_j": 1.354e-05
+  }
+}

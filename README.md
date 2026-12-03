@@ -83,3 +83,59 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive lab](studies/unequal-parallel-double-pendulum/README.md#run-the-lab) · [Controllability map](studies/unequal-parallel-double-pendulum/conditioning.svg) · [Mathematics and results](studies/unequal-parallel-double-pendulum/README.md) · [Tests](studies/unequal-parallel-double-pendulum/tests/)
 
   ![Computed shared-cart swing-up of unequal parallel pendulums](studies/unequal-parallel-double-pendulum/animation.svg)
+
+- **[Self-reconfigurable modular inverted pendulum](studies/modular-reconfigurable-pendulum/)**
+  - **Problem:** Split five modules into independently supported subchains, maneuver, and rejoin through a mechanically admissible latch event.
+  - **Result:** The two- and three-link assembly re-docks serially at 3.046 s and reaches the parallel socket at 3.426 s. The separated serial transfer travels 0.582 m from its socket and uses 15.21 J. The matched fixed topology prevents that excursion.
+  - [Interactive lab](studies/modular-reconfigurable-pendulum/README.md#run-the-lab) · [Measurements](studies/modular-reconfigurable-pendulum/results.json) · [Tests](studies/modular-reconfigurable-pendulum/tests/)
+
+  ![Computed split and parallel docking](studies/modular-reconfigurable-pendulum/animation.svg)
+
+- **[Inverted pendulum on a flexible tightrope](studies/tightrope-inverted-pendulum/)**
+  - **Problem:** Move a balancing trolley on an elastic 3D cable while accounting for wheel traction, wave excitation, and anchor work.
+  - **Result:** The wave-aware traversal reaches within 7.4 mm of the 3.90 m target. Doubling spatial resolution changes the terminal position by 3.4 mm and peak calculated wheel normal load by 0.69 N.
+  - [Interactive lab](studies/tightrope-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/tightrope-inverted-pendulum/results.json) · [Tests](studies/tightrope-inverted-pendulum/tests/)
+
+  ![Computed travel and cable tension](studies/tightrope-inverted-pendulum/animation.svg)
+
+- **[Multi-rod robotic juggling and dynamic balancing](studies/multi-rod-juggling-pendulum/)**
+  - **Problem:** Repeatedly release, flip and regrasp three independently flying rods using one shared actuator bus.
+  - **Result:** The staggered schedule completes 11 measured captures while drawing at most 162.3 W. A delayed intercept update recovers all 11 captures after an impulse. The matched fixed intercept misses its disturbed rod.
+  - [Interactive lab](studies/multi-rod-juggling-pendulum/README.md#run-the-lab) · [Measurements](studies/multi-rod-juggling-pendulum/results.json) · [Tests](studies/multi-rod-juggling-pendulum/tests/)
+
+  ![Computed staggered rod juggling](studies/multi-rod-juggling-pendulum/animation.svg)
+
+- **[Granular-material-filled inverted pendulum](studies/granular-filled-inverted-pendulum/)**
+  - **Problem:** Swing a cavity upright and quantify reciprocal loads and dissipation as a bed of grains redistributes.
+  - **Result:** The 28-disc bed's center moves 0.380 m within the shell, with 1.765 J in contact heat and 12.65 J in absolute motor work. The matched barotropic fluid requires 12.28 J.
+  - [Interactive lab](studies/granular-filled-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/granular-filled-inverted-pendulum/results.json) · [Tests](studies/granular-filled-inverted-pendulum/tests/)
+
+  ![Computed grain redistribution](studies/granular-filled-inverted-pendulum/animation.svg)
+
+- **[Hopping spring-leg inverted pendulum](studies/hopping-spring-leg-pendulum/)**
+  - **Problem:** Generate a stable periodic hop and execute repeated landings on uneven terrain using bounded leg and rotor actuation.
+  - **Result:** The symmetric orbit has a 0.937 m apex and a translation-reduced Floquet spectral radius of 0.962. The forward policy completes ten landings through a course with platforms up to 0.32 m.
+  - [Interactive lab](studies/hopping-spring-leg-pendulum/README.md#run-the-lab) · [Measurements](studies/hopping-spring-leg-pendulum/results.json) · [Tests](studies/hopping-spring-leg-pendulum/tests/)
+
+  ![Computed continuous hopping on tiered platforms](studies/hopping-spring-leg-pendulum/animation.svg)
+
+- **[Wave-driven floating-platform inverted pendulum](studies/floating-platform-inverted-pendulum/)**
+  - **Problem:** Swing up on a free floating hull and hold world upright under irregular directional waves.
+  - **Result:** The matched irregular sea produces RMS world lean of 28.0 mrad with pendulum-only feedback, 7.76 mrad with joint feedback, and 2.11 mrad with wave prediction. The prediction requires 101.3 J on the electrical proxy versus 5.16 J for joint feedback.
+  - [Interactive lab](studies/floating-platform-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/floating-platform-inverted-pendulum/results.json) · [Tests](studies/floating-platform-inverted-pendulum/tests/)
+
+  ![Computed floating hull and wave motion](studies/floating-platform-inverted-pendulum/animation.svg)
+
+- **[Large-scale networked inverted pendulum array](studies/networked-pendulum-array/)**
+  - **Problem:** Capture and synchronize mechanically coupled pendula with sparse drive, communication delay and link/motor outages.
+  - **Result:** A 100-rod grid recovers from a combined outage to 1.44 mrad RMS angle error. A 150-rod ring balances using 98 feedback coordinates. The one-motor symmetric ring retains a rigorously blocked unstable mode.
+  - [Interactive lab](studies/networked-pendulum-array/README.md#run-the-lab) · [Measurements](studies/networked-pendulum-array/results.json) · [Tests](studies/networked-pendulum-array/tests/)
+
+  ![Computed ring propagation and synchronization](studies/networked-pendulum-array/animation.svg)
+
+- **[Spherical-wheel inverted pendulum on curved terrain](studies/spherical-wheel-inverted-pendulum/)**
+  - **Problem:** Balance and steer an internally driven ball robot while enforcing rolling geometry and contact limits.
+  - **Result:** Terrain-aware feedback reduces RMS path error from 0.513 m to 0.060 m against a matched controller designed on flat ground. An independent regularized contact law changes the RMS error by about 7 µm.
+  - [Interactive lab](studies/spherical-wheel-inverted-pendulum/README.md#run-the-lab) · [Measurements](studies/spherical-wheel-inverted-pendulum/results.json) · [Tests](studies/spherical-wheel-inverted-pendulum/tests/)
+
+  ![Computed ball rolling and terrain-aware tracking](studies/spherical-wheel-inverted-pendulum/animation.svg)
