@@ -104,3 +104,10 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
   - [Interactive lab](studies/high-order-serial-inverted-pendulum/README.md#run-the-lab) · [Mathematics and results](studies/high-order-serial-inverted-pendulum/README.md) · [Tests](studies/high-order-serial-inverted-pendulum/tests/)
 
   ![Computed four- and five-link single-input swing-ups](studies/high-order-serial-inverted-pendulum/animation.svg)
+
+- **[Unhinged free-rod manipulation](studies/unhinged-free-rod/)**
+  - **Problem:** Deploy a free rod from flat rest and toss, catch, and balance it through unilateral platform contact.
+  - **Result:** Flat deployment captures upright at 0.900 s. A separate end-over-end toss catches the opposite tip in 0.348 s and returns to rolling after a lateral impulse.
+  - [Interactive lab](studies/unhinged-free-rod/README.md#run-the-lab) · [Contact mechanics and results](studies/unhinged-free-rod/README.md) · [Tests](studies/unhinged-free-rod/tests/)
+
+  ![Computed deployment, release, free flip and catch](studies/unhinged-free-rod/animation.svg)

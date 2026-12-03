@@ -1,0 +1,184 @@
+{
+  "scenarios": {
+    "deployment": {
+      "release_s": 0.58,
+      "flight_s": 0.3200000000000004,
+      "minimum_release_separating_accel_m_s2": 1.875,
+      "flight_rotation_degrees": -1.7811106216195694e-13,
+      "flight_midpoint_gap_m": 0.01200000000000137,
+      "catch_normal_impulse_Ns": 0.0432298136645965,
+      "catch_tangential_impulse_Ns": 3.7938229183716514e-16,
+      "capture_gap_error_m": 9.020562075079397e-17,
+      "terminal_tilt_rad": 0.011060551684014763,
+      "terminal_spin_rad_s": 0.011183093530367899,
+      "peak_drive_force_torque": [
+        57.22622517280479,
+        45.7811309995052,
+        31.882453259678034
+      ],
+      "absolute_drive_work_J": [
+        53.170394616966405,
+        74.18691094180825,
+        39.838719225016526
+      ],
+      "peak_drive_power_W": 518.1204284839166,
+      "minimum_cone_margin_N": 0.9033987690625576,
+      "max_active_gap_error_m": 2.5121914964953973e-10,
+      "impact_dissipation_J": 0.006484472049685053,
+      "slide_dissipation_J": 0.0,
+      "energy_ledger_defect_J": -0.0003923338866727022,
+      "capture_linear_momentum_defect_Ns": 7.5153570720943015e-16,
+      "peak_slip_speed_m_s": 1.9828400035330484e-10,
+      "terminal_rolling_abscissa": -1.3670554988859758,
+      "external_impulse_work_J": 0.0,
+      "peak_plate_seat_m": 0.21000000003362249,
+      "passed": true
+    },
+    "toss": {
+      "release_s": 0.0803921568627451,
+      "flight_s": 0.2678032013324128,
+      "minimum_release_separating_accel_m_s2": 41.619577189334414,
+      "flight_rotation_degrees": 156.5087303996435,
+      "flight_midpoint_gap_m": 0.16301499478851203,
+      "catch_normal_impulse_Ns": 0.14226141800049738,
+      "catch_tangential_impulse_Ns": -0.10208680966056129,
+      "capture_gap_error_m": 9.020562075079397e-17,
+      "terminal_tilt_rad": 0.0024029313078433034,
+      "terminal_spin_rad_s": 0.0036963286695532813,
+      "peak_drive_force_torque": [
+        56.01166440062272,
+        110.15867135861163,
+        0.0669283999969689
+      ],
+      "absolute_drive_work_J": [
+        10.172442991778068,
+        19.229596595777878,
+        0.0
+      ],
+      "peak_drive_power_W": 407.7444848348548,
+      "minimum_cone_margin_N": 1.0189720875161803,
+      "max_active_gap_error_m": 1.521949233307396e-11,
+      "impact_dissipation_J": 0.22873605286558085,
+      "slide_dissipation_J": 0.0,
+      "energy_ledger_defect_J": 0.0001588428570817868,
+      "capture_linear_momentum_defect_Ns": 3.1031676915590914e-17,
+      "peak_slip_speed_m_s": 4.0742076379274295e-11,
+      "terminal_rolling_abscissa": -1.3670554989927415,
+      "external_impulse_work_J": 0.0,
+      "peak_plate_seat_m": 0.01024999999953663,
+      "passed": true
+    },
+    "disturbance": {
+      "release_s": 0.0803921568627451,
+      "flight_s": 0.2678032013324128,
+      "minimum_release_separating_accel_m_s2": 41.619577189334414,
+      "flight_rotation_degrees": 156.5087303996435,
+      "flight_midpoint_gap_m": 0.16301499478851203,
+      "catch_normal_impulse_Ns": 0.14226141800049738,
+      "catch_tangential_impulse_Ns": -0.10208680966056129,
+      "capture_gap_error_m": 9.020562075079397e-17,
+      "terminal_tilt_rad": 0.0022821840214160005,
+      "terminal_spin_rad_s": 0.0034555529153095163,
+      "peak_drive_force_torque": [
+        56.01166440062272,
+        110.15867135861163,
+        0.0669283999969689
+      ],
+      "absolute_drive_work_J": [
+        10.169616064500064,
+        19.229596644906792,
+        0.0
+      ],
+      "peak_drive_power_W": 407.7444848348548,
+      "minimum_cone_margin_N": 0.0,
+      "max_active_gap_error_m": 1.521949233307396e-11,
+      "impact_dissipation_J": 0.22873605286558085,
+      "slide_dissipation_J": 3.148382158088517e-05,
+      "energy_ledger_defect_J": 0.00017073586426394338,
+      "capture_linear_momentum_defect_Ns": 3.1031676915590914e-17,
+      "peak_slip_speed_m_s": 0.043749999999999734,
+      "terminal_rolling_abscissa": -1.3670554989927415,
+      "external_impulse_work_J": -0.00254110553735698,
+      "peak_plate_seat_m": 0.01024999999953663,
+      "passed": true
+    },
+    "low-friction": {
+      "release_s": 0.0803921568627451,
+      "flight_s": 0.26780320133241303,
+      "minimum_release_separating_accel_m_s2": 47.939218538071366,
+      "flight_rotation_degrees": 156.50873039964364,
+      "flight_midpoint_gap_m": 0.19134221624715306,
+      "catch_normal_impulse_Ns": 0.2641997666083182,
+      "catch_tangential_impulse_Ns": -0.10208680600880447,
+      "capture_gap_error_m": 9.020562075079397e-17,
+      "terminal_tilt_rad": 0.0022912877820582267,
+      "terminal_spin_rad_s": 0.003474223122647051,
+      "peak_drive_force_torque": [
+        56.01166440062272,
+        110.15867135861163,
+        0.0669283999969689
+      ],
+      "absolute_drive_work_J": [
+        10.169669710601273,
+        24.01422433041865,
+        0.0
+      ],
+      "peak_drive_power_W": 407.7444848348548,
+      "minimum_cone_margin_N": 0.0,
+      "max_active_gap_error_m": 2.9624989961174464e-11,
+      "impact_dissipation_J": 0.4007118196615522,
+      "slide_dissipation_J": 3.0870073042456694e-05,
+      "energy_ledger_defect_J": 9.411757728261527e-05,
+      "capture_linear_momentum_defect_Ns": 1.1443916996305594e-16,
+      "peak_slip_speed_m_s": 0.0437499999999999,
+      "terminal_rolling_abscissa": -1.3670554989927415,
+      "external_impulse_work_J": -0.0025558269458283434,
+      "peak_plate_seat_m": 0.01024999999953663,
+      "passed": true
+    }
+  },
+  "integrator_comparison": {
+    "maximum_state_difference": 1.7346231070448914e-10,
+    "rk45_results": {
+      "release_s": 0.0803921568627451,
+      "flight_s": 0.26780320133232705,
+      "minimum_release_separating_accel_m_s2": 41.61957718935443,
+      "flight_rotation_degrees": 156.5087303996301,
+      "flight_midpoint_gap_m": 0.163014994788468,
+      "catch_normal_impulse_Ns": 0.14226141800053113,
+      "catch_tangential_impulse_Ns": -0.10208680966058542,
+      "capture_gap_error_m": 2.0816681711721685e-17,
+      "terminal_tilt_rad": 0.002282184021318301,
+      "terminal_spin_rad_s": 0.0034555529152557,
+      "peak_drive_force_torque": [
+        56.01166440062272,
+        110.15867135860888,
+        0.06692840000003636
+      ],
+      "absolute_drive_work_J": [
+        10.169616064478513,
+        19.229596644912473,
+        0.0
+      ],
+      "peak_drive_power_W": 407.74448483484593,
+      "minimum_cone_margin_N": 0.0,
+      "max_active_gap_error_m": 1.4465303954658282e-12,
+      "impact_dissipation_J": 0.2287360528656892,
+      "slide_dissipation_J": 3.148382158073079e-05,
+      "energy_ledger_defect_J": 0.00017073587243190969,
+      "capture_linear_momentum_defect_Ns": 8.441528768080324e-17,
+      "peak_slip_speed_m_s": 0.0437500000000004,
+      "terminal_rolling_abscissa": -1.3670554989927415,
+      "external_impulse_work_J": -0.0025411055373094626,
+      "peak_plate_seat_m": 0.010250000000003853,
+      "passed": true
+    },
+    "fine_deployment_ledger_defect_J": -9.761774607142115e-05
+  },
+  "uprising_modal_comparison": {
+    "fixed_hinge_growth_s-1": 5.741854686850343,
+    "rolling_growth_s-1": 5.427850952590017,
+    "two_tip_flat_unloading_friction_lower_bound": 8.399999999999999,
+    "full_stop_toss_impulse_friction_bound": 0.2916765957446808
+  }
+}
