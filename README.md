@@ -63,6 +63,13 @@ A collection of inverted pendulum systems, nonlinear dynamics, and control algor
 
   ![Computed three-dimensional face, edge and vertex transfer](studies/reaction-wheel-cube/animation.svg)
 
+- **[Cooperative aerial toss and catch](studies/dual-drone-aerial-pendulum/)**
+  - **Problem:** Exchange a free three-dimensional rod between two independently rotor-actuated quadrotors.
+  - **Result:** The quadrotors complete two alternating catches with 0.44 s of free flight and around 155° of rotation per pass. A delayed, wind-disturbed handoff succeeds with 9.46 mm socket error.
+  - [3D interactive lab](studies/dual-drone-aerial-pendulum/README.md#run-the-lab) · [Hybrid dynamics and results](studies/dual-drone-aerial-pendulum/README.md) · [Tests](studies/dual-drone-aerial-pendulum/tests/)
+
+  ![Computed alternating aerial catches](studies/dual-drone-aerial-pendulum/animation.svg)
+
 - **[Spherical inverted pendulum](studies/spherical-inverted-pendulum/)**
   - **Problem:** Swing a spherical pendulum upright and track a two-axis cart path under vector actuation and workspace constraints.
   - **Result:** In the restricted workspace, spatial optimization cuts absolute swing work from 14.29 J to 5.20 J at a common 1.70 s deadline. A spatial trajectory also reaches upright in 1.55 s and follows a two-axis curve within 1.5 cm after a transverse swing-phase kick.
