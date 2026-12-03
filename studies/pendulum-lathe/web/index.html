@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1517">
+<title>Pendulum Lathe | Control Laboratory</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="bundle.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="7" fill="#112729" stroke="#3b615f"/><path d="M8 33h26M12 32l3-11 7-12m1 23 4-14 5-4" fill="none" stroke="#78e1ce" stroke-width="2"/><circle cx="15" cy="21" r="3" fill="#112729" stroke="#78e1ce"/><circle cx="27" cy="18" r="3" fill="#112729" stroke="#78e1ce"/><path d="M19 10h15" stroke="#f3a65b" stroke-width="2"/></svg>
+    <div><h1>Pendulum Lathe</h1><p>Active machining laboratory</p></div>
+  </div>
+  <div class="mast-actions">
+    <span class="health" id="engineState"><i></i>Recorded run</span>
+    <a href="../README.md">Technical report ↗</a>
+  </div>
+</header>
+<main>
+  <section class="workspace" aria-label="Live machining replay">
+    <aside class="rail">
+      <div class="rail-group">
+        <label class="eyebrow" for="runSelect">Experiment</label>
+        <select id="runSelect"></select>
+        <div class="case-info" id="caseInfo"></div>
+      </div>
+      <div class="rule"></div>
+      <div class="rail-group protocol">
+        <h2>Process sequence</h2>
+        <ol id="process"></ol>
+      </div>
+    </aside>
+    <section class="viewport" aria-label="Three-dimensional simulation">
+      <div class="view-head">
+        <div class="view-name"><span class="status-light"></span><b id="viewName">Machine overview</b></div>
+        <div class="camera" role="group" aria-label="Camera">
+          <button data-camera="system" aria-pressed="true">Orbit</button>
+          <button data-camera="cut">Cut detail</button>
+          <button data-camera="axis">Axial</button>
+          <button data-camera="film">Director</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="scene" aria-label="WebGL rendering of the pendulum lathe" tabindex="0"></canvas>
+        <canvas id="secondary" class="secondary" aria-label="Synchronized axial rendering" hidden></canvas>
+        <div class="scene-label"><span>PROCESS VIEW</span><strong id="scenePhase">Twin roughing</strong><small id="sceneStock">Stock · 720 mm</small></div>
+        <div class="axis-key"><i></i>X <i></i>Y <i></i>Z</div>
+        <div class="scene-legend"><span><i></i>Active structure</span><span><i></i>Cutting interface</span><span><i></i>Workpiece</span></div>
+        <div id="sceneError" class="scene-error" role="status" hidden></div>
+      </div>
+      <div class="overlay-tools" role="group" aria-label="Scene layers">
+        <button data-layer="forces" aria-pressed="false">Forces</button>
+        <button data-layer="paths" aria-pressed="false">Trajectories</button>
+        <button data-layer="section" aria-pressed="false">Section</button>
+        <button data-layer="flex" aria-pressed="false">Flex ×12</button>
+        <button data-layer="split" aria-pressed="false">Dual view</button>
+      </div>
+    </section>
+    <aside class="telemetry" aria-label="Machine telemetry">
+      <div class="side-head"><span class="eyebrow">Machine state</span><span id="phaseMode" class="state">ROUGH</span></div>
+      <div class="primary-kpi"><span>Workpiece speed</span><strong id="rpm">—</strong><small>RPM <b id="deltaRPM"></b></small><canvas id="spark" aria-hidden="true"></canvas></div>
+      <div class="measurements">
+        <div><span>Relative radial error</span><strong id="relative">—</strong></div>
+        <div><span>Material removed</span><strong id="removed">—</strong></div>
+        <div><span>Cutter load</span><strong id="cutLoad">—</strong></div>
+        <div><span>Mechanical power</span><strong id="power">—</strong></div>
+      </div>
+      <div class="side-head loads-head"><span class="eyebrow">Load allocation</span><span class="detail-dim" id="margin">—</span></div>
+      <div id="loads"></div>
+    </aside>
+  </section>
+  <section class="transport" aria-label="Playback controls">
+    <button id="play" class="transport-play" aria-label="Play">▶︎</button>
+    <button id="restart" class="restart" title="Restart" aria-label="Restart">↶</button>
+    <output id="clock">0.00 / 0.00 s</output>
+    <div class="scrub"><div id="ticks" class="ticks"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Timeline"></div>
+    <label class="speed-label" for="speed">Playback</label>
+    <select id="speed"><option value=".15">0.15×</option><option value=".35">0.35×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </section>
+  <section class="diagnostics" aria-label="Engineering analysis">
+    <div class="diagnostic-header">
+      <div class="tabs" role="tablist" aria-label="Analysis views">
+        <button role="tab" data-tab="signals" aria-selected="true" aria-controls="signals">Telemetry</button>
+        <button role="tab" data-tab="profile" aria-selected="false" aria-controls="profile">Part geometry</button>
+        <button role="tab" data-tab="stability" aria-selected="false" aria-controls="stability">Stability</button>
+        <button role="tab" data-tab="topology" aria-selected="false" aria-controls="topology">Load paths</button>
+        <button role="tab" data-tab="compare" aria-selected="false" aria-controls="compare">Comparison</button>
+        <button role="tab" data-tab="setup" aria-selected="false" aria-controls="setup">Experiment setup</button>
+      </div>
+      <div class="exports"><button id="exportCsv">CSV ↓</button><button id="exportRun">Run data ↓</button></div>
+    </div>
+    <div id="signals" class="chart-grid" role="tabpanel"></div>
+    <div id="profile" class="chart-grid profile-grid" role="tabpanel" hidden>
+      <article class="chart-card"><h3>Axial radius <span>mm</span></h3><canvas id="profileChart" aria-label="Target and measured axial radius"></canvas></article>
+      <article class="chart-card"><h3>Circumferential deviation <span>mm</span></h3><canvas id="roundChart" aria-label="Roundness at the selected section"></canvas><label class="section-input">Section <input id="sectionIndex" type="range" min="0" max="112" value="56" aria-label="Axial section"><output id="sectionLabel"></output></label></article>
+    </div>
+    <div id="stability" class="chart-grid profile-grid" role="tabpanel" hidden>
+      <article class="chart-card"><h3>Oriented compliance <span>µm/N</span></h3><canvas id="responseChart" aria-label="Frequency response by architecture"></canvas></article>
+      <article class="chart-card"><h3>Regenerative gain crossings <span>kN/m</span></h3><canvas id="lobeChart" aria-label="Predicted local chatter onset by RPM"></canvas></article>
+      <article class="chart-card mode-card"><h3>Module control disabled <span>growth exponent · s⁻¹</span></h3><div id="modes"></div></article>
+    </div>
+    <div id="topology" class="chart-grid profile-grid" role="tabpanel" hidden>
+      <article class="chart-card"><h3>Brace load paths <span>tension / compression · N</span></h3><svg id="topologyGraph" viewBox="0 0 510 211" role="img" aria-label="Brace topology with axial loads"></svg></article>
+      <article class="chart-card"><h3>Mechanical energy transfers <span>J</span></h3><div id="energyFlows"></div></article>
+    </div>
+    <div id="compare" class="compare-wrap" role="tabpanel" hidden><table><thead><tr><th>Run</th><th>Outcome</th><th>Cycle, s</th><th>Contour RMS, mm</th><th>Roundness RMS, mm</th><th>Work, J/cm³</th><th>Speed RMS, RPM</th></tr></thead><tbody id="compareBody"></tbody></table></div>
+    <div id="setup" class="setup" role="tabpanel" hidden>
+      <form id="setupForm">
+        <div class="form-grid">
+          <label>Control <select name="architecture"><option value="hierarchical">Hierarchical</option><option value="central">Centralized</option><option value="distributed">Distributed</option><option value="local">Local</option><option value="rigid">Rigid bed</option></select></label>
+          <label>Spindle speed · RPM <input name="rpm" type="number" value="650" min="320" max="1050" step="10" required></label>
+          <label>Feed multiplier <input name="feed" type="number" value="1" min=".65" max="1.35" step=".05" required></label>
+          <label>Impulse · N·s <input name="kick" type="number" value="0" min="0" max="8" step=".1" required></label>
+          <label>Elbow outage · s <input name="fault" type="number" value="0" min="0" max="4" step=".1" required></label>
+          <label>Brace scale <input name="brace" type="number" value="1" min=".3" max="1.75" step=".05" required></label>
+          <label>Cutting gain <input name="gain" type="number" value="1" min=".65" max="5" step=".05" required></label>
+          <label>Stock stiffness <input name="flex" type="number" value="1" min=".68" max="1.4" step=".01" required></label>
+          <label class="checkbox"><input type="checkbox" name="twin" checked> Twin roughing</label>
+          <label class="checkbox"><input type="checkbox" name="steady" checked> Steady rest</label>
+        </div>
+        <div class="form-action"><button type="submit" class="action">Run simulation</button><button id="optimize" type="button">Optimize structure and feedback</button><output id="setupStatus" aria-live="polite"></output></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>Dynamics, cutting loads and the final surface are computed from the same continuous simulation.</span><a href="../README.md#reproduction">Reproduce an experiment ↗</a></footer>
+</body>
+</html>
