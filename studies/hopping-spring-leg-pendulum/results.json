@@ -1,0 +1,681 @@
+{
+  "scenarios": {
+    "Periodic hopping": {
+      "touchdowns": 9,
+      "events": [
+        {
+          "type": "touchdown",
+          "time": 0.25620751,
+          "toe": [
+            -0.00034908,
+            0.0
+          ],
+          "impulse_ns": 0.43357996
+        },
+        {
+          "type": "liftoff",
+          "time": 0.55448774
+        },
+        {
+          "type": "touchdown",
+          "time": 1.07661309,
+          "toe": [
+            0.00758638,
+            0.0
+          ],
+          "impulse_ns": 0.4380928
+        },
+        {
+          "type": "liftoff",
+          "time": 1.37516191
+        },
+        {
+          "type": "touchdown",
+          "time": 1.8972626,
+          "toe": [
+            0.00765948,
+            0.0
+          ],
+          "impulse_ns": 0.43801256
+        },
+        {
+          "type": "liftoff",
+          "time": 2.19580723
+        },
+        {
+          "type": "touchdown",
+          "time": 2.71790639,
+          "toe": [
+            0.00768979,
+            0.0
+          ],
+          "impulse_ns": 0.43801225
+        },
+        {
+          "type": "liftoff",
+          "time": 3.01645099
+        },
+        {
+          "type": "touchdown",
+          "time": 3.53855026,
+          "toe": [
+            0.00770973,
+            0.0
+          ],
+          "impulse_ns": 0.43801235
+        },
+        {
+          "type": "liftoff",
+          "time": 3.83709487
+        },
+        {
+          "type": "touchdown",
+          "time": 4.35919408,
+          "toe": [
+            0.00772861,
+            0.0
+          ],
+          "impulse_ns": 0.4380123
+        },
+        {
+          "type": "liftoff",
+          "time": 4.65773869
+        },
+        {
+          "type": "touchdown",
+          "time": 5.17983788,
+          "toe": [
+            0.00774676,
+            0.0
+          ],
+          "impulse_ns": 0.43801228
+        },
+        {
+          "type": "liftoff",
+          "time": 5.47838249
+        },
+        {
+          "type": "touchdown",
+          "time": 6.00048166,
+          "toe": [
+            0.00776421,
+            0.0
+          ],
+          "impulse_ns": 0.43801227
+        },
+        {
+          "type": "liftoff",
+          "time": 6.29902626
+        },
+        {
+          "type": "touchdown",
+          "time": 6.82112543,
+          "toe": [
+            0.00778101,
+            0.0
+          ],
+          "impulse_ns": 0.43801226
+        },
+        {
+          "type": "liftoff",
+          "time": 7.11967004
+        }
+      ],
+      "apex_heights_m": [
+        0.93673626,
+        0.93662146,
+        0.936621,
+        0.93662115,
+        0.93662107,
+        0.93662104,
+        0.93662102,
+        0.93662101,
+        0.93662102
+      ],
+      "peak_contact_force_n": 100.31993354,
+      "peak_impact_ns": 0.4380928,
+      "maximum_leg_compression_m": 0.25439925,
+      "stance_friction_ratio": 0.00259012,
+      "friction_feasible": true,
+      "peak_leg_power_w": 58.56133087,
+      "minimum_hip_clearance_m": 0.2956006,
+      "final_x_m": 0.00778794,
+      "absolute_actuator_work_j": 48.29816679,
+      "axial_actuator_work_j": 48.29163823,
+      "impact_and_extension_heat_j": 9.79053817,
+      "energy_defect_j": -0.0,
+      "final_pitch_rad": -5.504e-05,
+      "peak_terrain_height_m": 0.0
+    },
+    "Forward \u00b7 tiered platforms": {
+      "touchdowns": 10,
+      "events": [
+        {
+          "type": "touchdown",
+          "time": 0.25746283,
+          "toe": [
+            0.21817108,
+            0.0
+          ],
+          "impulse_ns": 0.44422691
+        },
+        {
+          "type": "liftoff",
+          "time": 0.54967258
+        },
+        {
+          "type": "touchdown",
+          "time": 0.98383804,
+          "toe": [
+            1.03003594,
+            0.11
+          ],
+          "impulse_ns": 0.35750511
+        },
+        {
+          "type": "liftoff",
+          "time": 1.26148565
+        },
+        {
+          "type": "touchdown",
+          "time": 1.64569227,
+          "toe": [
+            1.9843864,
+            0.24
+          ],
+          "impulse_ns": 0.33509439
+        },
+        {
+          "type": "liftoff",
+          "time": 1.91335863
+        },
+        {
+          "type": "touchdown",
+          "time": 2.29562645,
+          "toe": [
+            3.0611503,
+            0.32
+          ],
+          "impulse_ns": 0.37856311
+        },
+        {
+          "type": "liftoff",
+          "time": 2.56112084
+        },
+        {
+          "type": "touchdown",
+          "time": 3.09681499,
+          "toe": [
+            4.36314053,
+            0.12
+          ],
+          "impulse_ns": 0.58532061
+        },
+        {
+          "type": "liftoff",
+          "time": 3.39094253
+        },
+        {
+          "type": "touchdown",
+          "time": 3.97083327,
+          "toe": [
+            4.33017822,
+            0.12
+          ],
+          "impulse_ns": 0.48529384
+        },
+        {
+          "type": "liftoff",
+          "time": 4.26927737
+        },
+        {
+          "type": "touchdown",
+          "time": 4.73977647,
+          "toe": [
+            5.20177599,
+            0.12
+          ],
+          "impulse_ns": 0.42719414
+        },
+        {
+          "type": "liftoff",
+          "time": 5.02211546
+        },
+        {
+          "type": "touchdown",
+          "time": 5.52293548,
+          "toe": [
+            6.19801544,
+            0.12
+          ],
+          "impulse_ns": 0.46765295
+        },
+        {
+          "type": "liftoff",
+          "time": 5.80652159
+        },
+        {
+          "type": "touchdown",
+          "time": 6.37641042,
+          "toe": [
+            7.17000911,
+            0.0
+          ],
+          "impulse_ns": 0.54957311
+        },
+        {
+          "type": "liftoff",
+          "time": 6.67267424
+        },
+        {
+          "type": "touchdown",
+          "time": 7.20432365,
+          "toe": [
+            7.73449733,
+            0.0
+          ],
+          "impulse_ns": 0.45759469
+        },
+        {
+          "type": "liftoff",
+          "time": 7.49609142
+        }
+      ],
+      "apex_heights_m": [
+        0.87342997,
+        0.93666284,
+        1.02839997,
+        1.14988055,
+        1.13177135,
+        0.97072223,
+        1.00830957,
+        1.04571138,
+        0.94084018
+      ],
+      "peak_contact_force_n": 106.65672597,
+      "peak_impact_ns": 0.58532061,
+      "maximum_leg_compression_m": 0.30254741,
+      "stance_friction_ratio": 0.36575492,
+      "friction_feasible": true,
+      "peak_leg_power_w": 78.0,
+      "minimum_hip_clearance_m": 0.24457441,
+      "final_x_m": 7.88435996,
+      "absolute_actuator_work_j": 66.34330323,
+      "axial_actuator_work_j": 55.71165155,
+      "impact_and_extension_heat_j": 11.83831516,
+      "energy_defect_j": -0.0,
+      "final_pitch_rad": -0.02316819,
+      "peak_terrain_height_m": 0.32
+    },
+    "Forward \u00b7 open-loop rebound": {
+      "touchdowns": 4,
+      "events": [
+        {
+          "type": "touchdown",
+          "time": 0.25746283,
+          "toe": [
+            0.21817108,
+            0.0
+          ],
+          "impulse_ns": 0.44422691
+        },
+        {
+          "type": "liftoff",
+          "time": 0.54890137
+        },
+        {
+          "type": "touchdown",
+          "time": 0.98955272,
+          "toe": [
+            1.03838976,
+            0.11
+          ],
+          "impulse_ns": 0.36379058
+        },
+        {
+          "type": "liftoff",
+          "time": 1.2777305
+        },
+        {
+          "type": "touchdown",
+          "time": 1.5781627,
+          "toe": [
+            1.86358696,
+            0.24
+          ],
+          "impulse_ns": 0.24720297
+        },
+        {
+          "type": "liftoff",
+          "time": 1.8602288
+        },
+        {
+          "type": "touchdown",
+          "time": 2.15483765,
+          "toe": [
+            2.775,
+            0.1
+          ],
+          "impulse_ns": 0.35670601
+        },
+        {
+          "type": "stance cone exceeded",
+          "time": 2.33245136
+        }
+      ],
+      "apex_heights_m": [
+        0.88037067,
+        0.86910502,
+        0.85253423
+      ],
+      "peak_contact_force_n": 95.12979018,
+      "peak_impact_ns": 0.44422691,
+      "maximum_leg_compression_m": 0.25172842,
+      "stance_friction_ratio": 0.78,
+      "friction_feasible": false,
+      "peak_leg_power_w": 61.2546922,
+      "minimum_hip_clearance_m": 0.12095645,
+      "final_x_m": 3.03901404,
+      "absolute_actuator_work_j": 17.56478493,
+      "axial_actuator_work_j": 14.62337868,
+      "impact_and_extension_heat_j": 2.94538594,
+      "energy_defect_j": 0.0,
+      "final_pitch_rad": -0.03331641,
+      "peak_terrain_height_m": 0.24
+    },
+    "Stiffer leg comparison": {
+      "touchdowns": 11,
+      "events": [
+        {
+          "type": "touchdown",
+          "time": 0.2569598,
+          "toe": [
+            0.16858326,
+            0.0
+          ],
+          "impulse_ns": 0.4399701
+        },
+        {
+          "type": "liftoff",
+          "time": 0.51116719
+        },
+        {
+          "type": "touchdown",
+          "time": 0.98713687,
+          "toe": [
+            0.5857359,
+            0.0
+          ],
+          "impulse_ns": 0.40672841
+        },
+        {
+          "type": "liftoff",
+          "time": 1.23893073
+        },
+        {
+          "type": "touchdown",
+          "time": 1.65732041,
+          "toe": [
+            0.99191333,
+            0.11
+          ],
+          "impulse_ns": 0.31503001
+        },
+        {
+          "type": "liftoff",
+          "time": 1.90637513
+        },
+        {
+          "type": "touchdown",
+          "time": 2.27261283,
+          "toe": [
+            1.44056604,
+            0.24
+          ],
+          "impulse_ns": 0.26182952
+        },
+        {
+          "type": "liftoff",
+          "time": 2.52067636
+        },
+        {
+          "type": "touchdown",
+          "time": 2.92801182,
+          "toe": [
+            2.01221934,
+            0.24
+          ],
+          "impulse_ns": 0.364724
+        },
+        {
+          "type": "liftoff",
+          "time": 3.17494511
+        },
+        {
+          "type": "touchdown",
+          "time": 3.69464791,
+          "toe": [
+            2.59690906,
+            0.1
+          ],
+          "impulse_ns": 0.49870925
+        },
+        {
+          "type": "liftoff",
+          "time": 3.95045492
+        },
+        {
+          "type": "touchdown",
+          "time": 4.32037048,
+          "toe": [
+            2.84806886,
+            0.32
+          ],
+          "impulse_ns": 0.20885716
+        },
+        {
+          "type": "liftoff",
+          "time": 4.57565028
+        },
+        {
+          "type": "touchdown",
+          "time": 4.96149809,
+          "toe": [
+            3.29390662,
+            0.32
+          ],
+          "impulse_ns": 0.33726908
+        },
+        {
+          "type": "liftoff",
+          "time": 5.20986044
+        },
+        {
+          "type": "touchdown",
+          "time": 5.73774202,
+          "toe": [
+            3.87358132,
+            0.12
+          ],
+          "impulse_ns": 0.52316167
+        },
+        {
+          "type": "liftoff",
+          "time": 5.99557267
+        },
+        {
+          "type": "touchdown",
+          "time": 6.48756666,
+          "toe": [
+            4.13342897,
+            0.12
+          ],
+          "impulse_ns": 0.4136992
+        },
+        {
+          "type": "liftoff",
+          "time": 6.74103116
+        },
+        {
+          "type": "touchdown",
+          "time": 7.21151871,
+          "toe": [
+            4.55084928,
+            0.12
+          ],
+          "impulse_ns": 0.40237733
+        },
+        {
+          "type": "liftoff",
+          "time": 7.46310669
+        }
+      ],
+      "apex_heights_m": [
+        0.87575166,
+        0.87216258,
+        0.94415286,
+        1.03876184,
+        1.10147727,
+        0.99731916,
+        1.1010697,
+        1.16564047,
+        1.01554809,
+        0.98967749
+      ],
+      "peak_contact_force_n": 105.48738997,
+      "peak_impact_ns": 0.52316167,
+      "maximum_leg_compression_m": 0.23186625,
+      "stance_friction_ratio": 0.17515644,
+      "friction_feasible": true,
+      "peak_leg_power_w": 74.36727348,
+      "minimum_hip_clearance_m": 0.31805798,
+      "final_x_m": 4.64300097,
+      "absolute_actuator_work_j": 53.22591063,
+      "axial_actuator_work_j": 51.53086769,
+      "impact_and_extension_heat_j": 9.62768768,
+      "energy_defect_j": 0.0,
+      "final_pitch_rad": -0.00249707,
+      "peak_terrain_height_m": 0.32
+    }
+  },
+  "verification": {
+    "apex_return_map": {
+      "fixed_apex_height_m": 0.93662103,
+      "vertical_floquet_multiplier": -0.02379848,
+      "section_eigenvalues_re_im": [
+        [
+          0.96212576,
+          0.0
+        ],
+        [
+          0.05037244,
+          0.0
+        ],
+        [
+          -0.02252536,
+          0.0
+        ],
+        [
+          -0.00290419,
+          0.0
+        ],
+        [
+          -0.02379848,
+          0.0
+        ]
+      ],
+      "spectral_radius": 0.96212576,
+      "spectral_radius_refinement_delta": 0.0
+    },
+    "spring_design_sweep": [
+      {
+        "stiffness_n_m": 285.0,
+        "damping_ns_m": 4.2,
+        "distance_m": 8.82768627,
+        "landings": 10,
+        "force_n": 107.19285801,
+        "work_j": 65.50423061,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 308.0,
+        "damping_ns_m": 3.6,
+        "distance_m": 7.79753502,
+        "landings": 9,
+        "force_n": 107.99017614,
+        "work_j": 58.11046153,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 285.0,
+        "damping_ns_m": 3.6,
+        "distance_m": 8.50083383,
+        "landings": 9,
+        "force_n": 107.74357763,
+        "work_j": 66.40273537,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 347.0,
+        "damping_ns_m": 4.2,
+        "distance_m": 6.8586597,
+        "landings": 10,
+        "force_n": 101.51172149,
+        "work_j": 56.03466833,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 308.0,
+        "damping_ns_m": 5.0,
+        "distance_m": 7.99127976,
+        "landings": 10,
+        "force_n": 97.63779853,
+        "work_j": 65.39609357,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 347.0,
+        "damping_ns_m": 5.0,
+        "distance_m": 6.89582744,
+        "landings": 10,
+        "force_n": 99.77204671,
+        "work_j": 56.61293883,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 308.0,
+        "damping_ns_m": 4.2,
+        "distance_m": 7.88436018,
+        "landings": 10,
+        "force_n": 106.65672647,
+        "work_j": 66.34332224,
+        "completed": true
+      },
+      {
+        "stiffness_n_m": 347.0,
+        "damping_ns_m": 3.6,
+        "distance_m": 2.81,
+        "landings": 4,
+        "force_n": 102.01400736,
+        "work_j": 18.48809501,
+        "completed": false
+      },
+      {
+        "stiffness_n_m": 285.0,
+        "damping_ns_m": 5.0,
+        "distance_m": 6.31266398,
+        "landings": 6,
+        "force_n": 96.01903493,
+        "work_j": 44.96635856,
+        "completed": false
+      }
+    ],
+    "independent_landing_count": 10,
+    "hardening_leg_landings": 10,
+    "hardening_leg_distance_difference_m": 0.28060168,
+    "hardening_leg_energy_defect_j": 0.0,
+    "independent_distance_difference_m": 6.5e-07,
+    "disturbed_landings": 10,
+    "disturbed_final_distance_m": 7.78633313
+  }
+}

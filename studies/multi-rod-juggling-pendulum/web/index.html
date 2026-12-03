@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-rod robotic juggling</title>
+  <link rel="stylesheet" href="../../../shared/study_visualization/lab.css">
+</head>
+<body>
+  <main>
+    <header><h1 id="title">Multi-rod robotic juggling</h1><a href="../README.md">Study notes</a></header>
+    <div class="grid">
+      <div class="panel">
+        <canvas id="scene" tabindex="0" aria-label="Trajectory in three dimensions. Arrow keys orbit, plus and minus zoom."></canvas>
+        <div class="timeline">
+          <button id="toggle" type="button">Pause</button>
+          <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Playback position">
+          <output id="current">0.00 s</output>
+        </div>
+        <div class="plotHead"><label for="metric">Time series</label><select id="metric"></select></div>
+        <canvas id="plot" aria-label="Time series of the selected state or energy measure"></canvas>
+      </div>
+      <aside class="panel">
+        <div class="controls">
+          <label for="scenario">Scenario</label><select id="scenario"></select>
+          <label for="speed">Playback speed</label>
+          <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          <label for="trace">Trajectory trace</label><input id="trace" type="checkbox" checked>
+          <label>Camera</label><button id="reset" type="button">Reset view</button>
+          <label for="disturbance">Additional disturbance <output id="disturbance-value">0.00</output></label>
+          <input id="disturbance" type="range" min="-.7" max="1.5" value="0" step=".05">
+          <label for="resolution">Maximum time step</label>
+          <select id="resolution"><option value="1">Default</option><option value=".5">Half step</option></select>
+          <button id="run" type="button">Recompute trajectory</button>
+          <p id="status" role="status">Drag to orbit. Scroll to zoom. Recompute on the local Python server.</p>
+        </div>
+        <div class="details" id="values" aria-label="Scenario measurements"></div>
+      </aside>
+    </div>
+  </main>
+  <script src="data.js"></script>
+  <script src="../../../shared/study_visualization/lab.js"></script>
+</body>
+</html>

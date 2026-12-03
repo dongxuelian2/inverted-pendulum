@@ -1,0 +1,666 @@
+{
+  "scenarios": {
+    "Three-rod staggered rotation": {
+      "captures": 11,
+      "misses": 0,
+      "events": [
+        {
+          "rod": 0,
+          "time": 0.81,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 1.1,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 1.39,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 1.53,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 1.82,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 2.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 2.39,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 2.68,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 2.97,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 3.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 3.4,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 3.69,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 3.97,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 4.26,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 4.55,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 4.69,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 4.98,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 5.27,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 5.55,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 5.84,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 6.13,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 6.27,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 6.56,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        }
+      ],
+      "disturbances": [],
+      "minimum_surface_gap_m": 0.33987493,
+      "absolute_work_j": 438.38996117,
+      "peak_bus_w": 162.29484062,
+      "capture_heat_j": 0.00340274,
+      "energy_defect_j": -0.0,
+      "peak_force_n": 38.11106251,
+      "peak_torque_nm": 6.58126721,
+      "peak_horizontal_workspace_m": 0.33861487,
+      "minimum_gripper_height_m": 0.29012103,
+      "terminated_at_floor": false,
+      "admissible": true
+    },
+    "Two rods \u00b7 parallel events": {
+      "captures": 8,
+      "misses": 0,
+      "events": [
+        {
+          "rod": 0,
+          "time": 0.81,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 0.81,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 1.54,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 1.54,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 2.39,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 2.39,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 3.12,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 3.12,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 3.97,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 3.97,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 4.7,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 4.7,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 5.55,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 5.55,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 6.28,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 6.28,
+          "type": "capture",
+          "impulse_ns": 0.00949195,
+          "heat_j": 0.00030842,
+          "velocity_defect": 0.0
+        }
+      ],
+      "disturbances": [],
+      "minimum_surface_gap_m": 0.32857157,
+      "absolute_work_j": 302.08800303,
+      "peak_bus_w": 279.12741637,
+      "capture_heat_j": 0.00246739,
+      "energy_defect_j": 0.0,
+      "peak_force_n": 38.59306801,
+      "peak_torque_nm": 6.56219585,
+      "peak_horizontal_workspace_m": 0.33856105,
+      "minimum_gripper_height_m": 0.37424063,
+      "terminated_at_floor": false,
+      "admissible": false
+    },
+    "Disturbed \u00b7 replanned catch": {
+      "captures": 11,
+      "misses": 0,
+      "events": [
+        {
+          "rod": 0,
+          "time": 0.81,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 1.1,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 1.39,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 1.53,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 1.82,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 2.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 2.39,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 2.68,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 2.97,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 3.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 3.4,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 3.69,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 3.97,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 4.26,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 4.55,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 4.69,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 4.98,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 5.27,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 5.55,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 5.84,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 6.13,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 6.27,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 6.56,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        }
+      ],
+      "disturbances": [
+        {
+          "rod": 1,
+          "time": 3.0256,
+          "delta_velocity_mps": [
+            0.43,
+            0.11,
+            0.06
+          ]
+        }
+      ],
+      "minimum_surface_gap_m": 0.32357101,
+      "absolute_work_j": 439.69030959,
+      "peak_bus_w": 165.98018586,
+      "capture_heat_j": 0.00340274,
+      "energy_defect_j": -0.0,
+      "peak_force_n": 39.66781885,
+      "peak_torque_nm": 6.76570369,
+      "peak_horizontal_workspace_m": 0.33861487,
+      "minimum_gripper_height_m": 0.29012103,
+      "terminated_at_floor": false,
+      "admissible": true
+    },
+    "Disturbed \u00b7 fixed catch": {
+      "captures": 4,
+      "misses": 1,
+      "events": [
+        {
+          "rod": 0,
+          "time": 0.81,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 1.1,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 1.39,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 1.53,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 1.82,
+          "type": "capture",
+          "impulse_ns": 0.00947143,
+          "heat_j": 0.00030782,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 2,
+          "time": 2.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 0,
+          "time": 2.39,
+          "type": "release"
+        },
+        {
+          "rod": 1,
+          "time": 2.68,
+          "type": "release"
+        },
+        {
+          "rod": 2,
+          "time": 2.97,
+          "type": "release"
+        },
+        {
+          "rod": 0,
+          "time": 3.11,
+          "type": "capture",
+          "impulse_ns": 0.0095525,
+          "heat_j": 0.00031021,
+          "velocity_defect": 0.0
+        },
+        {
+          "rod": 1,
+          "time": 3.4,
+          "type": "missed grasp"
+        }
+      ],
+      "disturbances": [
+        {
+          "rod": 1,
+          "time": 3.0256,
+          "delta_velocity_mps": [
+            0.43,
+            0.11,
+            0.06
+          ]
+        }
+      ],
+      "minimum_surface_gap_m": 0.32354962,
+      "absolute_work_j": 209.08473378,
+      "peak_bus_w": 162.78172117,
+      "capture_heat_j": 0.00123845,
+      "energy_defect_j": -0.0,
+      "peak_force_n": 38.09113967,
+      "peak_torque_nm": 6.58358912,
+      "peak_horizontal_workspace_m": 0.33868363,
+      "minimum_gripper_height_m": 0.14869355,
+      "terminated_at_floor": true,
+      "admissible": false
+    }
+  },
+  "verification": {
+    "launch_schedule_search": [
+      {
+        "flight_s": 0.67,
+        "phase_s": 0.29,
+        "captures": 7,
+        "absolute_work_j": 297.40475834,
+        "peak_bus_w": 153.64810418,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.67,
+        "phase_s": 0.18,
+        "captures": 7,
+        "absolute_work_j": 300.90824101,
+        "peak_bus_w": 154.80937581,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.72,
+        "phase_s": 0.18,
+        "captures": 7,
+        "absolute_work_j": 302.26685278,
+        "peak_bus_w": 158.66893466,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.72,
+        "phase_s": 0.29,
+        "captures": 7,
+        "absolute_work_j": 300.5437323,
+        "peak_bus_w": 161.24003111,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.67,
+        "phase_s": 0.33,
+        "captures": 7,
+        "absolute_work_j": 295.75565892,
+        "peak_bus_w": 163.73348094,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.67,
+        "phase_s": 0.25,
+        "captures": 7,
+        "absolute_work_j": 298.06733998,
+        "peak_bus_w": 166.86514127,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.77,
+        "phase_s": 0.18,
+        "captures": 7,
+        "absolute_work_j": 307.09191339,
+        "peak_bus_w": 167.27302416,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.72,
+        "phase_s": 0.33,
+        "captures": 7,
+        "absolute_work_j": 300.39640842,
+        "peak_bus_w": 167.37780233,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.72,
+        "phase_s": 0.25,
+        "captures": 7,
+        "absolute_work_j": 301.82802579,
+        "peak_bus_w": 171.4356132,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.77,
+        "phase_s": 0.33,
+        "captures": 7,
+        "absolute_work_j": 304.83962829,
+        "peak_bus_w": 173.20333553,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.77,
+        "phase_s": 0.25,
+        "captures": 7,
+        "absolute_work_j": 306.47232911,
+        "peak_bus_w": 176.25171893,
+        "admissible": true
+      },
+      {
+        "flight_s": 0.77,
+        "phase_s": 0.29,
+        "captures": 7,
+        "absolute_work_j": 305.2875343,
+        "peak_bus_w": 177.84326103,
+        "admissible": true
+      }
+    ],
+    "maximum_independent_capture_impulse_difference_ns": 0.0,
+    "independently_verified_captures": 3,
+    "capture_velocity_residual": 0.0
+  }
+}
