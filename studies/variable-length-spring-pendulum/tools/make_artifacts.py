@@ -112,6 +112,12 @@ def animation(runs):
             fill="#263951", stroke=color)
         for x in (-10, 10):
             add(cart, "circle", cx=x, cy=10, r=2.7, fill="#c5d0df")
+        if mode != "fixed":
+            r0 = px * PARAMS.length
+            a0 = np.deg2rad(68)
+            add(cart, "path",
+                d=f"M{-r0 * np.sin(a0):.1f} {-r0 * np.cos(a0):.1f} A{r0:.1f} {r0:.1f} 0 0 1 {r0 * np.sin(a0):.1f} {-r0 * np.cos(a0):.1f}",
+                fill="none", stroke="#475569", stroke_width=1.0, stroke_dasharray="3 4")
         rotation = [f"{angle:.2f}" for angle in np.rad2deg(motion[:, 2])]
         rod = add(cart, "g", transform=f"rotate({rotation[0]})")
         animate(rod, "transform", rotation, "rotate")

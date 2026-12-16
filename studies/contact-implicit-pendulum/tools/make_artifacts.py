@@ -38,6 +38,8 @@ def animate(data):
         '<text x="36" y="50" fill="#f2f6fd" font-size="29" font-weight="650">Swing-up with wall contact</text>',
         '<text x="36" y="77" fill="#a9bfd7" font-size="14">Physically integrated motion · slow motion around impact</text>',
         '<rect x="36" y="101" width="828" height="329" rx="12" fill="#17283c"/>',
+        '<rect x="36" y="117" width="242.2" height="301" fill="#122031" opacity="0.88"/>',
+        '<rect x="517.39" y="117" width="346.61" height="301" fill="#122031" opacity="0.88"/>',
         '<path d="M 278.2 117 V 418 M 517.39 117 V 418" stroke="#687d9d" stroke-width="2"/>',
         '<path d="M 278.2 247 H 517.39" stroke="#526c8b" stroke-dasharray="5 7"/>',
         f'<polyline points="{points.split(";")[0]}" stroke="#83e8e1" stroke-width="6" stroke-linecap="round">'
@@ -45,19 +47,30 @@ def animate(data):
         f'<polyline points="{force_arrow.split(";")[0]}" fill="none" stroke="#cf9cf2" stroke-width="3">'
         f'<animate attributeName="points" values="{force_arrow}" keyTimes="{keytimes}" dur="{dur}" repeatCount="indefinite"/></polyline>',
     ]
-    for path,color,radius in ((bases,"#9ab7d4",7),(tip,"#ffd096",6)):
-        movement=";".join(f"{x:.2f} {y:.2f}" for x,y in path)
-        s.append(f'<circle r="{radius}" fill="{color}"><animateTransform attributeName="transform" type="translate" '
-                 f'dur="{dur}" repeatCount="indefinite" values="{movement}" keyTimes="{keytimes}"/></circle>')
+    cart_moves = ";".join(f"{x:.2f} {y:.2f}" for x, y in bases)
+    s.append('<rect x="-14" y="-6" width="28" height="12" rx="3" fill="#9ab7d4">'
+             f'<animateTransform attributeName="transform" type="translate" dur="{dur}" repeatCount="indefinite" '
+             f'values="{cart_moves}" keyTimes="{keytimes}"/></rect>')
+    tip_moves = ";".join(f"{x:.2f} {y:.2f}" for x, y in tip)
+    s.append('<circle r="6" fill="#ffd096"><animateTransform attributeName="transform" type="translate" '
+             f'dur="{dur}" repeatCount="indefinite" values="{tip_moves}" keyTimes="{keytimes}"/></circle>')
     x,y=location
     s.append(f'<path d="M {x+9:.2f} {y:.2f} h-53 m 7 -7 l-7 7 l7 7" fill="none" stroke="#ffbd75" '
              f'stroke-width="3"><animate attributeName="opacity" values="{visibility}" keyTimes="{keytimes}" '
              f'dur="{dur}" repeatCount="indefinite" calcMode="discrete"/></path>')
+    ev_slow = slow[int(np.argmin(np.abs(times - event)))]
+    ev_x = 36 + 828 * (ev_slow / slow[-1])
+    bar_vals = ";".join(f"{828.0 * s_val / slow[-1]:.1f}" for s_val in slow[i])
     s.append('<text x="609" y="150" font-size="15" fill="#ffbd75">Impact impulse</text>'
              '<text x="609" y="178" font-size="15" fill="#cf9cf2">Cart drive</text>'
              f'<text x="609" y="206" font-size="15" fill="#a5e6dc">Supported sliding'
              f'<animate attributeName="opacity" values="{loads}" keyTimes="{keytimes}" dur="{dur}" '
-             'repeatCount="indefinite" calcMode="discrete"/></text></g></svg>')
+             'repeatCount="indefinite" calcMode="discrete"/></text>'
+             '<rect x="36" y="441" width="828" height="2.5" rx="1.2" fill="#1d2e44"/>'
+             f'<rect x="36" y="441" width="0" height="2.5" rx="1.2" fill="#83e8e1">'
+             f'<animate attributeName="width" values="{bar_vals}" keyTimes="{keytimes}" dur="{dur}" repeatCount="indefinite"/></rect>'
+             f'<line x1="{ev_x:.1f}" y1="437" x2="{ev_x:.1f}" y2="447" stroke="#ffbd75" stroke-width="1.3"/>'
+             f'<text x="{ev_x+6:.1f}" y="458" font-size="11" fill="#a9bfd7">Wall impact</text></g></svg>')
     (ROOT/"animation.svg").write_text("\n".join(s)+"\n")
 
 

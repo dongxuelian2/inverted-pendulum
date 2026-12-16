@@ -42,6 +42,14 @@ def animation(data):
     key=";".join(f"{i/values[-1]:.6f}" for i in values[frame])
     dur=f"{values[-1]:.3f}s"
     pl=";".join(f"{a:.2f},{b:.2f} {c:.2f},{d:.2f}" for (a,b),(c,d) in zip(p[frame],q[frame]))
+    tip_floor=np.c_[tips[:,0],tips[:,1],np.full(len(values),-0.51)]@scale.T+center
+    pl_drop=";".join(f"{a:.2f},{b:.2f} {c:.2f},{d:.2f}" for (a,b),(c,d) in zip(q[frame],tip_floor[frame]))
+    content.append(f'<polyline fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 4" opacity=".8" '
+                   f'points="{pl_drop.split(";")[0]}"><animate attributeName="points" dur="{dur}" '
+                   f'repeatCount="indefinite" values="{pl_drop}" keyTimes="{key}"/></polyline>')
+    drop_mv=";".join(f"{x:.2f} {y:.2f}" for x,y in tip_floor[frame])
+    content.append('<circle r="2.8" fill="#64748b" opacity=".8"><animateTransform attributeName="transform" '
+                   f'type="translate" dur="{dur}" repeatCount="indefinite" values="{drop_mv}" keyTimes="{key}"/></circle>')
     content.append(f'<polyline fill="none" stroke="#eef5fd" stroke-width="4.5" stroke-linecap="round" '
                    f'points="{pl.split(";")[0]}"><animate attributeName="points" dur="{dur}" repeatCount="indefinite" '
                    f'values="{pl}" keyTimes="{key}"/></polyline>')
@@ -50,6 +58,10 @@ def animation(data):
         content.append(f'<circle r="{radius}" fill="{color}"><animateTransform attributeName="transform" '
                        f'type="translate" dur="{dur}" repeatCount="indefinite" '
                        f'values="{translation}" keyTimes="{key}"/></circle>')
+    bar_vals=";".join(f"{828.0 * i / values[-1]:.1f}" for i in values[frame])
+    content.append('<rect x="36" y="438" width="828" height="2.5" rx="1.2" fill="#1d2e44"/>')
+    content.append('<rect x="36" y="438" width="0" height="2.5" rx="1.2" fill="#70ddd9">'
+                   f'<animate attributeName="width" dur="{dur}" repeatCount="indefinite" values="{bar_vals}" keyTimes="{key}"/></rect>')
     content.append("</g></svg>")
     (ROOT/"animation.svg").write_text("\n".join(content)+"\n")
 
