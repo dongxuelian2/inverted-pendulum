@@ -32,7 +32,10 @@ function render(data){
    if(k<2)out.push(`<g transform="translate(0 ${len})">`);
   }
   out.push("</g></g></g></g></g>",'<circle r="6.2" fill="#142127" stroke="#7ee5c3" stroke-width="2"/>',"</g>");
-  out.push(`<text x="${cx}" y="382" text-anchor="middle" fill="#a7bdbe" font-size="12">${T.toFixed(1)} s swing-up · ${s.disks.length} obstacles</text>`);
+  const barWidths=Array.from({length:n+1},(_,i)=>fmt(256*Math.min(1,Math.max(0,(cycle*i/n-hold)/T)))).join(";");
+  out.push(`<text x="${cx}" y="381" text-anchor="middle" fill="#a7bdbe" font-size="12">${T.toFixed(1)} s swing-up · ${s.disks.length} obstacles</text>`);
+  out.push(`<rect x="${cx-128}" y="390" width="256" height="2.5" rx="1.2" fill="#22363d"/>`);
+  out.push(`<rect x="${cx-128}" y="390" width="0" height="2.5" rx="1.2" fill="#7ee5c3"><animate attributeName="width" values="${barWidths}" keyTimes="${keytimes}" dur="${cycle}s" repeatCount="indefinite"/></rect>`);
  }
  out.push('<text x="24" y="414" fill="#9ab0b4" font-size="11">Reference knots interpolated with cubic Hermite polynomials. Upright dwell, then reset.</text>','</g>','</svg>');
  return out.join("\n")+"\n";

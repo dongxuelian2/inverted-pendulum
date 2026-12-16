@@ -33,6 +33,7 @@ def animation(runs):
         content.extend([
             f'<rect x="{origin-140}" y="107" width="280" height="248" rx="12" fill="#17283c"/>',
             f'<path d="M {origin} 130 V 307" stroke="#526783" stroke-dasharray="4 7"/>',
+            f'<path d="M {origin-24} 278 V 302 M {origin-28} 283 L {origin-24} 278 L {origin-20} 283 M {origin-28} 297 L {origin-24} 302 L {origin-20} 297" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
             f'<text x="{origin-118}" y="332" font-size="15" fill="{color}">{n} LINK{"S" if n > 1 else ""}</text>',
         ])
         mapped = np.array([origin, 290]) + points * np.array([190, -190])
@@ -45,6 +46,13 @@ def animation(runs):
             content.append(f'<circle cx="0" cy="0" r="{6 if col else 8}" fill="{color}">'
                            f'<animateTransform attributeName="transform" type="translate" dur="10s" '
                            f'repeatCount="indefinite" values="{moves}"/></circle>')
+    content.extend([
+        '<rect x="40" y="372" width="880" height="2.5" rx="1.2" fill="#1d2e44"/>',
+        '<rect x="40" y="372" width="0" height="2.5" rx="1.2" fill="#7ce1e1">'
+        '<animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;880"/></rect>',
+        '<line x1="365.6" y1="368" x2="365.6" y2="378" stroke="#94a3b8" stroke-width="1.2"/>',
+        '<text x="372" y="379" font-size="11" fill="#94a3b8">3.7 s kick</text>',
+    ])
     content.append('</g></svg>')
     (ROOT / "animation.svg").write_text("\n".join(content) + "\n")
 

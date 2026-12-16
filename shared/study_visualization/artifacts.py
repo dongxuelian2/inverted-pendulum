@@ -97,10 +97,39 @@ def preview(path, meta, output):
                 f' values="{";".join(values)};{values[-1]}"/>'
                 f'</{tag}>')
 
+    lower_title = meta["title"].lower()
+    is_floating = "floating" in lower_title
+    is_hopping = "hopping" in lower_title
+    is_modular = "modular" in lower_title
+
     groups = []
     start = 2*rods+particles
     if output.get("sphere"):
         start = 7
+
+    # Subtle flat water surface fill beneath the animated sea mesh (floating platform)
+    if is_floating and start + 224 <= len(xy[0]):
+        perimeter_idx = (
+            [0, 2, 4, 6, 8, 10, 12, 13]
+            + [112 + 16*r + 15 for r in range(7)]
+            + [111, 109, 107, 105, 103, 101, 99, 98]
+            + [112 + 16*r + 1 for r in range(6, -1, -1)]
+        )
+        water_vals = [
+            "M" + "L".join(f"{frame[start + idx][0]} {frame[start + idx][1]}" for idx in perimeter_idx) + "Z"
+            for frame in xy
+        ]
+        groups.append(animated("path", "d", water_vals, 'fill="#1c4e63" fill-opacity="0.28" stroke="none"'))
+
+    # Subtle dark-slate ground fill under the tiered landing platforms (hopping leg)
+    if is_hopping and start + 2 <= len(xy[0]):
+        slab_paths = []
+        pts0 = xy[0]
+        for k in range(start, len(pts0), 2):
+            (x0, y0), (x1, y1) = pts0[k], pts0[k + 1]
+            slab_paths.append(f"M{x0} {y0}L{x1} {y1}L{x1} 236L{x0} 236Z")
+        groups.append(f'<path d="{"".join(slab_paths)}" fill="#182a3b" fill-opacity="0.7" stroke="none"/>')
+
     if start+1 < len(xy[0]) and not particles:
         underlay = [path_data(frame, start, len(frame)) for frame in xy]
         if len(set(underlay)) == 1:
@@ -108,12 +137,20 @@ def preview(path, meta, output):
         else:
             groups.append(animated("path", "d", underlay,
                                    'stroke="#31596b" stroke-width="1"'))
-    for channel, color in enumerate(COLORS):
-        selected = [i for i in range(cable, rods) if i % len(COLORS) == channel]
-        if not selected:
-            continue
-        values = ["".join(path_data(f, i*2, 2*i+2) for i in selected) for f in xy]
-        groups.append(animated("path", "d", values, f'stroke="{color}" stroke-width="4"'))
+
+    if is_modular and rods >= 8:
+        # 2-color semantic split: base/primary module (#44ddcd) vs upper docking module (#ffbd77)
+        for selected, color in (([0, 1, 5, 7], "#44ddcd"), ([2, 3, 4, 6, 8], "#ffbd77")):
+            selected = [i for i in selected if i < rods]
+            values = ["".join(path_data(f, i*2, 2*i+2) for i in selected) for f in xy]
+            groups.append(animated("path", "d", values, f'stroke="{color}" stroke-width="4"'))
+    else:
+        for channel, color in enumerate(COLORS):
+            selected = [i for i in range(cable, rods) if i % len(COLORS) == channel]
+            if not selected:
+                continue
+            values = ["".join(path_data(f, i*2, 2*i+2) for i in selected) for f in xy]
+            groups.append(animated("path", "d", values, f'stroke="{color}" stroke-width="4"'))
     for i in range(cable):
         values = [path_data(f, i*2, 2*i+2) for f in xy]
         tension = np.array([f[3][i] for f in frames])
@@ -141,7 +178,18 @@ def preview(path, meta, output):
     groups.append(animated("path", "d", [f"M28 263h{round(w)}" for w in np.linspace(0, 605, sample_count)],
                            'stroke="#44ddcd" stroke-width="2"'))
     title = escape(meta["title"])
-    scenario = escape(meta["preview"])
+    cue_map = (
+        ("floating", "buoyant wave support"),
+        ("hopping", "flight and stance"),
+        ("modular", "split and dock"),
+        ("multi-rod", "alternating throw and catch"),
+        ("networked", "ring disturbance recovery"),
+        ("spherical-wheel", "curved terrain balance"),
+        ("tightrope", "elastic cable balance"),
+    )
+    cue = next((text for key, text in cue_map if key in lower_title), "")
+    scenario_text = f"{meta['preview']} · {cue}" if cue else meta["preview"]
+    scenario = escape(scenario_text)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 278" role="img">'
            f'<title>{title} — {scenario}</title><rect width="660" height="278" rx="15" fill="#101c29"/>'
            '<path d="M28 263H633M28 34H633" stroke="#304759"/>'

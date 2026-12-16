@@ -36,9 +36,25 @@ def animation(data):
         '<text x="36" y="77" fill="#a9bfd7" font-size="14">One drive · independent passive axes · optimized phase coordination</text>',
         '<rect x="36" y="100" width="828" height="395" rx="12" fill="#17283c"/>',
         '<path d="M 142 296 H 728" stroke="#526b86" stroke-width="2"/>',
+        '<path d="M 435 289 V 303" stroke="#526b86" stroke-width="1.4"/>',
     ]
     moves=";".join(f"{x:.2f} 296" for x in center[frames])
-    parts.append('<g><rect x="-28" y="-9" width="56" height="23" rx="5" fill="#8da7c6"/>'
+    f_tips=np.clip(np.asarray(data["f"])[frames]*2.2,-42.0,42.0)
+    f_x2=";".join(f"{v:.1f}" for v in f_tips)
+    f_heads=[]
+    for v in f_tips:
+        if abs(v)<3.0:
+            f_heads.append(f"M{v:.1f} 22h0")
+        else:
+            s=1 if v>0 else -1
+            f_heads.append(f"M{v-5*s:.1f} 18.5L{v:.1f} 22L{v-5*s:.1f} 25.5")
+    parts.append('<g>'
+                 '<line x1="0" y1="0" x2="0" y2="-195" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 6"/>'
+                 '<rect x="-28" y="-9" width="56" height="23" rx="5" fill="#8da7c6"/>'
+                 f'<line x1="0" y1="22" x2="{f_tips[0]:.1f}" y2="22" stroke="#80e7db" stroke-width="2.2" stroke-linecap="round">'
+                 f'<animate attributeName="x2" dur="{duration}" repeatCount="indefinite" values="{f_x2}" keyTimes="{times}"/></line>'
+                 f'<path d="{f_heads[0]}" fill="none" stroke="#80e7db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<animate attributeName="d" dur="{duration}" repeatCount="indefinite" values="{";".join(f_heads)}" keyTimes="{times}"/></path>'
                  f'<animateTransform attributeName="transform" type="translate" dur="{duration}" '
                  f'repeatCount="indefinite" values="{moves}" keyTimes="{times}"/></g>')
     for i,(color,length,offset) in enumerate(zip(colors,data["lengths"],(-14,14))):
@@ -57,6 +73,10 @@ def animation(data):
                      f'type="translate" dur="{duration}" repeatCount="indefinite" values="{moves}" keyTimes="{times}"/></circle>')
         parts.append(f'<text x="715" y="{150+27*i}" fill="{color}" font-size="14">'
                      f'{"Short" if i==0 else "Long"} · {length:.2f} m</text>')
+    bar_vals=";".join(f"{828.0 * x / t[-1]:.1f}" for x in t[frames])
+    parts.append('<rect x="36" y="510" width="828" height="2.5" rx="1.2" fill="#1d2e44"/>')
+    parts.append('<rect x="36" y="510" width="0" height="2.5" rx="1.2" fill="#80e7db">'
+                 f'<animate attributeName="width" dur="{duration}" repeatCount="indefinite" values="{bar_vals}" keyTimes="{times}"/></rect>')
     parts.append("</g></svg>")
     (ROOT/"animation.svg").write_text("\n".join(parts)+"\n")
 
